@@ -69,6 +69,8 @@ export class SkyView {
   private readonly tint: Phaser.GameObjects.Rectangle;
   private readonly rainy: Phaser.GameObjects.Graphics;
   private readonly wet: Phaser.GameObjects.Graphics;
+  /** Les couches de tracés, pour qui veut les redessiner. */
+  readonly pens: Phaser.GameObjects.Graphics[];
   private readonly zap: Phaser.GameObjects.Graphics;
   private readonly sea: Img[] = [];
   private readonly stars: Img[] = [];
@@ -98,6 +100,7 @@ export class SkyView {
     this.wet = scene.add.graphics().setDepth(floor + 0.13);
     this.rainy = scene.add.graphics().setDepth(97200);
     this.zap = scene.add.graphics().setDepth(97300);
+    this.pens = [this.rainy, this.zap];
     for (let i = 0; i < 8; i++) this.sea.push(add('nuage_loin', floor - 3));
     for (let i = 0; i < 26; i++) this.stars.push(add('etoile_loin', floor - 4));
     for (let i = 0; i < 2; i++) this.curtains.push(add('rideau_aurore', 96050, true));

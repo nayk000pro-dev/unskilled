@@ -369,7 +369,7 @@ export class ArenaScene extends Phaser.Scene {
     this.bossSay = this.add.text(0, 0, '', { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: '17px', color: '#2b1d3a', backgroundColor: '#fff8ee', padding: { x: 11, y: 6 }, align: 'center', wordWrap: { width: 260 } }).setOrigin(0.5, 1).setDepth(150001).setVisible(false);
     window.addEventListener('keydown', (e) => { if (this.intro && !e.repeat && (e.code === 'Space' || e.code === 'Enter')) this.intro.t = INTRO; });
     this.sword = this.add.image(0, 0, 'sword').setOrigin(0.05, 0.5);
-    wearDragons(this, this as unknown as Hosts);
+    wearDragons(this, this as unknown as Hosts, [this.ink, this.marks, this.fx, ...this.danger.pens, ...this.weather.pens]);
     this.shell = this.add.image(0, 0, 'coquille_heros').setOrigin(0.5, 0.94).setVisible(false);
     for (let i = 0; i < 300; i++) { this.bolts.push(this.add.image(0, 0, 'bolt').setVisible(false)); this.tails.push([]); }
     for (let i = 0; i < 80; i++) this.planted.push(this.add.image(0, 0, 'fleche_plantee').setOrigin(1, 0.5).setVisible(false));
@@ -3267,7 +3267,7 @@ export class ArenaScene extends Phaser.Scene {
     if (s.skill === 'pluie_plumes') {
       for (let k = Math.random() < dt * 55 ? 2 : dt > 0 ? 1 : 0; k > 0; k--) {
         const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * s.radius;
-        this.sprite('fleche', x + Math.cos(a) * d, y + Math.sin(a) * d, { h: 190, life: 0.24, vh: -800, angle: 90, from: 0.85, top: true });
+        this.sprite('fleche_chute', x + Math.cos(a) * d, y + Math.sin(a) * d, { h: 190, life: 0.24, vh: -800, top: true });
       }
       this.sfx.play('rain');
       return;
@@ -3990,8 +3990,8 @@ export class ArenaScene extends Phaser.Scene {
       const p = toScreen(q.px + (q.x - q.px) * alpha, q.py + (q.y - q.py) * alpha);
       this.renderTail(i, arrow && dt > 0 ? p : null, q.skill);
       const dir = toScreen(q.vx, q.vy);
-      const key = q.owner === 'decor' ? 'bolt' : q.owner === 'enemy' ? (elemental(q.type) ? `boulet_${q.type}` : 'boulet') : q.skill === 'sillon' || q.skill === 'rature' ? q.skill : q.skill === 'trait_plume' || q.skill === 'poulpe' ? 'goutte' : q.skill === 'boule_neige' ? 'gros_flocon' : 'fleche';
-      img.setTexture(key).setScale(q.skill === 'perce_vent' ? 1.7 : q.charged ? 1.7 : q.skill === 'rature' ? q.radius / 36 : 1).setPosition(p.x, p.y - 20).setDepth(p.y).setRotation(q.owner === 'hero' ? Math.atan2(dir.y, dir.x) : this.clock * 6);
+      const key = q.owner === 'decor' ? 'bolt' : q.owner === 'enemy' ? (elemental(q.type) ? `boulet_${q.type}` : 'boulet') : q.skill === 'sillon' || q.skill === 'rature' ? q.skill : q.skill === 'trait_plume' || q.skill === 'poulpe' ? 'goutte' : q.skill === 'boule_neige' ? 'gros_flocon' : q.skill === 'perce_vent' || q.charged ? 'fleche_forte' : 'fleche';
+      img.setTexture(key).setScale( q.skill === 'rature' ? q.radius / 36 : 1).setPosition(p.x, p.y - 20).setDepth(p.y).setRotation(q.owner === 'hero' ? Math.atan2(dir.y, dir.x) : this.clock * 6);
       // Son ombre montre où il passe vraiment.
       if (q.owner === 'enemy' && dt > 0 && Math.random() < dt * 16) this.sprite('poussiere', q.x, q.y, { h: 18, life: 0.3, from: 0.4, to: 0.12, alpha: 0.5 });
       if (q.owner === 'enemy') this.marks.fillStyle(0x1e1432, 0.35).fillEllipse(p.x, p.y, q.radius * 2.8, q.radius * 1.4);

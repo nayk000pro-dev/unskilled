@@ -11,6 +11,7 @@ import { toScreen } from '../game/iso';
 import type { MonsterActs, MonsterRigs } from '../game/monster-rig';
 import { makeRoomFloor as oldFloor } from '../game/textures';
 import DECOR from './decor.json';
+import { dressSpells, isDrawn, wearSpells } from './sorts';
 
 type Stance = Parameters<HeroRig['pose']>[0];
 type Img = Phaser.GameObjects.Image;
@@ -70,7 +71,8 @@ function swap(scene: Phaser.Scene, key: string, from: string, cut: Cut, at: numb
 
 /** À appeler après tous les `make…Textures` et avant la première image posée : décors, et image fixe de chaque créature. */
 export function dressTextures(scene: Phaser.Scene): void {
-  for (const id of [...Object.keys(SHEETS), 'decor', 'sols']) scene.textures.get(sheet(id)).setFilter(Phaser.Textures.FilterMode.NEAREST);
+  for (const id of [...Object.keys(SHEETS), 'decor', 'sols', 'sorts']) scene.textures.get(sheet(id)).setFilter(Phaser.Textures.FilterMode.NEAREST);
+  dressSpells(scene, sheet('sorts'));
   const at: Record<string, number> = { rock: 0.66, rock_neiges: 0.66, rock_plage: 0.66, haie: 71 / 104, haie_neiges: 83 / 116, haie_plage: 79 / 112, coffre: 0.5, coffre_ouvert: 0.5, portail: 0.5 };
   for (const [key, foot] of Object.entries(at)) swap(scene, key, 'decor', (DECOR as Record<string, Cut>)[key]!, foot);
   for (const key of scene.textures.getTextureKeys()) {
@@ -119,7 +121,7 @@ export function pixelate(scene: Phaser.Scene): void {
   const SIDE = 4096, todo: { tex: Phaser.Textures.CanvasTexture; w: number; h: number; dark: boolean; x: number; y: number }[] = [];
   for (const key of scene.textures.getTextureKeys()) {
     const tex = scene.textures.get(key), base = key.split('#')[0]!;
-    if (SOFT.test(key) || !(tex instanceof Phaser.Textures.CanvasTexture) || SHEETS[idOf(base)] || ['rock', 'haie', 'coffre', 'portail'].some((k) => base === k || base.startsWith(`${k}_`))) continue;
+    if (isDrawn(base) || SOFT.test(key) || !(tex instanceof Phaser.Textures.CanvasTexture) || SHEETS[idOf(base)] || ['rock', 'haie', 'coffre', 'portail'].some((k) => base === k || base.startsWith(`${k}_`))) continue;
     const { width: w, height: h } = tex.canvas;
     if (w <= SIDE && h <= SIDE) todo.push({ tex, w, h, dark: SCENERY.test(base), x: 0, y: 0 });
   }
@@ -211,12 +213,13 @@ function follow(img: Img, body: Img): void {
 
 const newSprite = (scene: Phaser.Scene, id: string) => { const s = SHEETS[id]!; return scene.add.image(0, 0, sheet(id)).setOrigin(s.x / s.w, s.y / s.h); };
 
-/** À appeler une fois les pantins construits. Les créatures sans feuille gardent leur ancien dessin. */
-export function wearDragons(scene: Phaser.Scene, on: Hosts): void {
+/** À appeler une fois les pantins construits. `pens` : les couches de tracés à remettre sur la grille de pixels. Les créatures sans feuille gardent leur ancien dessin. */
+export function wearDragons(scene: Phaser.Scene, on: Hosts, pens: Phaser.GameObjects.Graphics[]): void {
   pixelate(scene);
   wearMonsters(scene, on.monsterRigs);
   wearBosses(scene, on.bossRig);
   wearHero(scene, on);
+  wearSpells(scene, pens);
 }
 
 function wearMonsters(scene: Phaser.Scene, rigs: MonsterRigs): void {

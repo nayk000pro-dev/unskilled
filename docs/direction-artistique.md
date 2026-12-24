@@ -14,7 +14,7 @@ Demandée par Nayko le 24/12 (« cette nouvelle DA que j'adore ») : tout le jeu
 | Héros (5 tenues de style), 26 monstres, 6 boss | dessinés |
 | Sols des trois régions, rochers, haies, coffres, portail | dessinés |
 | Autres décors, énigmes, pièges, clôtures, eau | conversion automatique, à dessiner |
-| Sorts des quatre styles, pouvoirs, tirs, signaux, statuts | conversion automatique, à dessiner |
+| Sorts des quatre styles, tirs, signaux de danger, statuts | dessinés (`src/dragon/sorts.ts`, `images/sorts.png`, planche refaite par `outils/dessins/sorts.mjs`) |
 | PNJ, visiteurs, village-refuge, portraits | conversion automatique ou ancien style, à dessiner |
 | Montures (et le héros en selle) | à dessiner |
 | Armes en main et 24 cosmétiques | invisibles sur le nouveau héros, à dessiner |
