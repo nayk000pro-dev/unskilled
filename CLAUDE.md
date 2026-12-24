@@ -537,5 +537,15 @@ Reporté : brûlure infligée par le héros (le feu reste aux ennemis).
 
 ## Suite décidée (24/12)
 1. Lien public : `.github/workflows/jouer.yml` met `main` en ligne sur GitHub Pages après les tests. Travailler sur une branche ; `main` = version validée.
-2. Défi commun : même graine, héros prêté, score. 3. Classement : pseudo seul, scores vérifiés en rejouant la partie. Donc `src/core` reste déterministe.
+2. Défi commun : fait le 24/12, retour de Nayko attendu (section suivante). 3. Classement : pseudo seul, scores vérifiés en rejouant la partie. Donc `src/core` reste déterministe.
 4. Toute la direction artistique : @docs/direction-artistique.md
+
+## Défi de la semaine (24/12)
+- Règles et score : `core/challenge.ts` (réglages `TRIAL`, testés dans `challenge.test.ts`). Tout découle du numéro de la semaine (lundi, heure universelle) : graine, style prêté, région, boss. Vingt-quatre semaines pour voir chaque style contre chaque boss.
+- `Run` fait avancer le monde (`scene.run`), arrondit et garde les commandes (`tape`). `replay` refait la partie à l'identique : c'est la base du futur classement. Ne jamais modifier le monde d'un défi depuis l'affichage.
+- Tout changement d'équilibrage qui touche le défi : augmenter `RULES`, les anciens records sont alors écartés.
+- Pendant un défi, `trial` (`main.ts`) bloque toute écriture de la partie, les panneaux et F1. La partie attend dans `kept`.
+- `World.trial` : ni butin, ni expérience, ni quête. `generateZone(..., trial)` : trois salles d'affilée, sans événement ni secret.
+- Écrans : `ui/challenge.ts` et `challenge.css`, premiers écrans dans la nouvelle DA (cadres dans `dragon/interface`). Records : `game/records.ts`, clé `unskilled.defi`.
+- Mesuré avec le joueur automatique, 35 % des annonces ignorées, 24 semaines : salles de 22 à 80 s, boss de 44 à 211 s, une seule mort. À confirmer par un vrai joueur.
+- Non vérifié : même résultat du rejeu d'un navigateur à l'autre (calculs trigonométriques), à tester avant le classement.

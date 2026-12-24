@@ -37,6 +37,9 @@ import { merge, newWardrobe } from './core/wardrobe';
 import { readWardrobe, writeWardrobe } from './game/closet';
 import { WardrobeScreen } from './ui/wardrobe';
 import { standing } from './core/quests';
+import { Run, challengeOf, replay, weekOf } from './core/challenge';
+import { Records } from './game/records';
+import { ChallengeScreen, points } from './ui/challenge';
 
 type Panel = InventoryPanel | SkillsPanel | PassivesPanel | CraftPanel | VillagePanel | FolkPanel | PowersPanel | MountsPanel;
 type Screen = 'start' | 'pause' | 'dead' | 'done';
@@ -106,6 +109,13 @@ const PER_BOSS = DATA.zones.potager!.zonesPerBoss;
 let started = false;
 /** Partie toute neuve : l'introduction se raconte au premier clic. */
 let untold = false;
+/** Défi en cours. Tant qu'il dure, rien ne s'écrit dans la partie du joueur. */
+let trial: Run | null = null;
+/** Partie mise de côté pendant le défi. */
+let kept: Save | null = null;
+/** Secondes depuis la victoire : le boss finit sa sortie avant le résultat. */
+let wonFor = 0;
+const records = new Records(browserStore());
 
 /** Une zone terminée compte comme passée, même si le joueur quitte sur l'écran de fin. */
 function snapshot(): Save {
@@ -114,7 +124,7 @@ function snapshot(): Save {
 }
 
 function save(): void {
-  if (!ready || !started) return;
+  if (!ready || !started || trial) return;
   saves.write(snapshot());
   writeWardrobe(browserStore(), wardrobe);
   hud.saveNote(saves.blocked ? T.save.blocked : '');
@@ -141,6 +151,55 @@ function choose(cls: string): void {
   scene.world.lootFilter = 'normal';
   show('start');
 }
+
+/** Lance une tentative. La partie du joueur est mise de côté, en mémoire comme dans le navigateur. */
+function launchTrial(): void {
+  if (!ready) return;
+  if (!trial) { save(); kept = started ? snapshot() : null; }
+  trial = new Run(DATA, challengeOf(DATA, weekOf(Date.now())));
+  scene.play(trial.character);
+  speakAs(trial.challenge.style);
+  enterTrial();
+  title.close();
+}
+
+function enterTrial(): void {
+  wonFor = 0;
+  scene.restart(trial!.challenge.seed, { run: trial! });
+  resumeTrial();
+}
+
+function resumeTrial(): void {
+  trialScreen.close();
+  hud.menu(null);
+  screen = null;
+  scene.input_.reset();
+  scene.paused = false;
+}
+
+/** Rend sa partie au joueur, telle qu'il l'avait laissée. */
+function leaveTrial(): void {
+  const mine = kept;
+  trial = kept = null;
+  trialScreen.close();
+  trialScreen.tick(null);
+  become(mine?.character.class ?? ADVENTURE);
+  if (mine) install(mine);
+  else {
+    started = false;
+    scene.restart(Date.now() % 100000, { stage: 0, arena: false });
+    untold = true;
+    show('start');
+  }
+  title.open();
+}
+
+const trialScreen = new ChallengeScreen(document.body, {
+  records, bindings, launch: launchTrial, resume: resumeTrial, leave: leaveTrial,
+  sound: (name) => sfx.play(name),
+  controls: () => { controlsMenu.open(); restore(controlsMenu.root); },
+  closed: () => title.resume(),
+});
 
 function showClasses(): void {
   const current = scene.character.cls;
@@ -175,6 +234,8 @@ const title = new Title(document.body, {
     resume();
   },
   looks: () => hud.onLooks(),
+  challenge: () => trialScreen.brief(Date.now()),
+  record: () => { const best = records.of(weekOf(Date.now())); return best ? points(best.score) : ''; },
   controls: () => { controlsMenu.open(); restore(controlsMenu.root); },
   volume: (kind, value, final) => { hud.onVolume(kind, value, final); hud.volumes(settings.music, settings.sfx, settings.ambience, settings.shake); },
   scale: (scale) => hud.onDisplay({ scale, numbers: settings.numbers, infos: settings.infos }),
@@ -190,7 +251,7 @@ function menuKey(raw: string, repeat = false, pad = false): boolean {
   if (controlsMenu.listening) { if (pad && raw === 'Escape') controlsMenu.cancel(); return pad; }
   if (story.isOpen) return pad && story.key(raw);
   if (ceremony.isOpen) return pad && ceremony.key(raw);
-  const root = controlsMenu.isOpen ? controlsMenu.root : looks.isOpen ? looks.root : null;
+  const root = controlsMenu.isOpen ? controlsMenu.root : looks.isOpen ? looks.root : trialScreen.isOpen ? trialScreen.root : null;
   const step = (['up', 'left', 'down', 'right'] as const).find((a) => bindings.get(a) === raw), code = step ? `Arrow${step[0]!.toUpperCase()}${step.slice(1)}` : raw;
   if (!root) {
     // F1 à F12 et les touches seules (Maj, Ctrl…) gardent leur rôle.
@@ -202,10 +263,11 @@ function menuKey(raw: string, repeat = false, pad = false): boolean {
   else if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') { if (!repeat) act(root); }
   else if (code === 'Escape') {
     if (repeat) return true;
+    if (root === trialScreen.root) { trialScreen.back(); return true; }
     (controlsMenu.isOpen ? controlsMenu : looks).close();
     sfx.play('menuBack');
   } else return false;
-  if (!controlsMenu.isOpen && !looks.isOpen) title.resume();
+  if (!controlsMenu.isOpen && !looks.isOpen) { if (trialScreen.isOpen) restore(trialScreen.root); else title.resume(); }
   return true;
 }
 addEventListener('keydown', (e) => {
@@ -286,6 +348,11 @@ function show(kind: Screen): void {
   closePanel();
   screen = kind;
   scene.paused = true;
+  if (trial) {
+    if (!trial.over) trialScreen.pause(trial);
+    else trialScreen.result(trial, records.add(trial.challenge.week, { score: trial.score.total, seconds: Math.round(trial.time), won: trial.state === 'won' }));
+    return;
+  }
   const w = scene.world;
   // Le dernier souverain connu vient de tomber pour la première fois : fin provisoire, en attendant l'Automne.
   const last = kind === 'done' && !scene.arena && w.zone?.boss?.id === DATA.route.start.at(-1)!.boss && scene.character.village.best <= scene.stage;
@@ -432,6 +499,7 @@ scene.onReady = () => {
   };
   scene.onThunder = () => ambience.thunder();
   scene.onExit = () => {
+    if (trial) { trial.next(); enterTrial(); return; }
     if (!scene.village) { show('done'); return; }
     // Le portail du refuge mène droit à l'étape choisie.
     const filter = scene.world.lootFilter;
@@ -463,6 +531,13 @@ scene.onReady = () => {
     }
     if (book.isOpen) {
       if (code === 'Escape' || code === 'Enter') book.close();
+      return;
+    }
+    // Pendant un défi : ni triche, ni changement d'équipement.
+    if (trial) {
+      if (screen) return;
+      if (code === 'Escape' && !trial.over) show('pause');
+      if (code === bindings.get('map')) hud.minimap.toggle();
       return;
     }
     if (code === 'F1') toggleDebug();
@@ -497,16 +572,18 @@ scene.onReady = () => {
     ambience.update({ region: scene.village || scene.arena ? null : scene.world.zone?.id ?? null, weather: scene.weather.id, village: scene.village, fight: scene.world.enemies.some((e) => e.alive && e.state !== 'sleep' && !e.hidden) }, dt);
     music.update(title.isOpen ? 'title' : story.isOpen || screen === 'done' || scene.world.hero.dead ? 'calm' : moodOf(scene.world), dt, scene.world.zone?.boss?.id, scene.world.zone?.id);
     const before = tutorial.success;
-    if (!scene.paused && !scene.arena) tutorial.step(scene.world, dt);
+    if (!scene.paused && !scene.arena && !trial) tutorial.step(scene.world, dt);
     if (before === null && tutorial.success !== null) sfx.play('gem');
-    hud.guide(tutorial, scene.character.hero.id, !screen && !panel && !ceremony.isOpen && !scene.arena);
+    hud.guide(tutorial, scene.character.hero.id, !screen && !panel && !ceremony.isOpen && !scene.arena && !trial);
+    trialScreen.tick(screen ? null : trial);
+    if (trial?.state === 'won' && !screen && (wonFor += dt) > 3.4) show('done');
     const dead = scene.world.hero.dead;
     if (dead && !deadShown && !screen) setTimeout(() => scene.world.hero.dead && !screen && show('dead'), 900);
     deadShown = dead;
   });
   document.addEventListener('visibilitychange', () => { music.setHidden(document.hidden); ambience.setHidden(document.hidden || title.isOpen); });
-  window.addEventListener('blur', () => !screen && !panel && !ceremony.isOpen && !scene.world.hero.dead && show('pause'));
+  window.addEventListener('blur', () => !screen && !panel && !ceremony.isOpen && !scene.world.hero.dead && !trial?.over && show('pause'));
   // Accès pour les tests automatisés et la console.
-  Object.assign(window, { unskilled: scene, unskilledSon: { music, ambience, tutorial, title, Music } });
+  Object.assign(window, { unskilled: scene, unskilledSon: { music, ambience, tutorial, title, Music, replay } });
 };
 game.scene.add('arena', scene, true);

@@ -82,6 +82,8 @@ export interface WorldOptions {
   zone?: Zone;
   level?: number;
   character?: Character;
+  /** Défi : ni butin, ni expérience, ni quête. */
+  trial?: boolean;
 }
 
 /** Répétition affaiblie : elle ne fige pas l'image et rapporte moins de Fureur. */
@@ -131,6 +133,10 @@ export class World {
   /** Objets et animaux perdus, cachés dans la zone par les quêtes. */
   readonly finds: Find[] = [];
   falls = 0;
+  readonly trial: boolean;
+  /** Coups traversés en roulant, un au plus par roulade. */
+  dodges = 0;
+  private graced = false;
   readonly altar: Altar | null = null;
   /** Événements des Neiges. */
   ball: Snowball | null = null;
@@ -206,6 +212,7 @@ export class World {
     this.styleRng = new Rng(seed ^ 0x57e1);
     this.zone = options.zone ?? null;
     this.level = options.level ?? 1;
+    this.trial = options.trial ?? false;
     this.character = options.character ?? new Character(data);
     const start = this.zone?.start ?? { x: 0, y: 0 };
     this.hero = {
@@ -619,7 +626,7 @@ export class World {
       h.rollBuffer = 0;
       h.rollCooldown = this.rollCooldown;
       h.invulnerable = def.roll.invulnerable;
-      this.dodged = false;
+      this.dodged = this.graced = false;
       h.momentum = MOMENTUM;
       if (this.character.has('ice')) this.ices.push({ x: h.x, y: h.y, t: ICE.seconds });
       this.rolledOver.clear();
@@ -1499,6 +1506,7 @@ export class World {
     if (deathBlast > 0) this.burst(e.x, e.y, 90, deathBlast, 120);
     if (this.character.has('corpseBlast') && this.rng.next() < 1 / 3) this.burst(e.x, e.y, 95, 26, 120);
     if (!this.zone) return;
+    if (this.trial) { if (e.boss) this.bossDown(e); return; }
     this.grow(e);
     if (!e.mother) this.quest('kill', e.kind);
     if (e.elite && !e.boss) this.quest('elite');
@@ -1573,6 +1581,7 @@ export class World {
       this.events.push({ type: 'kill', id: o.id, kind: o.kind, vx: 0, vy: 0, x: o.x, y: o.y });
     }
     this.events.push({ type: 'bossDown', x: e.x, y: e.y });
+    if (this.trial) return;
     this.quest('boss', e.kind);
     for (const rarity of ['unique', 'set', 'rare', 'rare'] as const) this.drop(this.loot(rarity, e.kind), e.x, e.y);
   }
@@ -1961,6 +1970,7 @@ export class World {
     if (h.dead || this.invincible) return;
     if (h.invulnerable > 0) {
       if (h.attack && this.skill(h.attack.skill).kind === 'shell') { h.attack.spent++; this.events.push({ type: 'blocked', n: h.attack.spent, x: h.x, y: h.y }); return; }
+      if (h.roll && !this.graced) { this.graced = true; this.dodges++; }
       brushed(this);
       this.dodge();
       return;

@@ -13,6 +13,7 @@ import { canPay } from '../core/crafting';
 import type { Enemy, Hazard, Mark, Minion, Rune, Storm } from '../core/types';
 import { FISSURE, HARVEST, ICE, SNARE, SNEEZE, STEP, World, ZENITH, volley } from '../core/world';
 import { height } from '../core/jump';
+import type { Run } from '../core/challenge';
 import { generateLair, generateZone, stageAt, stageFor, stretchAt, type Zone } from '../core/zone';
 import { DATA } from '../data';
 import type { DamageType, Minor } from '../data/schemas';
@@ -249,6 +250,8 @@ export class ArenaScene extends Phaser.Scene {
   arena = false;
   /** Au refuge. `stage` est alors la prochaine étape, pas encore commencée. */
   village = false;
+  /** Défi en cours : c'est lui qui fait avancer son monde. */
+  run: Run | null = null;
   deaths = 0;
   private scenery: (Phaser.GameObjects.Image | Phaser.GameObjects.Text)[] = [];
   private walls: Phaser.GameObjects.Image[] = [];
@@ -397,20 +400,21 @@ export class ArenaScene extends Phaser.Scene {
   }
 
   /** Lance une zone, l'antre du boss ou l'arène d'entraînement. Le personnage est conservé. */
-  restart(seed: number, options: { stage?: number; level?: number; arena?: boolean; boss?: boolean; village?: boolean; weather?: WeatherId } = {}): void {
+  restart(seed: number, options: { stage?: number; level?: number; arena?: boolean; boss?: boolean; village?: boolean; weather?: WeatherId; run?: Run } = {}): void {
+    const run = this.run = options.run ?? null;
     this.seed = seed;
     this.village = options.village ?? false;
-    this.arena = !this.village && (options.arena ?? this.arena);
+    this.arena = !this.village && !run && (options.arena ?? this.arena);
     this.character.village.here = this.village;
     if (options.stage !== undefined) this.stage = options.stage;
     else if (!this.arena && options.level !== undefined) this.stage = stageFor(options.level, PER_BOSS, options.boss);
     const stage = stageAt(this.stage, PER_BOSS);
-    this.level = this.arena ? options.level ?? this.level : stage.level;
+    this.level = run ? run.world.level : this.arena ? options.level ?? this.level : stage.level;
     this.deaths = 0;
     const filter = this.world?.lootFilter;
-    const region = stretchAt(DATA, this.level).zone;
-    const zone = this.village ? generateVillage(DATA, this.character) : this.arena ? undefined : stage.boss ? generateLair(DATA, region, seed, this.level) : generateZone(DATA, region, seed, this.level, this.character.village.risk);
-    this.world = new World(DATA, seed, { zone, level: this.level, character: this.character });
+    const region = run?.world.zone?.id ?? stretchAt(DATA, this.level).zone;
+    const zone = run ? run.world.zone! : this.village ? generateVillage(DATA, this.character) : this.arena ? undefined : stage.boss ? generateLair(DATA, region, seed, this.level) : generateZone(DATA, region, seed, this.level, this.character.village.risk);
+    this.world = run?.world ?? new World(DATA, seed, { zone, level: this.level, character: this.character });
     if (filter) this.world.lootFilter = filter;
     for (const [id, v] of this.views) this.release(id, v);
     this.monsterRigs.clear();
@@ -1317,7 +1321,7 @@ export class ArenaScene extends Phaser.Scene {
         const cmd = this.controls.read(aim.x, aim.y);
         const talk = this.village && cmd.attack && !this.attackHeld ? neighbour(this.world.zone, this.world.hero.x, this.world.hero.y, this.world.life) : null;
         this.attackHeld = cmd.attack;
-        this.world.step(cmd);
+        if (this.run) this.run.step(cmd); else this.world.step(cmd);
         if (talk) this.onTalk(talk);
         this.consumeEvents();
         this.acc -= STEP;

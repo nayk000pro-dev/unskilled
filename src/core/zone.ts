@@ -97,7 +97,7 @@ function layout(rng: Rng, main: number, side: number): Room[] {
       for (let t = 0; t < 12 && !ok; t++) ok = grow(rng.int(1, main - 2));
     }
     if (!ok) continue;
-    rooms[main]!.kind = 'chest';
+    if (side > 0) rooms[main]!.kind = 'chest';
     return rooms;
   }
 }
@@ -111,13 +111,13 @@ export function scaling(def: ZoneDef | undefined, level: number): { life: number
   return { life: (1 + def.levelLife * up) * (1 + h.life * mid + h.steep * mid * mid) * (1 + h.far.life * beyond), damage: (1 + def.levelDamage * up) * (1 + h.damage * mid) * (1 + h.far.damage * beyond), luck: Math.min(h.luckMax, 1 + h.luck * high), speed: 1 + Math.min(h.speedMax, h.speed * high), rest: 1 - Math.min(h.hasteMax, h.haste * high) };
 }
 
-/** `level` ouvre les meutes et les élites élémentaires. */
-export function generateZone(data: GameData, id: string, seed: number, level = 1, risk = false): Zone {
+/** `level` ouvre les meutes et les élites élémentaires. `trial` : trois salles de combat d'affilée, sans détour ni événement, pour le défi. */
+export function generateZone(data: GameData, id: string, seed: number, level = 1, risk = false, trial = false): Zone {
   const def = data.zones[id];
   if (!def) throw new Error(`Zone inconnue : ${id}`);
   const rng = new Rng(seed ^ 0x20e);
   const size = data.rooms.size;
-  const rooms = layout(rng, def.main, def.side);
+  const rooms = trial ? layout(rng, 4, 0) : layout(rng, def.main, def.side);
   const map = new TileMap(LATTICE * size, LATTICE * size);
   const zone: Zone = {
     id, map, roomSize: size * TILE, rooms, start: { x: 0, y: 0 }, exit: { x: 0, y: 0 }, exitPack: -1, boss: null, chests: [], obstacles: [], spawns: [], risk,
@@ -158,7 +158,7 @@ export function generateZone(data: GameData, id: string, seed: number, level = 1
   const markers: { mark: string; room: Room; x: number; y: number }[] = [];
   // Parfois, deux salles voisines n'en font qu'une.
   const pairs = rooms.flatMap((r, i) => (r.kind === 'normal' ? r.links.filter((l) => l > i && rooms[l]!.kind === 'normal').map((l) => [i, l] as const) : []));
-  if (pairs.length > 0 && rng.next() < data.rooms.hallChance) { const [a, b] = rng.pick(pairs); rooms[a]!.hall = b; rooms[b]!.hall = a; }
+  if (!trial && pairs.length > 0 && rng.next() < data.rooms.hallChance) { const [a, b] = rng.pick(pairs); rooms[a]!.hall = b; rooms[b]!.hall = a; }
   const used = new Set<readonly string[]>();
   rooms.forEach((room) => {
     const pool = room.hall !== undefined ? data.rooms.halls : data.rooms[room.kind];
@@ -205,12 +205,12 @@ export function generateZone(data: GameData, id: string, seed: number, level = 1
     }
   }
   for (const c of zone.chests) c.pack = guardPack;
-  placeEvents(data, zone, new Rng(seed ^ 0xe7e), level);
+  if (!trial) placeEvents(data, zone, new Rng(seed ^ 0xe7e), level);
   freeze(data, zone, new Rng(seed ^ 0x1ce));
   shelter(data, zone, new Rng(seed ^ 0x5ade));
-  placeScenes(data, zone, new Rng(seed ^ 0x5ce0e), level);
+  if (!trial) placeScenes(data, zone, new Rng(seed ^ 0x5ce0e), level);
   placeGadgets(data, zone, new Rng(seed ^ 0x9ad9e7), level);
-  placeSecrets(data, zone, new Rng(seed ^ 0x5ec2e7), level);
+  if (!trial) placeSecrets(data, zone, new Rng(seed ^ 0x5ec2e7), level);
   placeFences(data, zone, new Rng(seed ^ 0xfe9ce));
   return zone;
 }
@@ -278,13 +278,13 @@ function shelter(data: GameData, zone: Zone, rng: Rng): void {
 }
 
 /** Antre du boss : une seule grande salle, quatre rochers, la sortie derrière lui. */
-export function generateLair(data: GameData, id: string, seed: number, level = 1): Zone {
+export function generateLair(data: GameData, id: string, seed: number, level = 1, chosen?: string): Zone {
   const def = data.zones[id];
   if (!def) throw new Error(`Zone inconnue : ${id}`);
   const rng = new Rng(seed ^ 0xb055);
   const template = data.rooms.boss;
   const here = stretchAt(data, level);
-  const boss = (here.zone === id ? here : [...data.route.start, ...data.route.loop].find((s) => s.zone === id)!).boss;
+  const boss = chosen ?? (here.zone === id ? here : [...data.route.start, ...data.route.loop].find((s) => s.zone === id)!).boss;
   const size = template.length;
   const map = new TileMap(size, size);
   const middle = (size / 2) * TILE;

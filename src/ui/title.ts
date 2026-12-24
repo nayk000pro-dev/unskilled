@@ -22,6 +22,9 @@ export interface TitleHost {
   play(id: string): void;
   fresh(): void;
   looks(): void;
+  challenge(): void;
+  /** Record du défi en cours, déjà mis en forme, ou rien. */
+  record(): string;
   controls(): void;
   volume(kind: Volume, value: number, final: boolean): void;
   scale(value: number): void;
@@ -152,7 +155,7 @@ export class Title {
     if (view === 'main') {
       const games = h.games(), next = this.button('continue', t.continue, () => (games.length > 1 ? this.show('games') : this.start(() => h.play(games[0]!.id))), games.length === 1 ? `${games[0]!.name} · ${games[0]!.detail}` : games.length ? fill(t.games, { n: games.length }) : t.none);
       next.disabled = games.length === 0;
-      p.append(this.button('new', t.fresh, () => (h.doomed() ? this.show('confirm') : this.start(() => h.fresh()))), next, this.button('looks', t.looks, () => h.looks()), this.button('options', t.options, () => this.show('options')), this.button('quit', t.quit, () => { h.quit(); this.show('bye'); }));
+      p.append(this.button('new', t.fresh, () => (h.doomed() ? this.show('confirm') : this.start(() => h.fresh()))), next, this.button('challenge', t.challenge, () => h.challenge(), h.record() ? fill(t.challengeBest, { score: h.record() }) : t.challengeText), this.button('looks', t.looks, () => h.looks()), this.button('options', t.options, () => this.show('options')), this.button('quit', t.quit, () => { h.quit(); this.show('bye'); }));
       point(this.root, games.length ? next : p.querySelector<HTMLElement>('button'));
       return;
     }

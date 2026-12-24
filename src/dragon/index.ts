@@ -39,6 +39,14 @@ const sheet = (id: string) => `dragon_${id}`;
 /** Une créature change d'image selon sa phase ou son humeur : même feuille. */
 const idOf = (key: string): string => /^(bernard|maurice)\d?(_compte)?$/.exec(key)?.[1] ?? ({ epouvantail_eveil: 'epouvantail', bonhomme_demi: 'bonhomme' } as Record<string, string>)[key] ?? key;
 
+/** Créature ou héros au repos, animé par la feuille de style, pour les écrans hors du jeu. */
+export function idleSprite(id: string): HTMLElement {
+  const s = SHEETS[id]!, k = s === BOSS ? 1.5 : 3, e = document.createElement('div');
+  e.className = 'sprite';
+  e.style.cssText = `width:${s.w * k}px;height:${s.h * k}px;background:url("${FILES[`./images/${id}.png`]}") 0 0 / ${s.w * k * 6}px auto no-repeat;margin:${-Math.round(s.y * k * (s === BOSS ? 0.22 : 0.18))}px 0 ${-Math.round((s.h - s.y) * k * 0.7)}px;--end:${-s.w * k * 4}px`;
+  return e;
+}
+
 /** À appeler dans `preload()`. */
 export function loadDragons(scene: Phaser.Scene): void {
   for (const [path, url] of Object.entries(FILES)) {

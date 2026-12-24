@@ -13,13 +13,12 @@ import { DATA } from '../src/data';
 import type { StatId } from '../src/data/schemas';
 
 /** Joueur automatique correct sans être brillant : il sort des zones annoncées et suit son chemin. */
-export function playZone(seed: number, level: number, character: Character, maxSeconds = 900, boss = false, risk = false, miss = 0, wagers = false, secrets = false) {
+export function playZone(seed: number, level: number, character: Character, maxSeconds = 900, boss = false, risk = false, miss = 0, wagers = false, secrets = false, given?: () => World) {
   const region = stretchAt(DATA, level).zone;
-  const make = () => (boss ? generateLair(DATA, region, seed, level) : generateZone(DATA, region, seed, level, risk));
-  const zone = make();
+  const make = () => (given ? given().zone! : boss ? generateLair(DATA, region, seed, level) : generateZone(DATA, region, seed, level, risk));
+  const w = given?.() ?? new World(DATA, seed, { zone: make(), level, character }), zone = w.zone!;
   const nav = make().map;
   let bossSeconds = 0, stuck = 0, seenX = 0, seenY = 0;
-  const w = new World(DATA, seed, { zone, level, character });
   let deaths = 0, hurt = 0, fights = 0, engaged = 0;
   const used: Record<string, number> = {}, seen: Record<string, number> = {};
   const h = w.hero;

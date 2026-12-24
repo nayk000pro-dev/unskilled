@@ -3136,7 +3136,10 @@
     "fullOff": "Plein écran",
     "bye": "À bientôt",
     "byeText": "Ta partie est sauvegardée. Tu peux fermer cet onglet.",
-    "stay": "Revenir au menu"
+    "stay": "Revenir au menu",
+    "challenge": "Défi de la semaine",
+    "challengeText": "Même combat pour tous les joueurs",
+    "challengeBest": "Ton record : {score}"
   },
   "looks": {
     "title": "Cosmétiques",
@@ -3373,6 +3376,43 @@
         "Pas Encore",
         "Une fois par zone, le coup de trop te laisse debout et repousse tout le monde."
       ]
+    }
+  },
+  "challenge": {
+    "title": "Défi de la semaine",
+    "short": "Défi",
+    "week": "Semaine du {day}",
+    "days": "encore {n} jours",
+    "hours": "encore {n} {n|heure|heures}",
+    "versus": "contre",
+    "rules": "Trois salles ({region}), puis {boss}. Le héros est prêté : niveau {level}, même équipement et mêmes monstres pour tout le monde. Une seule vie, autant d'essais que tu veux. Ta partie n'est pas touchée.",
+    "scale": {
+      "kills": "Ennemi : {n} · élite : {e}",
+      "boss": "Boss : {n}",
+      "dodges": "Coup traversé en roulant : {n} ({max} au plus)",
+      "time": "Victoire : {n}, moins {s} par seconde"
+    },
+    "first": "Pas encore de score cette semaine. À toi d'ouvrir le bal.",
+    "best": "Ton record : {score} points en {time} · {n} {n|essai|essais}",
+    "past": "Semaines passées :",
+    "go": "Relever le défi",
+    "again": "Recommencer le défi",
+    "restart": "Recommencer",
+    "quit": "Abandonner",
+    "menu": "Retour au menu",
+    "now": "{score} points en {time}",
+    "pauseText": "Le temps est arrêté. Abandonner ou recommencer n'enregistre pas ce score.",
+    "won": "Défi réussi",
+    "lost": "Le défi te résiste",
+    "record": "Nouveau record de la semaine !",
+    "beaten": "à terre",
+    "capped": "{n}, dont {max} comptés",
+    "noTime": "réservé aux vainqueurs",
+    "lines": {
+      "kills": "Ennemis vaincus",
+      "elites": "Élites vaincues",
+      "dodges": "Coups évités",
+      "time": "Temps"
     }
   }
 }
