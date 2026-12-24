@@ -557,5 +557,6 @@ Reporté : brûlure infligée par le héros (le feu reste aux ennemis).
 - L'adresse du serveur vient de `VITE_CLASSEMENT` (`.env.production`). Vide : le classement est caché.
 - **À chaque changement de `src/core` ou `src/data` : republier aussi le serveur** (`cd serveur && npm run deploy`), sinon les scores honnêtes seront refusés avec « Recharge la page ». `empreinte.mjs` compare les versions.
 - Essai local : `cd serveur && npm run dev -- --port 8799`, puis construire le jeu avec `VITE_CLASSEMENT=http://127.0.0.1:8799`.
-- Retirer un joueur : envoi sur `/retirer` avec le secret `ADMIN` (à créer avec `wrangler secret put ADMIN`).
+- Serveur en ligne : `https://unskilled-classement.unskilled-classement.workers.dev` (compte Cloudflare de Nayko, offre gratuite).
+- Retirer un joueur : envoi de `{admin, name}` sur `/retirer`. Le secret `ADMIN` est dans `serveur/.dev.vars`, hors de Git.
 - Limite connue : un programme qui joue vraiment bien passe la vérification.
