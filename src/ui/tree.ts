@@ -4,24 +4,34 @@ import { fill, T } from '../i18n';
 import { modText, statChanges, statValue } from '../i18n/items';
 import { DATA } from '../data';
 import { STATS } from '../data/schemas';
-import { iconPath } from './icons';
+import ICONES from '../dragon/images/icones.png';
+import { ICON, iconIndex, iconSpot } from './icons';
 import { uiScale } from './panels';
 
 const SIZES = { start: 28, small: 17, notable: 27, keystone: 33 };
 /** Ni rouge-orangé (danger), ni rose framboise (vie). */
 const SECTORS: Record<string, string> = { vigueur: '#8fd16a', force: '#f2c14e', fureur: '#e8a0d8', vitesse: '#7fd8e8', rempart: '#b4bfd6', esprit: '#8fa4ff' };
 
-const paths = new Map<string, Path2D>();
-/** Pictogramme centré sur un nœud. */
-function glyph(g: CanvasRenderingContext2D, name: string, x: number, y: number, size: number, color: string): void {
-  let path = paths.get(name);
-  if (!path) paths.set(name, (path = new Path2D(iconPath(name))));
-  g.save();
-  g.translate(x - size / 2, y - size / 2);
-  g.scale(size / 24, size / 24);
-  g.lineWidth = 2.6; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = color;
-  g.stroke(path);
-  g.restore();
+const icons = new Image(), faded = document.createElement('canvas');
+icons.src = ICONES;
+/** Les icônes des nœuds hors de portée, en gris. */
+function gray(): HTMLCanvasElement {
+  if (faded.width !== icons.naturalWidth && icons.naturalWidth) {
+    faded.width = icons.naturalWidth; faded.height = icons.naturalHeight;
+    const c = faded.getContext('2d')!;
+    c.filter = 'grayscale(.45) brightness(.88)';
+    c.drawImage(icons, 0, 0);
+  }
+  return faded;
+}
+/** Icône centrée sur un nœud. */
+function glyph(g: CanvasRenderingContext2D, name: string, x: number, y: number, size: number, lit: boolean): void {
+  const i = iconIndex(name), from = lit ? icons : gray();
+  if (i < 0 || !icons.naturalWidth || !from.width) return;
+  const at = iconSpot(i);
+  // De près, des pixels nets ; de loin, une image réduite qui reste lisible.
+  g.imageSmoothingEnabled = size * g.getTransform().a < ICON;
+  g.drawImage(from, at.x, at.y, ICON, ICON, x - size / 2, y - size / 2, size, size);
 }
 
 /** Arbre passif : une grande carte qu'on fait glisser et qu'on agrandit. */
@@ -292,7 +302,7 @@ export class PassivesPanel {
         const o = c.tree.get(l)!;
         const both = owned(n.id) && owned(l);
         const planned = (route.has(n.id) || owned(n.id)) && (route.has(l) || owned(l)) && !both;
-        g.strokeStyle = both ? '#ffe27a' : planned ? (affordable ? '#ffffff' : '#ff8fb0') : '#6d5ea3';
+        g.strokeStyle = both ? '#ffe27a' : planned ? (affordable ? '#ffffff' : '#ff8fb0') : '#4d4668';
         g.lineWidth = both || planned ? 7 : 3;
         g.beginPath(); g.moveTo(n.x, n.y); g.lineTo(o.x, o.y); g.stroke();
       }
@@ -306,13 +316,14 @@ export class PassivesPanel {
       else if (n.kind === 'notable') for (let i = 0; i < 4; i++) g.lineTo(n.x + Math.cos((i / 4) * Math.PI * 2) * r, n.y + Math.sin((i / 4) * Math.PI * 2) * r);
       else g.arc(n.x, n.y, r, 0, Math.PI * 2);
       g.closePath();
-      g.fillStyle = mine ? color : route.has(n.id) ? '#6a5a9c' : '#2a2050';
+      g.fillStyle = mine ? '#4a2a1e' : route.has(n.id) ? '#3a2f5c' : '#141022';
       g.fill();
+      if (mine) { g.globalAlpha = 0.35; g.fillStyle = color; g.fill(); g.globalAlpha = 1; }
       g.lineWidth = open || n === this.hover ? 5 : 3.5;
-      g.strokeStyle = mine ? '#fff3c4' : open || (route.has(n.id) && affordable) ? '#ffffff' : color;
+      g.strokeStyle = mine ? '#f8e6a0' : open || (route.has(n.id) && affordable) ? '#ffffff' : color;
       g.stroke();
       const symbol = n.keystone ? 'keystone' : n.kind === 'start' ? (n.name === 'briselame' ? 'arme' : n.name!) : n.mods[0]!.stat;
-      glyph(g, symbol, n.x, n.y, r * (n.kind === 'notable' ? 0.95 : 1.15), mine ? '#2b1d3a' : open ? '#ffffff' : color);
+      glyph(g, symbol, n.x, n.y, r * (n.kind === 'notable' ? 1.2 : 1.55), mine || open || route.has(n.id));
     }
     g.globalAlpha = 1;
     // Noms des secteurs et des nœuds marquants, lisibles de loin.
@@ -320,7 +331,7 @@ export class PassivesPanel {
     g.lineJoin = 'round';
     const text = (label: string, x: number, y: number, size: number, color: string) => {
       g.font = `700 ${size}px system-ui, sans-serif`;
-      g.lineWidth = 5; g.strokeStyle = '#1e1437'; g.strokeText(label, x, y);
+      g.lineWidth = 5; g.strokeStyle = '#0a0612'; g.strokeText(label, x, y);
       g.fillStyle = color; g.fillText(label, x, y);
     };
     const p = T.passives;

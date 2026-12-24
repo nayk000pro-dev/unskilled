@@ -25,9 +25,9 @@ export class Minimap {
     // La tour de Tremblin montre d'avance les coffres et la sortie.
     const scouted = w.character.village.levels.tour >= 1;
     const size = this.large ? 520 : 190;
-    if (this.canvas.width !== size) { this.canvas.width = size; this.canvas.height = size * 0.6; }
+    if (this.canvas.width !== size / 2) { this.canvas.width = size / 2; this.canvas.height = size * 0.3; this.canvas.style.width = `${size}px`; }
     const c = this.canvas.getContext('2d')!;
-    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.setTransform(0.5, 0, 0, 0.5, 0, 0);
     c.clearRect(0, 0, size, size);
     const cell = this.large ? 62 : 30;
     // Projection isométrique centrée sur le héros.

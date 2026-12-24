@@ -18,8 +18,8 @@ Demandée par Nayko le 24/12 (« cette nouvelle DA que j'adore ») : tout le jeu
 | PNJ, visiteurs, animaux, village-refuge, portraits | dessinés (`src/dragon/village.ts`, `images/village.png`, `images/visages.png`, planche refaite par `outils/dessins/village.mjs`) |
 | Montures (et le héros en selle) | à dessiner |
 | Armes en main et 24 cosmétiques | invisibles sur le nouveau héros, à dessiner |
-| Objets, butin, gemmes, icônes de compétences | ancien style |
-| Barres, globes, menus, inventaire, arbre, carte, établi | ancien style ; maquettes faites |
+| Objets, butin, gemmes, icônes de compétences et de statistiques | dessinés (`images/icones.png`, refait par `outils/dessins/icones.mjs`) |
+| Barres, cercles de vie et de mana, menus, inventaire, arbre, carte, établi | dessinés (`src/dragon/interface`, refait par `outils/dessins/interface.mjs`) |
 | Écran titre, récits illustrés, ciels | ancien style ; maquette du titre faite |
 
 ## Jalons (retour de Nayko entre chaque)

@@ -20,6 +20,7 @@ import type { DamageType, Minor } from '../data/schemas';
 import { fill, T } from '../i18n';
 import { itemName, materialsText } from '../i18n/items';
 import type { Hud } from '../ui/hud';
+import { itemFrame } from '../ui/panels';
 import type { Bindings } from './bindings';
 import { Input } from './input';
 import type { DamageNumbers } from './settings';
@@ -60,7 +61,7 @@ import { makeSnowTextures } from './snow-art';
 import { FENCE, makeFences } from './fence-art';
 import { DangerLayer } from './danger-view';
 import { DIGIT, makeBlinks, makeDigits, makeFloor, makeTextures } from './textures';
-import { dressTextures, faceOf, gait, loadDragons, makeRoomFloor, wearDragons, type Hosts } from '../dragon';
+import { dressTextures, faceOf, gait, ICON_SHEET, loadDragons, makeRoomFloor, wearDragons, type Hosts } from '../dragon';
 
 const DANGER = 0xff5a1f;
 /** Étincelles des Dons. */
@@ -856,7 +857,7 @@ export class ArenaScene extends Phaser.Scene {
     const actors = this.world.life!.actors;
     while (this.folk.length < actors.length) {
       const a = actors[this.folk.length]!;
-      const bubble = this.add.text(0, 0, '', { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: '14px', color: '#2b1d3a', backgroundColor: '#fff8ee', padding: { x: 9, y: 5 }, align: 'center', wordWrap: { width: 220 } }).setOrigin(0.5, 1).setDepth(150001);
+      const bubble = this.add.text(0, 0, '', { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: '14px', color: '#efe6d6', backgroundColor: '#17122a', padding: { x: 9, y: 5 }, align: 'center', wordWrap: { width: 220 } }).setOrigin(0.5, 1).setDepth(150001);
       this.folk.push({ a, img: this.add.image(0, 0, human(a) ? `folk_${a.id}` : a.kind === 'voleur' ? 'navet' : a.kind === 'pingouin' ? 'glacon' : a.kind === 'crabe' ? 'pincette' : a.kind).setOrigin(0.5, 0.92), tool: this.add.image(0, 0, 'balai').setVisible(false), shadow: this.add.image(0, 0, 'shadow').setDepth(FLOOR_DEPTH + 2).setScale(a.kind === 'folk' || a.kind === 'musicien' ? 0.9 : a.kind === 'poussin' ? 0.45 : 0.75), label: this.sign(15, '#ffe27a'), say: bubble, bang: this.sign(30, '#8fe8ff') });
     }
     const bubbles: { x: number; y: number; w: number; h: number }[] = [];
@@ -3196,7 +3197,7 @@ export class ArenaScene extends Phaser.Scene {
         const p = toScreen(g.x, g.y);
         const color = RARITY_COLORS[g.item.rarity];
         v = {
-          icon: this.add.image(p.x, p.y - 8, 'objet').setTint(Phaser.Display.Color.HexStringToColor(color).color).setDepth(p.y),
+          icon: this.add.image(p.x, p.y - 8, ICON_SHEET, itemFrame(g.item)).setScale(2).setDepth(p.y),
           label: this.add.text(p.x, p.y - 34, itemName(g.item), {
             fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: '13px', color, backgroundColor: 'rgba(25,18,45,0.8)', padding: { x: 6, y: 3 },
           }).setOrigin(0.5).setDepth(150000),
@@ -3216,7 +3217,10 @@ export class ArenaScene extends Phaser.Scene {
         const p = toScreen(g.x, g.y);
         for (const [w, a] of [[26, 0.14], [12, 0.28], [4, 0.7]] as const) this.fx.fillStyle(beam, a).fillRect(p.x - w / 2, p.y - 330, w, 325);
       }
-      v.icon.setScale(1 + Math.sin(this.clock * 5 + g.id) * 0.12);
+      // L'objet flotte au-dessus d'une lueur de sa rareté.
+      const at = toScreen(g.x, g.y), glow = Phaser.Display.Color.HexStringToColor(RARITY_COLORS[g.item.rarity]).color;
+      for (const [r, a] of [[20, 0.2], [13, 0.35]] as const) this.fx.fillStyle(glow, a).fillEllipse(at.x, at.y + 6, r * 2, r);
+      v.icon.setY(at.y - 12 + Math.round(Math.sin(this.clock * 3 + g.id) * 1.5) * 2);
     }
     for (const [id, v] of this.drops) {
       if (live.has(id)) continue;

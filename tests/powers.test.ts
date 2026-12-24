@@ -8,7 +8,7 @@ import { STEP, World } from '../src/core/world';
 import { DATA } from '../src/data';
 import type { Minor } from '../src/data/schemas';
 import { skillWords, T } from '../src/i18n';
-import { iconPath } from '../src/ui/icons';
+import { iconIndex } from '../src/ui/icons';
 
 const BOSSES = DATA.powers.majors.map((m) => m.boss);
 const nobody = () => new Character(DATA, 'aventurier');
@@ -39,10 +39,10 @@ describe('aventurier sans pouvoir', () => {
     for (const m of DATA.powers.majors) {
       expect(T.powers.hints[m.boss as keyof typeof T.powers.hints].length).toBeGreaterThan(20);
       if ('style' in m) expect(T.powers.styles[m.style as keyof typeof T.powers.styles]).toHaveLength(2);
-      else { expect(T.skills.list[m.skill as keyof typeof T.skills.list]).toHaveLength(2); expect(iconPath(m.skill)).not.toBe(''); }
+      else { expect(T.skills.list[m.skill as keyof typeof T.skills.list]).toHaveLength(2); expect(iconIndex(m.skill)).toBeGreaterThanOrEqual(0); }
     }
-    for (const { id } of DATA.powers.minors) { expect(T.powers.small[id]).toHaveLength(2); expect(iconPath(id), id).not.toBe(''); }
-    for (const id of ['coup', 'aventurier']) expect(iconPath(id)).not.toBe('');
+    for (const { id } of DATA.powers.minors) { expect(T.powers.small[id]).toHaveLength(2); expect(iconIndex(id), id).toBeGreaterThanOrEqual(0); }
+    for (const id of ['coup', 'aventurier']) expect(iconIndex(id)).toBeGreaterThanOrEqual(0);
     expect(skillWords('derniere_heure', 'faucheuse').join()).not.toMatch(/Fureur/);
   });
   it('les conseils sautent la deuxième compétence, puis expliquent les étincelles', () => {

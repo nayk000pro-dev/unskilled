@@ -12,7 +12,7 @@
 @keyframes sprite-idle { to { background-position-x: var(--end); } }
 .trial-skills { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
 .trial-skills li { display: flex; align-items: center; gap: 8px; padding: 2px; text-align: left; border: 16px solid transparent; border-width: 8px; border-image: url("../dragon/interface/case.png") 8 fill / 16px; }
-.trial-skills svg { display: block; width: 34px; height: 34px; } .trial-skills b { display: block; font-size: 14px; }
+.trial-skills .pic { margin: -8px 0; } .trial-skills b { display: block; font-size: 14px; }
 .trial kbd { display: inline-block; margin-top: 2px; padding: 0 7px; font: 700 12px/1.5 system-ui, sans-serif; color: #120c22; background: #c9a86a; }
 .trial-scale { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 20px; font-size: 14px; color: #cfc4e0; }
 .trial-best { color: #cfc4e0; } .trial-record { font-weight: 700; color: #b6d957; } .trial-past { font-size: 13px; color: #a99cc4; } .trial-past:empty { display: none; }

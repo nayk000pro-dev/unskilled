@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import type { Item } from '../core/items';
 import { peeks, quiet, type Riddle } from '../core/secrets';
 import type { World } from '../core/world';
+import { ICON_SHEET } from '../dragon';
+import { itemFrame } from '../ui/panels';
 import { toScreen } from './iso';
 import { BELLS, REGIONS } from './secret-art';
 
@@ -66,7 +68,7 @@ export class SecretView {
     this.wares = w.hideout!.wares.map((o) => {
       const { text, color } = name(o.item), base = this.place('socle', o.x, o.y), p = toScreen(o.x, o.y);
       base.setOrigin(0.5, 0.72).setDepth(p.y);
-      return { icon: this.place('objet', o.x, o.y).setTint(Phaser.Display.Color.HexStringToColor(color).color).setDepth(p.y + 1), label: this.write(text, p.x, p.y - 82, color) };
+      return { icon: this.place(ICON_SHEET, o.x, o.y).setFrame(itemFrame(o.item)).setScale(2).setDepth(p.y + 1), label: this.write(text, p.x, p.y - 82, color) };
     });
   }
 

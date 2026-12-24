@@ -10,7 +10,7 @@ import { type SkillDef, type StatId, STATS } from '../data/schemas';
 import { type Bindings, SKILL_ACTIONS } from '../game/bindings';
 import { bossText, fill, T } from '../i18n';
 import { baseName, itemName, materialsText, modText, pieceText, slotName, statChanges, statValue, uniqueText } from '../i18n/items';
-import { icon } from './icons';
+import { icon, iconIndex } from './icons';
 
 export function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = ''): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -30,7 +30,9 @@ export const uiScale = (): number => Number(document.documentElement.style.getPr
 
 /** Armes et seconde main ont un dessin par classe. */
 const own = (slot: string, cls?: string): string => (cls && cls !== 'briselame' && (slot === 'arme' || slot === 'second') ? `${slot}_${cls}` : slot);
-export const itemIcon = (item: Item): string => icon(own(item.type, DATA.bases[item.base]?.class));
+const picture = (item: Item): string => own(item.type, DATA.bases[item.base]?.class);
+export const itemIcon = (item: Item): string => icon(picture(item));
+export const itemFrame = (item: Item): number => Math.max(0, iconIndex(picture(item)));
 
 const ARROWS = { up: '▲', down: '▼', mixed: '◆', same: '' } as const;
 const lines = (item: Item): HTMLElement[] => [

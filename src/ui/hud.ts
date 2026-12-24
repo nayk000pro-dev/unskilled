@@ -20,7 +20,7 @@ import { icon } from './icons';
 import { withKeys } from './keys';
 import { Minimap } from './minimap';
 import { faceOf } from '../dragon';
-import { skillText, uiScale, windowScale } from './panels';
+import { skillText, windowScale } from './panels';
 
 function el(html: string): HTMLElement {
   const t = document.createElement('template');
@@ -341,8 +341,6 @@ export class Hud {
     if (this.owner !== w.character) { this.owner = w.character; this.lifeGlobe.reset(); this.manaGlobe.reset(); this.trophies = conquered(w.character, DATA); }
     // Une pierre se sertit sous les yeux du joueur, pas derrière la cérémonie.
     if (!document.body.classList.contains('reading')) this.trophies = conquered(w.character, DATA);
-    const sharp = Math.min(3, devicePixelRatio * uiScale());
-    this.lifeGlobe.resize(sharp); this.manaGlobe.resize(sharp);
     this.lifeGlobe.update({ value: h.life, max: stats.life, barrier: h.barrier }, dt);
     this.manaGlobe.update({ value: h.mana, max: stats.mana, awake: gifted(w.character, DATA), bosses: this.trophies }, dt);
     this.text('lifeText', `${Math.ceil(h.life)} / ${Math.round(stats.life)}${stats.barrier > 0 ? `\n+ ${Math.round(h.barrier)}` : ''}`);

@@ -11,6 +11,7 @@ import { toScreen } from '../game/iso';
 import type { MonsterActs, MonsterRigs } from '../game/monster-rig';
 import { makeRoomFloor as oldFloor } from '../game/textures';
 import DECOR from './decor.json';
+import ICONES from './icones.json';
 import { dressSpells, isDrawn, wearSpells } from './sorts';
 import { dressVillage, inVillage } from './village';
 
@@ -40,6 +41,7 @@ const facingOf = (x: number, y: number, was: number) => {
   return x >= 0 ? (up ? 3 : 0) : up ? 2 : 1;
 };
 const sheet = (id: string) => `dragon_${id}`;
+export const ICON_SHEET = 'dragon_icones';
 /** Une créature change d'image selon sa phase ou son humeur : même feuille. */
 const idOf = (key: string): string => /^(bernard|maurice)\d?(_compte)?$/.exec(key)?.[1] ?? ({ epouvantail_eveil: 'epouvantail', bonhomme_demi: 'bonhomme' } as Record<string, string>)[key] ?? key;
 
@@ -55,7 +57,8 @@ export function idleSprite(id: string): HTMLElement {
 export function loadDragons(scene: Phaser.Scene): void {
   for (const [path, url] of Object.entries(FILES)) {
     const id = path.slice(path.lastIndexOf('/') + 1, -4), s = SHEETS[id];
-    if (s) scene.load.spritesheet(sheet(id), url, { frameWidth: s.w, frameHeight: s.h });
+    if (id === 'icones') scene.load.spritesheet(ICON_SHEET, url, { frameWidth: ICONES.size, frameHeight: ICONES.size });
+    else if (s) scene.load.spritesheet(sheet(id), url, { frameWidth: s.w, frameHeight: s.h });
     else scene.load.image(sheet(id), url);
   }
 }
@@ -74,7 +77,7 @@ function swap(scene: Phaser.Scene, key: string, from: string, cut: Cut, at: numb
 
 /** À appeler après tous les `make…Textures` et avant la première image posée : décors, et image fixe de chaque créature. */
 export function dressTextures(scene: Phaser.Scene): void {
-  for (const id of [...Object.keys(SHEETS), 'decor', 'sols', 'sorts', 'village']) scene.textures.get(sheet(id)).setFilter(Phaser.Textures.FilterMode.NEAREST);
+  for (const id of [...Object.keys(SHEETS), 'decor', 'sols', 'sorts', 'village', 'icones']) scene.textures.get(sheet(id)).setFilter(Phaser.Textures.FilterMode.NEAREST);
   dressSpells(scene, sheet('sorts'));
   dressVillage(scene, sheet('village'));
   const at: Record<string, number> = { rock: 0.66, rock_neiges: 0.66, rock_plage: 0.66, haie: 71 / 104, haie_neiges: 83 / 116, haie_plage: 79 / 112, coffre: 0.5, coffre_ouvert: 0.5, portail: 0.5 };
