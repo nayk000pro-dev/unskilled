@@ -10,7 +10,7 @@ export class HolidayView {
   private readonly shade: Phaser.GameObjects.Image;
   private readonly top: Phaser.GameObjects.Image;
   private readonly balls: Phaser.GameObjects.Image[] = [];
-  private readonly tide: Phaser.GameObjects.Graphics;
+  readonly tide: Phaser.GameObjects.Graphics;
 
   constructor(private readonly scene: Phaser.Scene, private readonly sprite: Sprite, floor: number) {
     this.shade = scene.add.image(0, 0, 'ombre_parasol').setDepth(floor + 0.62).setVisible(false);

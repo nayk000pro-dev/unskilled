@@ -38,7 +38,7 @@ export class NatureView {
   private readonly bits: Bit[] = [];
   private readonly prints: { img: Img; t: number }[] = [];
   private readonly splashes: { x: number; y: number; t: number }[] = [];
-  private readonly pond: Phaser.GameObjects.Graphics;
+  readonly pond: Phaser.GameObjects.Graphics;
   private walls: readonly Img[] = [];
   private spots: P[] = [];
   private perches: P[] = [];
@@ -94,8 +94,9 @@ export class NatureView {
         const def = (edge && i === 0 ? tall : low)[Math.floor(rng.next() * (edge && i === 0 ? tall : low).length)]!;
         const along = (rng.next() - 0.5) * TILE * 0.7, near = -TILE * (0.36 - i * 0.12);
         const x = edge ? cx + (back ? near : along) : cx + (rng.next() - 0.5) * TILE * 0.8, y = edge ? cy + (back ? along : near) : cy + (rng.next() - 0.5) * TILE * 0.8;
-        const img = place(def.key, x, y), size = 0.8 + rng.next() * 0.35;
-        img.setOrigin(0.5, 0.95).setDepth(img.y).setScale(size).setFlipX(def.key !== 'pl_fanion' && rng.next() < 0.5).setVisible(false);
+        const img = place(def.key, x, y);
+        rng.next();
+        img.setOrigin(0.5, 0.95).setDepth(img.y).setFlipX(def.key !== 'pl_fanion' && rng.next() < 0.5).setVisible(false);
         this.plants.push({ img, x, y, flex: def.flex, bend: 0, speed: 0, soft: def.flex > 0.75 && def.key !== 'pl_palme', cut: false });
       }
     }
@@ -324,7 +325,7 @@ export class NatureView {
     // Ombres de nuages : très larges, très douces, et sous tout le reste.
     this.clouds.forEach((c, i) => {
       const w = view.width + 1900, h = view.height + 900, x = clock * 26 + i * w * 0.5, y = i * h * 0.45 + clock * 5;
-      c.setPosition(view.x - 950 + ((((x - view.x) % w) + w) % w), view.y - 450 + ((((y - view.y) % h) + h) % h)).setScale(2.6 - i * 0.6, 2.3 - i * 0.5).setAlpha(this.region === 'neiges' ? 0.24 : 0.36).setVisible(!this.light);
+      c.setPosition(view.x - 950 + ((((x - view.x) % w) + w) % w), view.y - 450 + ((((y - view.y) % h) + h) % h)).setScale(2).setAlpha(this.region === 'neiges' ? 0.24 : 0.36).setVisible(!this.light);
     });
   }
 }

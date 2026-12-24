@@ -77,7 +77,7 @@ export class ShadowView {
 
   private figure(x: number, y: number, facing: number, alpha: number, clock: number): void {
     const p = toScreen(x, y), sway = Math.sin(clock * 9 + x) * 0.03;
-    this.image(this.look).setOrigin(0.5, 0.92).setPosition(p.x, p.y).setDepth(p.y - 0.5).setFlipX(facing < 0).setScale(1.2 * (1 + sway), 1.2 * (1 - sway)).setAlpha(alpha);
+    this.image(this.look).setOrigin(0.5, 0.92).setPosition(p.x, p.y).setDepth(p.y - 0.5).setFlipX(facing < 0).setScale(1 + sway, 1 - sway).setAlpha(alpha);
   }
 
   /** `ground` : un cercle posé au sol, en points d'écran. */

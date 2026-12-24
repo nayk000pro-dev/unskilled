@@ -108,7 +108,7 @@ export function render(m,w,h,ox,oy,o={}){
    else if(T==='wood')v+=(noise(l[0]*1.4,l[1]*1.4,l[2]*.16)-.5)*.55;
    else if(T==='cloth')v+=(noise(l[0]*.7,l[1]*.7,l[2]*.12)-.5)*.34;
    else if(T==='shingle'){const H=q.row??6.5,row=Math.floor(P[2]/H),u=(Math.abs(n[0])>Math.abs(n[1])?P[1]:P[0])/(H*1.25)+(row&1)*.5,fu=u-Math.floor(u),fz=P[2]/H-row,lip=.2+Math.abs(fu-.5)**2*2;v+=(hash(Math.floor(u),row,5)-.5)*.16;if(fz<lip-.02)v-=.34;else if(fz<lip+.2)v+=.13}
-   else if(T==='brick'){const row=Math.floor(P[2]/6),u=(Math.abs(n[0])>Math.abs(n[1])?P[1]:P[0])/11+(row&1)*.5;const fz=P[2]/6-row,fu=u-Math.floor(u);if(Math.abs(n[2])<.6){v+=(hash(Math.floor(u),row,3)-.5)*.24;if(fz<.17||fu<.1)v-=.26;else if(fz>.8)v+=.1}else v+=(noise(P[0]*.25,P[1]*.25)-.5)*.3}}
+   else if(T==='brick'){const row=Math.floor(P[2]/6),u=(Math.abs(n[0])>Math.abs(n[1])?P[1]:P[0])/(q.bw??11)+(row&1)*.5;const fz=P[2]/6-row,fu=u-Math.floor(u);if(Math.abs(n[2])<.6){v+=(hash(q.bw?(Math.floor(u)%4+4)%4:Math.floor(u),row,3)-.5)*.24;if(fz<.17||fu<.1)v-=.26;else if(fz>.8)v+=.1}else v+=(noise(P[0]*.25,P[1]*.25)-.5)*.3}}
   const rim=dot(n,B);let k=Math.floor(v*4.6+BAYER[(y&3)*4+(x&3)]*(o.dither??.32));k=clamp(k,0,3);if(rim>.62&&sh===1||v>.93)k=4;else if(rim>.45&&k<2)k++;
   if(q.dim)k=Math.max(0,k-q.dim);idx[i]=k}
  // Pixels isolés effacés : la forme reste lisible.

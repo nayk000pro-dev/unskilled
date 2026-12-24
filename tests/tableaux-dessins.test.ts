@@ -3,6 +3,8 @@ import ART from '../src/dragon/tableaux.json';
 import { DATA } from '../src/data';
 import { armOf } from '../src/dragon/heros';
 import HEROS from '../src/dragon/heros.json';
+import OBJETS from '../src/dragon/objets.json';
+import PROPS from '../src/dragon/images/objets.png?inline';
 import SHEET from '../src/dragon/images/tableaux.png?inline';
 import VILLAGE from '../src/dragon/village.json';
 import STORIES from '../src/ui/story-art?raw';
@@ -40,4 +42,21 @@ describe('héros, armes et montures dessinés', () => {
   it('chaque monture a ses deux couches et la place du cavalier', () => {
     for (const id of Object.keys(DATA.mounts.list)) { expect(montures![id]).toHaveLength(80 * 6); expect(montures![`${id}_place`]).toHaveLength(80); }
   });
+});
+
+describe('décors, énigmes, pièges et ciels dessinés', () => {
+  const art = OBJETS as unknown as Record<string, number[]>, regions = ['potager', 'neiges', 'plage'];
+  it('chaque dessin tient dans sa planche, avec son point d’appui', () => {
+    const png = atob(PROPS.split(',')[1]!), size = (i: number) => (png.charCodeAt(i + 2) << 8) | png.charCodeAt(i + 3), w = size(16), h = size(20);
+    for (const a of Object.values(art)) { expect(a).toHaveLength(8); expect(a[0]! + a[2]!).toBeLessThanOrEqual(w); expect(a[1]! + a[3]!).toBeLessThanOrEqual(h); for (const f of a.slice(6)) { expect(f).toBeGreaterThanOrEqual(0); expect(f).toBeLessThanOrEqual(1); } }
+  });
+  it('chaque région a ses murets, ses pièges, ses cloches et ses nains', () => {
+    for (const r of regions) {
+      for (const p of ['xa', 'xb', 'xc', 'ya', 'yb', 'yc']) expect(art).toHaveProperty(`muret_${r}_${p}`);
+      for (const k of ['claque', 'jets', 'rouleau', 'barrage', 'cachette', 'brin', 'oiseau', 'bete']) expect(art).toHaveProperty(`${k}_${r}`);
+      for (let i = 0; i < 4; i++) expect(art).toHaveProperty(`cloche_${r}_${i}`);
+      for (let i = 0; i < 5; i++) expect(art).toHaveProperty(`nain_${r}_${i}`);
+    }
+  });
+  it('les dix chiffres des dégâts ont la même largeur', () => { expect(art.chiffres!.slice(2, 4)).toEqual([150, 23]); });
 });

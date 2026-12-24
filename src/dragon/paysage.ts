@@ -13,8 +13,8 @@ const grain = (x: number, y: number) => BAYER[(y & 3) * 4 + (x & 3)]!;
 /** Hasard fixe : le même décor à chaque image. */
 export const seed = (i: number) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
 export const ease = (x: number) => { const k = Math.max(0, Math.min(1, x)); return k * k * (3 - 2 * k); };
-const hash = (x: number, y: number, z: number) => { let h = (x * 374761393 + y * 668265263 + z * 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-function noise(x: number, y: number, z = 0): number {
+export const hash = (x: number, y: number, z: number) => { let h = (x * 374761393 + y * 668265263 + z * 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+export function noise(x: number, y: number, z = 0): number {
   const X = Math.floor(x), Y = Math.floor(y), s = (t: number) => t * t * (3 - 2 * t), a = s(x - X), b = s(y - Y);
   const p = hash(X, Y, z), q = hash(X + 1, Y, z), r = hash(X, Y + 1, z), t = hash(X + 1, Y + 1, z);
   return p + (q - p) * a + (r - p) * b + (p - q - r + t) * a * b;

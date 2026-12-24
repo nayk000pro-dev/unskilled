@@ -5,12 +5,13 @@
  */
 import * as Phaser from 'phaser';
 import { frameFor } from './angle';
+import { LOOSE } from './objets';
 import SORTS from './sorts.json';
 
 /** `at` : place de chaque image dans la planche. `turn` : l'angle se compte au sol ou à l'écran. */
 interface Art { w: number; h: number; at: number[]; turn?: string; /** Les images ne couvrent qu'un demi-tour. */ half?: number; /** L'image montre une vraie portée : sa taille ne s'arrondit pas. */ free?: number; /** Une autre image quand elle est très petite, ou très grande, et le seuil. */ small?: [string, number]; big?: [string, number] }
 type Img = Phaser.GameObjects.Image;
-const ART = SORTS as unknown as Record<string, Art>, ZOOM = 2, ROW = 8;
+const ART = SORTS as unknown as Record<string, Art>, ZOOM = 2, ROW = 8, PLAIN: Art = { w: 1, h: 1, at: [0, 0] };
 
 export const isDrawn = (key: string): boolean => key in ART;
 
@@ -73,7 +74,7 @@ export function wearSpells(scene: Phaser.Scene, pens: Phaser.GameObjects.Graphic
       const img = o as Img;
       if (!img.visible || !img.texture) continue;
       const key = img.texture.key;
-      let a = ART[key];
+      let a: Art | undefined = ART[key] ?? (LOOSE.has(key) ? PLAIN : undefined);
       if (!a) continue;
       kept.push({ img, key, x: img.x, y: img.y, r: img.rotation, sx: img.scaleX, sy: img.scaleY, ox: img.originX, oy: img.originY });
       let size = Math.abs(img.scaleX);

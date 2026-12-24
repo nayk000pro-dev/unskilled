@@ -28,7 +28,7 @@ import { BOMB } from '../core/champions';
 import { toScreen, toWorld } from './iso';
 import type { Stand } from '../core/events';
 import type { Scene } from '../core/scenes';
-import { diggable, onCourt, resting, scoops, signal } from '../core/shore';
+import { diggable, resting, scoops, signal } from '../core/shore';
 import { warmth } from '../core/winter';
 import { HOUSE, makeVillage } from './village-art';
 import { COVER } from '../core/boss';
@@ -62,6 +62,7 @@ import { FENCE, makeFences } from './fence-art';
 import { DangerLayer } from './danger-view';
 import { DIGIT, makeBlinks, makeDigits, makeFloor, makeTextures } from './textures';
 import { dressTextures, faceOf, gait, ICON_SHEET, loadDragons, makeRoomFloor, wearDragons, type Hosts } from '../dragon';
+import { paintCourt } from '../dragon/bassins';
 
 const DANGER = 0xff5a1f;
 /** Étincelles des Dons. */
@@ -370,7 +371,7 @@ export class ArenaScene extends Phaser.Scene {
     this.bossSay = this.add.text(0, 0, '', { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: '17px', color: '#2b1d3a', backgroundColor: '#fff8ee', padding: { x: 11, y: 6 }, align: 'center', wordWrap: { width: 260 } }).setOrigin(0.5, 1).setDepth(150001).setVisible(false);
     window.addEventListener('keydown', (e) => { if (this.intro && !e.repeat && (e.code === 'Space' || e.code === 'Enter')) this.intro.t = INTRO; });
     this.sword = this.add.image(0, 0, 'sword').setOrigin(0.05, 0.5);
-    wearDragons(this, this as unknown as Hosts, [this.ink, this.marks, this.fx, ...this.danger.pens, ...this.weather.pens]);
+    wearDragons(this, this as unknown as Hosts, [this.ink, this.marks, this.fx, ...this.danger.pens, ...this.weather.pens, this.nature.pond, this.holiday.tide]);
     this.shell = this.add.image(0, 0, 'coquille_heros').setOrigin(0.5, 0.94).setVisible(false);
     for (let i = 0; i < 300; i++) { this.bolts.push(this.add.image(0, 0, 'bolt').setVisible(false)); this.tails.push([]); }
     for (let i = 0; i < 80; i++) this.planted.push(this.add.image(0, 0, 'fleche_plantee').setOrigin(1, 0.5).setVisible(false));
@@ -1083,11 +1084,8 @@ export class ArenaScene extends Phaser.Scene {
     }
     if (zone.volley) {
       const c = zone.volley, p = toScreen(c.x, c.y), { length: l, width: b } = DATA.events.summer.volley;
-      const quad = (u0: number, u1: number, v: number) => [[u0, -v], [u1, -v], [u1, v], [u0, v]].map(([u, w]) => { const q = onCourt(c, u!, w!), s = toScreen(q.x, q.y); return new Phaser.Math.Vector2(s.x, s.y); });
-      const lines = this.add.graphics().setDepth(FLOOR_DEPTH + 0.2);
-      lines.fillStyle(0xf3deb4, 0.75).fillPoints(quad(-l - 8, l + 8, b + 8), true);
-      lines.lineStyle(6, 0x4fa8d8, 0.9).strokePoints(quad(-l, l, b), true).lineStyle(4, 0x4fa8d8, 0.7).strokePoints(quad(0, 0, b), true);
-      this.scenery.push(lines as unknown as Phaser.GameObjects.Image);
+      paintCourt(this, `terrain_${c.along}`, l, b, c.along);
+      this.place(`terrain_${c.along}`, c.x, c.y).setDepth(FLOOR_DEPTH + 0.2);
       const net = this.place('filet', c.x, c.y).setOrigin(126 / 252, 147 / 214);
       net.setFlipX(c.along === 'y').setDepth(p.y).setScale(0.98);
       view.seal = this.prop('otarie', c.x, c.y);

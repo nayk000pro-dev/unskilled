@@ -38,7 +38,7 @@ export function makeSkyTextures(scene: Phaser.Scene): void {
     c.fillStyle = g; c.fillRect(0, 0, 256, 256); c.globalCompositeOperation = 'destination-in';
     const v = c.createLinearGradient(0, 0, 0, 256); v.addColorStop(0, 'rgba(0,0,0,1)'); v.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = v; c.fillRect(0, 0, 256, 256);
   });
-  make(scene, 'brume', 512, 200, (c) => { for (const [x, y, r] of [[120, 110, 100], [230, 85, 110], [330, 115, 115], [420, 95, 85]] as const) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 512, 200); } });
+  make(scene, 'banc_brume', 512, 200, (c) => { for (const [x, y, r] of [[120, 110, 100], [230, 85, 110], [330, 115, 115], [420, 95, 85]] as const) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 512, 200); } });
   // Mer de nuages, loin sous l'île : à plat, sans trait, pour rester derrière.
   make(scene, 'nuage_loin', 460, 170, (c) => {
     c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); for (const [x, y, r] of [[80, 115, 45], [150, 85, 62], [240, 70, 66], [325, 92, 54], [390, 118, 40]] as const) { c.moveTo(x + r, y); c.arc(x, y, r, 0, 7); } c.rect(80, 100, 310, 58); c.fill();
@@ -100,12 +100,12 @@ export class SkyView {
     this.wet = scene.add.graphics().setDepth(floor + 0.13);
     this.rainy = scene.add.graphics().setDepth(97200);
     this.zap = scene.add.graphics().setDepth(97300);
-    this.pens = [this.rainy, this.zap];
+    this.pens = [this.wet, this.rainy, this.zap];
     for (let i = 0; i < 8; i++) this.sea.push(add('nuage_loin', floor - 3));
     for (let i = 0; i < 26; i++) this.stars.push(add('etoile_loin', floor - 4));
     for (let i = 0; i < 2; i++) this.curtains.push(add('rideau_aurore', 96050, true));
     for (let i = 0; i < 3; i++) this.rays.push(add('rai', 96100, true).setOrigin(0.5, 0));
-    for (let i = 0; i < 4; i++) this.banks.push(add('brume', 96200));
+    for (let i = 0; i < 4; i++) this.banks.push(add('banc_brume', 96200));
     for (let i = 0; i < LAMPS; i++) this.lamps.push(add('lueur_blanche', 96300, true));
     for (let i = 0; i < FLASHES; i++) this.flashes.push({ img: add('lueur_blanche', 96400, true), t: 0, life: 1, size: 1, x: 0, y: 0 });
   }
@@ -127,7 +127,7 @@ export class SkyView {
     this.tint.setFillStyle(w.tint, 1).setAlpha(w.alpha).setVisible(w.alpha > 0);
     for (let i = 0; i < w.rain; i++) this.drops.push({ x: Math.random() * 4000, y: Math.random() * 4000, k: 0.7 + Math.random() * 0.6 });
     if (w.lit && zone.id !== 'neiges') for (let i = 0; i < 16; i++) this.flies.push({ x: Math.random() * 4000, y: Math.random() * 4000, k: Math.random() * 50 });
-    if (!w.dry) for (let ty = 0; ty < zone.map.height; ty++) for (let tx = 0; tx < zone.map.width; tx++) if (!zone.map.isSolid(tx, ty) && rng.next() < 0.035) place('flaque_pluie', (tx + 0.5) * TILE, (ty + 0.5) * TILE).setDepth(floor + 0.03).setFlipX(rng.next() < 0.5).setScale(0.7 + rng.next() * 0.5);
+    if (!w.dry) for (let ty = 0; ty < zone.map.height; ty++) for (let tx = 0; tx < zone.map.width; tx++) if (!zone.map.isSolid(tx, ty) && rng.next() < 0.035) place('flaque_pluie', (tx + 0.5) * TILE, (ty + 0.5) * TILE).setDepth(floor + 0.03).setFlipX(rng.next() < 0.5);
   }
 
   /** Un éclat de lumière bref : coup, explosion, coffre… Plus fort quand il fait sombre. */
@@ -157,14 +157,14 @@ export class SkyView {
     this.sea.forEach((c, i) => {
       if (light && i > 3) { c.setVisible(false); return; }
       const far = 0.35 + (i % 3) * 0.14, sw = view.width + 1000, sh = view.height + 420, x = i * 397 + clock * (9 + (i % 3) * 7) * w.wind - view.x * far, y = i * 211 - view.y * far;
-      c.setPosition(view.x - 500 + (((x % sw) + sw) % sw), view.y - 210 + (((y % sh) + sh) % sh)).setScale((0.75 + (i % 3) * 0.35) * (i % 2 ? -1 : 1), 0.7 + (i % 3) * 0.25).setTint(w.sea).setAlpha(0.28 + (i % 3) * 0.1).setVisible(true);
+      c.setPosition(view.x - 500 + (((x % sw) + sw) % sw), view.y - 210 + (((y % sh) + sh) % sh)).setFlipX(i % 2 === 1).setTint(w.sea).setAlpha(0.28 + (i % 3) * 0.1).setVisible(true);
     });
-    if (w.lit) this.stars.forEach((s, i) => s.setPosition(view.x + (((i * 263 - view.x * 0.06) % view.width) + view.width) % view.width, view.y + (((i * 151 - view.y * 0.06) % view.height) + view.height) % view.height).setScale(0.35 + (i % 4) * 0.17).setAlpha(0.35 + Math.sin(clock * 2 + i * 2.3) * 0.35).setVisible(true));
-    if (w.aurora) this.curtains.forEach((c, i) => c.setPosition(view.centerX + (i ? 260 : -240) + Math.sin(clock * 0.3 + i * 2) * 90, view.y + 150 + i * 50).setScale(4.6 + Math.sin(clock * 0.45 + i) * 0.5, 1.9).setAlpha(0.28 + Math.sin(clock * 0.8 + i * 2) * 0.1).setVisible(true));
-    if (w.rays) this.rays.forEach((r, i) => r.setPosition(view.x + view.width * (0.22 + i * 0.33) + Math.sin(clock * 0.21 + i * 2) * 60, view.y - 60).setAngle(24).setScale(0.8 + i * 0.25, (view.height + 260) / 256).setAlpha((this.id === 'couchant' ? 0.2 : 0.26) + Math.sin(clock * 0.6 + i * 1.9) * 0.1).setVisible(!light || i === 1));
+    if (w.lit) this.stars.forEach((s, i) => s.setPosition(view.x + (((i * 263 - view.x * 0.06) % view.width) + view.width) % view.width, view.y + (((i * 151 - view.y * 0.06) % view.height) + view.height) % view.height).setScale(i % 3 ? 0.5 : 1).setAlpha(0.35 + Math.sin(clock * 2 + i * 2.3) * 0.35).setVisible(true));
+    if (w.aurora) this.curtains.forEach((c, i) => c.setPosition(view.centerX + (i ? 260 : -240) + Math.sin(clock * 0.3 + i * 2) * 90, view.y + 150 + i * 50).setScale(2).setAlpha(0.28 + Math.sin(clock * 0.8 + i * 2) * 0.1).setVisible(true));
+    if (w.rays) this.rays.forEach((r, i) => r.setPosition(view.x + view.width * (0.22 + i * 0.33) + Math.sin(clock * 0.21 + i * 2) * 60, view.y - 60).setAlpha((this.id === 'couchant' ? 0.2 : 0.26) + Math.sin(clock * 0.6 + i * 1.9) * 0.1).setVisible(!light || i === 1));
     if (w.fog > 0) this.banks.forEach((b, i) => {
       const bw = view.width + 1300, x = i * 610 + clock * (90 + i * 26) * w.wind * 0.5 - view.x * 0.9;
-      b.setPosition(view.x - 650 + (((x % bw) + bw) % bw), view.y + view.height * (0.15 + i * 0.25)).setScale(2.2, 1.3).setAlpha(w.fog * (0.65 + Math.sin(clock * 0.7 + i) * 0.35)).setTint(this.id === 'vent' ? 0xf3d9a4 : 0xffffff).setVisible(!light || i < 2);
+      b.setPosition(view.x - 650 + (((x % bw) + bw) % bw), view.y + view.height * (0.15 + i * 0.25)).setScale(2).setAlpha(w.fog * (0.65 + Math.sin(clock * 0.7 + i) * 0.35)).setTint(this.id === 'vent' ? 0xf3d9a4 : 0xffffff).setVisible(!light || i < 2);
     });
     this.renderRain(view, dt, light, wide, high, wrap);
 
