@@ -1,6 +1,5 @@
 import type Phaser from 'phaser';
 import { DATA } from '../data';
-import { type Look, OUTFITS } from './outfit-art';
 import { blob, INK, make } from './textures';
 
 type C = CanvasRenderingContext2D;
@@ -46,52 +45,4 @@ const isScythe = (id: string): boolean => DATA.cosmetics.weapons[id]?.type === '
 export function makeArms(scene: Phaser.Scene): void {
   for (const [id, draw] of Object.entries(HANDS)) make(scene, `arme_${id}`, isScythe(id) ? 118 : 78, isScythe(id) ? 72 : 28, draw);
   for (const id of Object.keys(BOWS)) { make(scene, `arme_${id}`, 40, 72, bow(id, false)); make(scene, `arme_${id}_tendu`, 78, 72, bow(id, true)); }
-}
-
-/** Dessins d'origine, pour les menus : ceux de `textures.ts` et `shadow-view.ts`, rendus par la scène. */
-export interface Stock { canvas: (key: string) => CanvasImageSource }
-const PLAIN: Record<string, { key: string; w: number; h: number }> = { briselame: { key: 'sword', w: 76, h: 22 }, tisse_vent: { key: 'bow', w: 40, h: 72 }, encriere: { key: 'plume', w: 74, h: 28 }, faucheuse: { key: 'faux', w: 118, h: 72 }, parapluie: { key: 'parapluie', w: 74, h: 24 } };
-const ready = (c: C) => { c.lineJoin = c.lineCap = 'round'; c.lineWidth = 4; c.strokeStyle = INK; };
-const shade = (to: HTMLCanvasElement, c: C) => { c.globalCompositeOperation = 'source-in'; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#1a1230'; c.fillRect(0, 0, to.width, to.height); };
-
-/** Dessine une arme, poignée au point (0, 0), pointe vers la droite. `id` nul : son dessin d'origine. */
-function drawArm(c: C, type: string, id: string | null, stock: Stock): void {
-  const p = PLAIN[type]!, w = id && type !== 'tisse_vent' && type !== 'faucheuse' ? 78 : p.w, h = id && type === 'briselame' ? 28 : p.h;
-  const [ox, oy] = type === 'tisse_vent' ? [0.1, 0.5] : type === 'faucheuse' ? [0.3, 0.7] : [0.05, 0.5];
-  c.save(); c.translate(-w * ox!, -h * oy!); ready(c);
-  if (!id) c.drawImage(stock.canvas(p.key), 0, 0);
-  else if (BOWS[id]) bow(id, false)(c);
-  else HANDS[id]!(c);
-  c.restore();
-}
-
-/** Une arme seule, pour sa vignette. */
-export function armPortrait(type: string, id: string | null, stock: Stock, hidden = false): HTMLCanvasElement {
-  const to = document.createElement('canvas'), c = to.getContext('2d')!, k = 2;
-  to.width = 120 * k; to.height = 90 * k;
-  c.scale(k, k); c.translate(60, 45); c.rotate(-0.5);
-  const [dx, dy] = type === 'tisse_vent' ? [-14, 0] : type === 'faucheuse' ? [-24, 14] : [-34, 0], s = type === 'faucheuse' ? 0.86 : type === 'tisse_vent' ? 1.05 : 1.2;
-  c.scale(s, s); c.translate(dx!, dy!);
-  drawArm(c, type, id, stock);
-  if (hidden) shade(to, c);
-  return to;
-}
-
-/** Le héros en pied, avec sa tenue et son arme. `back` : de dos. */
-export function heroPortrait(outfit: string, arm: { type: string; id: string | null } | null, stock: Stock, back = false, hidden = false): HTMLCanvasElement {
-  const to = document.createElement('canvas'), c = to.getContext('2d')!, k = 3, l: Look = OUTFITS[outfit]!, hex = (n: number) => `#${n.toString(16).padStart(6, '0')}`;
-  to.width = (arm ? 140 : 107.5) * k; to.height = (arm ? 112 : 86) * k;
-  c.scale(k, k); c.translate(arm ? 16 : 23, arm ? 38 : 14);
-  const part = (draw: (c: C) => void, x = 0, y = 0) => { c.save(); c.translate(x, y); ready(c); draw(c); c.restore(); };
-  const sleeve = (x: number, y: number, tx: number, ty: number) => part((d) => { line(d, INK, 13, () => { d.moveTo(x, y); d.lineTo(tx, ty); }); line(d, hex(l.sleeve), 7, () => { d.moveTo(x, y); d.lineTo(tx, ty); }); d.lineWidth = 3; blob(d, tx, ty, 6, 6, hex(l.skin)); });
-  const weapon = () => { if (!arm) return; c.save(); c.translate(56, 50); c.rotate(arm.type === 'tisse_vent' ? -0.15 : -0.75); c.scale(0.88, 0.88); drawArm(c, arm.type, arm.id, stock); c.restore(); };
-  if (back) { weapon(); sleeve(42, 45, 56, 50); }
-  sleeve(18, 45, 8, 56);
-  for (const x of [22, 38]) part((d) => blob(d, x, 64, l.hem, 5, l.boot));
-  part(l.body);
-  if (!back) { weapon(); sleeve(42, 45, 55, 50); }
-  part(back ? l.back : l.head);
-  if (!back) for (const x of [24, 37]) { c.fillStyle = INK; c.beginPath(); c.ellipse(x, 29, 3, 4.6, 0, 0, 7); c.fill(); c.fillStyle = '#ffffff'; c.beginPath(); c.arc(x + 1, 27.2, 1, 0, 7); c.fill(); }
-  if (hidden) shade(to, c);
-  return to;
 }

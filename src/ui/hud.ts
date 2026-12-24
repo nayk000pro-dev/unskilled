@@ -9,8 +9,7 @@ import { DATA } from '../data';
 import { bossText, fill, T } from '../i18n';
 import { dealText, offerText } from '../i18n/events';
 import { lessonText } from './powers';
-import { mountPortrait } from '../game/mount-art';
-import type { Stock } from '../game/arm-art';
+import { mountPortrait } from '../dragon/heros';
 import { cosmetic } from '../core/wardrobe';
 import { isOutfit, lookPicture } from './wardrobe';
 import { goalText, person } from '../i18n/village';
@@ -289,9 +288,9 @@ export class Hud {
   }
 
   /** Une tenue ou une apparence d'arme de plus. */
-  adorned(id: string, stock: Stock): void {
+  adorned(id: string): void {
     const l = T.looks, t = l.list[id as keyof typeof l.list];
-    this.lessons.push({ picture: lookPicture(id, stock), kind: `${isOutfit(id) ? l.gainedOutfit : l.gainedWeapon} · ${T.mounts.rarity[cosmetic(DATA, id)!.rarity]}`, name: t.name, text: t.text, key: l.how });
+    this.lessons.push({ picture: lookPicture(id), kind: `${isOutfit(id) ? l.gainedOutfit : l.gainedWeapon} · ${T.mounts.rarity[cosmetic(DATA, id)!.rarity]}`, name: t.name, text: t.text, key: l.how });
   }
 
   /** Une nouvelle monture. */

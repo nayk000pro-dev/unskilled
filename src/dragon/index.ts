@@ -8,9 +8,11 @@ import type { BossActs, BossRig } from '../game/boss-rig';
 import type { HeroRig } from '../game/hero-rig';
 import { TILE } from '../core/map';
 import { toScreen } from '../game/iso';
+import type { MountRig } from '../game/mount-rig';
 import type { MonsterActs, MonsterRigs } from '../game/monster-rig';
 import { makeRoomFloor as oldFloor } from '../game/textures';
 import DECOR from './decor.json';
+import { armOf, COUP as HIT, cutHeroes, FAMILIES, idleHero, lookKey, lookOf, MARCHE as WALK, REPOS as REST, show, step, wearMount } from './heros';
 import ICONES from './icones.json';
 import { dressSpells, isDrawn, wearSpells } from './sorts';
 import { dressVillage, inVillage } from './village';
@@ -23,10 +25,9 @@ interface Cut { x: number; y: number; w: number; h: number; ox: number; oy: numb
 
 const FILES = import.meta.glob<string>('./images/*.png', { eager: true, query: '?url', import: 'default' });
 /** Taille d'une image de la feuille, et place des pieds dedans. */
-const HERO = { w: 96, h: 84, x: 48, y: 64 }, FOE = { w: 84, h: 80, x: 42, y: 60 }, BOSS = { w: 210, h: 176, x: 105, y: 132 };
-type Sheet = typeof HERO;
+const HERO = { w: 96, h: 84, x: 48, y: 64 }; const FOE = { w: 84, h: 80, x: 42, y: 60 }, BOSS = { w: 210, h: 176, x: 105, y: 132 };
+type Sheet = typeof FOE;
 const SHEETS: Record<string, Sheet> = {};
-for (const k of ['aventurier', 'briselame', 'tisse_vent', 'encriere', 'faucheuse']) SHEETS[k] = HERO;
 for (const k of ['navet', 'escargot', 'courge', 'epouvantail', 'luciole', 'boule', 'pingouin', 'bonhomme', 'marmotte', 'crabe', 'mouette', 'meduse', 'chateau',
   'congere', 'pissenlit', 'vesse', 'navet_dor', 'renard', 'thermos', 'noix', 'barbecue', 'bouee', 'cornet', 'tambour', 'compost', 'igloo']) SHEETS[k] = FOE;
 for (const k of ['rhubarbe', 'taupin', 'atchoum', 'odile', 'bernard', 'maurice']) SHEETS[k] = BOSS;
@@ -47,6 +48,11 @@ const idOf = (key: string): string => /^(bernard|maurice)\d?(_compte)?$/.exec(ke
 
 /** Créature ou héros au repos, animé par la feuille de style, pour les écrans hors du jeu. */
 export function idleSprite(id: string): HTMLElement {
+  if (FAMILIES[id]) {
+    const c = idleHero(id);
+    c.style.cssText = `width:${HERO.w * 3}px;height:${HERO.h * 3}px;image-rendering:pixelated;margin:${-Math.round(HERO.y * 3 * 0.18)}px 0 ${-Math.round((HERO.h - HERO.y) * 3 * 0.7)}px`;
+    return c;
+  }
   const s = SHEETS[id]!, k = s === BOSS ? 1.5 : 3, e = document.createElement('div');
   e.className = 'sprite';
   e.style.cssText = `width:${s.w * k}px;height:${s.h * k}px;background:url("${FILES[`./images/${id}.png`]}") 0 0 / ${s.w * k * 6}px auto no-repeat;margin:${-Math.round(s.y * k * (s === BOSS ? 0.22 : 0.18))}px 0 ${-Math.round((s.h - s.y) * k * 0.7)}px;--end:${-s.w * k * 4}px`;
@@ -77,14 +83,15 @@ function swap(scene: Phaser.Scene, key: string, from: string, cut: Cut, at: numb
 
 /** À appeler après tous les `make…Textures` et avant la première image posée : décors, et image fixe de chaque créature. */
 export function dressTextures(scene: Phaser.Scene): void {
-  for (const id of [...Object.keys(SHEETS), 'decor', 'sols', 'sorts', 'village', 'icones']) scene.textures.get(sheet(id)).setFilter(Phaser.Textures.FilterMode.NEAREST);
+  for (const id of [...Object.keys(SHEETS), 'decor', 'sols', 'sorts', 'village', 'icones', 'heros', 'armes', 'montures']) scene.textures.get(sheet(id)).setFilter(Phaser.Textures.FilterMode.NEAREST);
+  cutHeroes(scene, sheet);
   dressSpells(scene, sheet('sorts'));
   dressVillage(scene, sheet('village'));
   const at: Record<string, number> = { rock: 0.66, rock_neiges: 0.66, rock_plage: 0.66, haie: 71 / 104, haie_neiges: 83 / 116, haie_plage: 79 / 112, coffre: 0.5, coffre_ouvert: 0.5, portail: 0.5 };
   for (const [key, foot] of Object.entries(at)) swap(scene, key, 'decor', (DECOR as Record<string, Cut>)[key]!, foot);
   for (const key of scene.textures.getTextureKeys()) {
     const id = idOf(key), s = SHEETS[id];
-    if (!s || s === HERO) continue;
+    if (!s) continue;
     // Les feuilles n'ont pas d'image aux yeux clos.
     if (scene.textures.exists(`${key}_clin`)) scene.textures.remove(`${key}_clin`);
     // Bords vides retirés : le jeu place les barres de vie d'après la hauteur de cette image.
@@ -188,7 +195,7 @@ export const makeRoomFloor: typeof oldFloor = (scene, key, size, solid, random, 
 };
 
 /** Ce que l'habillage cache dans la scène. */
-export interface Hosts { hero: HeroRig; monsterRigs: MonsterRigs; bossRig: BossRig; sword: Img; scarf: { render: (...a: never[]) => void } }
+export interface Hosts { hero: HeroRig; monsterRigs: MonsterRigs; bossRig: BossRig; sword: Img; mount: MountRig; scarf: { render: (...a: never[]) => void } }
 
 /** Teinte une image comme le pantin l'aurait été : touchée, gelée, empoisonnée. */
 function paint(img: Img, tint: number | null, solid: boolean): void {
@@ -272,19 +279,18 @@ function wearBosses(scene: Phaser.Scene, rig: BossRig): void {
 
 function wearHero(scene: Phaser.Scene, on: Hosts): void {
   const { hero } = on, guts = hero as unknown as { key: string; far: Phaser.GameObjects.Graphics; near: Phaser.GameObjects.Graphics; item: Img };
-  const img = newSprite(scene, 'briselame'), ghosts: { img: Img; t: number; life: number; alpha: number }[] = [];
+  const img = scene.add.image(0, 0, sheet('heros')), arm = scene.add.image(0, 0, sheet('armes')).setVisible(false), ride = wearMount(scene, on.mount, sheet('montures'), facingOf), ghosts: { img: Img; t: number; life: number; alpha: number }[] = [];
   const old = { pose: hero.pose.bind(hero), tint: hero.tint.bind(hero), ghost: hero.ghost.bind(hero), fade: hero.fade.bind(hero), reset: hero.reset.bind(hero) };
   let dir = 0, act = 'none', since = 0, last: { tint: number | null; solid: boolean } = { tint: null, solid: false };
-  const idOf = () => (guts.key.startsWith('hero_') ? guts.key.slice(5) : guts.key === 'hero' ? 'briselame' : 'aventurier');
   // L'écharpe et l'arme sont déjà dessinées dans les feuilles.
   on.scarf.render = () => {};
   hero.tint = (tint, solid = false) => { old.tint(tint, solid); last = { tint, solid }; };
   hero.reset = () => { old.reset(); for (const q of ghosts) { q.t = 0; q.img.setVisible(false); } };
   hero.ghost = (color, life = 0.22, alpha = 0.55) => {
     let q = ghosts.find((v) => v.t <= 0);
-    if (!q) { if (ghosts.length >= 9) return; ghosts.push((q = { img: newSprite(scene, 'briselame'), t: 0, life: 1, alpha: 1 })); }
+    if (!q) { if (ghosts.length >= 9) return; ghosts.push((q = { img: scene.add.image(0, 0, sheet('heros')), t: 0, life: 1, alpha: 1 })); }
     Object.assign(q, { t: life, life, alpha });
-    q.img.setTexture(img.texture.key, img.frame.name).setOrigin(img.originX, img.originY).setPosition(img.x, img.y).setAngle(img.angle).setScale(img.scaleX, img.scaleY).setDepth(img.depth - 2.5).setAlpha(alpha).setVisible(true);
+    q.img.setFrame(img.frame.name).setOrigin(img.originX, img.originY).setPosition(img.x, img.y).setAngle(img.angle).setScale(img.scaleX, img.scaleY).setDepth(img.depth - 2.5).setAlpha(alpha).setVisible(true);
     paint(q.img, color, true);
   };
   hero.fade = (dt) => { old.fade(dt); for (const q of ghosts) if (q.t > 0) { q.t -= dt; q.img.setAlpha(Math.max(0, q.t / q.life) * q.alpha).setVisible(q.t > 0); } };
@@ -292,18 +298,28 @@ function wearHero(scene: Phaser.Scene, on: Hosts): void {
     // L'ancien pantin calcule toujours ses gestes : le reste du jeu lit sa place.
     old.pose(s);
     hero.root.setVisible(false); guts.far.setVisible(false); guts.near.setVisible(false); guts.item.setVisible(false); on.sword.setVisible(false);
-    if (s.dt > 0) dir = facingOf(s.aim.x, s.aim.y, dir);
+    if (s.ride) dir = ride.dir; else if (s.dt > 0) dir = facingOf(s.aim.x, s.aim.y, dir);
     if (s.act !== act) { act = s.act; since = 0; } else since += s.dt;
     const going = s.move.x !== 0 || s.move.y !== 0;
-    let frame = cell(dir, REPOS, Math.floor(s.clock * 4.5) % 4), angle = 0, lift = 0;
-    if (s.dead) { frame = cell(dir % 3 === 0 ? 0 : 1, REPOS, 0); angle = s.facing * 90; }
-    else if (s.roll !== null) { angle = s.facing * Math.floor(s.roll * 8) * 45; lift = 20; frame = cell(dir, MARCHE, 1); }
+    let frame = step(dir, REST + Math.floor(s.clock * 4.5) % 4), angle = 0, lift = 0;
+    if (s.dead) { frame = step(dir % 3 === 0 ? 0 : 1, REST); angle = s.facing * 90; }
+    else if (s.roll !== null) { angle = s.facing * Math.floor(s.roll * 8) * 45; lift = 20; frame = step(dir, WALK + 1); }
     else if (s.act !== 'none' && !s.ride) {
       const turn = s.spin && s.act === 'active' ? Math.floor(s.clock * 16) % 4 : dir;
-      frame = cell(turn, COUP, s.act === 'windup' ? (since < 0.05 ? 0 : 1) : s.act === 'active' ? 2 + (since < 0.06 ? 0 : 1) : since < 0.06 ? 3 : 4);
-    } else if (going && !s.ride) frame = cell(dir, MARCHE, Math.floor(s.clock * 11) % 6);
-    img.setTexture(sheet(idOf()), frame).setOrigin(HERO.x / HERO.w, (HERO.y - lift) / HERO.h)
-      .setPosition(Math.round(s.x), Math.round(s.y - lift * ZOOM - hero.hop)).setAngle(angle).setScale(ZOOM).setDepth(s.depth).setAlpha(s.alpha).setVisible(true);
+      frame = step(turn, HIT + (s.act === 'windup' ? (since < 0.05 ? 0 : 1) : s.act === 'active' ? 2 + (since < 0.06 ? 0 : 1) : since < 0.06 ? 3 : 4));
+    } else if (going && !s.ride) frame = step(dir, WALK + Math.floor(s.clock * 11) % 6);
+    const look = lookOf(guts.key), held = armOf(on.sword.texture.key), x = s.x, y = s.y - lift * ZOOM - hero.hop;
+    // En selle, l'appui est le bassin ; la scène ajoute quatre pixels pour l'ancien pantin.
+    if (s.ride) show(img, 'heros', lookKey(look, 'selle'), dir * 2 + (ride.running ? 1 : 0), s.x, s.y - 4);
+    else show(img, 'heros', lookKey(look, held.family), frame, x, y, lift);
+    img.setAngle(angle).setDepth(s.depth).setAlpha(s.alpha);
+    arm.setVisible(false);
+    if (!s.ride && (s.weapon || s.dead)) {
+      // La Briselame est un peu plus grande : ses mains aussi sont plus hautes.
+      show(arm, 'armes', `${held.id}_${held.family}`, frame, x, y, lift + (look === 'briselame' ? 1 : 0));
+      arm.setAngle(angle).setDepth(s.depth + 0.05).setAlpha(s.alpha * (s.dead ? 1 : on.sword.alpha));
+      paint(arm, last.tint, last.solid);
+    }
     paint(img, last.tint, last.solid);
   };
 }

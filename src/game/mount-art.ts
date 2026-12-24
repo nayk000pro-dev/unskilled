@@ -178,13 +178,3 @@ export const MOUNT_LOOKS = Object.keys(LOOKS);
 export function makeMounts(scene: Phaser.Scene): void {
   for (const [id, l] of Object.entries(LOOKS)) for (const p of l.parts) make(scene, `monture_${id}_${p.id}`, p.w, p.h, (c) => { c.translate(p.px, p.py); p.draw(c); });
 }
-
-/** Portrait d'une monture pour les menus. `hidden` : on n'en voit que l'ombre. */
-export function mountPortrait(id: string, hidden = false): HTMLCanvasElement {
-  const to = document.createElement('canvas'), c = to.getContext('2d')!, k = 2, l = LOOKS[id]!;
-  to.width = 150 * k; to.height = 170 * k;
-  c.scale(k, k); c.translate(68, 162);
-  for (const p of l.parts) { c.save(); c.translate(p.x, p.y); c.lineJoin = c.lineCap = 'round'; c.lineWidth = 4; c.strokeStyle = INK; p.draw(c); c.restore(); }
-  if (hidden) { c.globalCompositeOperation = 'source-in'; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#1a1230'; c.fillRect(0, 0, to.width, to.height); }
-  return to;
-}

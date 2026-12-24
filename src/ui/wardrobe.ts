@@ -1,7 +1,7 @@
 import type { Character } from '../core/items';
 import { cosmetic, dress, undress } from '../core/wardrobe';
 import { DATA } from '../data';
-import { armPortrait, heroPortrait, type Stock } from '../game/arm-art';
+import { armPortrait, heroPortrait } from '../dragon/heros';
 import { fill, T } from '../i18n';
 import { el } from './panels';
 
@@ -11,7 +11,7 @@ const TYPES = ['briselame', 'faucheuse', 'tisse_vent', 'encriere'] as const;
 export const lookName = (id: string): string => t.list[id as Id].name;
 export const isOutfit = (id: string): boolean => DATA.cosmetics.outfits[id] !== undefined;
 /** Vignette d'un cosmétique. */
-export const lookPicture = (id: string, stock: Stock, hidden = false): HTMLCanvasElement => (isOutfit(id) ? heroPortrait(id, null, stock, false, hidden) : armPortrait(DATA.cosmetics.weapons[id]!.type, id, stock, hidden));
+export const lookPicture = (id: string, hidden = false): HTMLCanvasElement => (isOutfit(id) ? heroPortrait(id, null, false, hidden) : armPortrait(DATA.cosmetics.weapons[id]!.type, id, hidden));
 
 /** Écran des cosmétiques : le héros tel qu'il sera, les tenues et les apparences d'armes. Ouvert depuis les menus. */
 export class WardrobeScreen {
@@ -21,7 +21,7 @@ export class WardrobeScreen {
   /** Arme montrée dans les mains du héros. */
   private type: string = TYPES[0];
 
-  constructor(parent: HTMLElement, private readonly stock: () => Stock, private readonly changed: () => void) {
+  constructor(parent: HTMLElement, private readonly changed: () => void) {
     this.root.hidden = true;
     parent.append(this.root);
   }
@@ -64,17 +64,17 @@ export class WardrobeScreen {
     card.setAttribute('aria-disabled', String(!own || worn));
     card.dataset.look = id ?? `origine-${type}`;
     const picture = el('div', 'picture');
-    picture.append(id ? lookPicture(id, this.stock(), !own) : armPortrait(type!, null, this.stock()));
+    picture.append(id ? lookPicture(id, !own) : armPortrait(type!, null));
     card.append(picture, el('i', 'rarity', T.mounts.rarity[rarity]), el('b', '', own ? words?.name ?? t.plain : t.unknown), el('p', '', own ? words?.text ?? t.plainText[type as keyof typeof t.plainText] : (words as { hint?: string }).hint ?? ''), el('i', 'state', worn ? t.worn : own ? t.wear : t.locked));
     return card;
   }
 
   private refresh(): void {
-    const w = this.c.wardrobe, { outfits, weapons } = DATA.cosmetics, stock = this.stock(), top = this.root.querySelector('.looks')?.scrollTop ?? 0;
+    const w = this.c.wardrobe, { outfits, weapons } = DATA.cosmetics, top = this.root.querySelector('.looks')?.scrollTop ?? 0;
     const id = w.weapons[this.type] ?? null, bare = !id && this.c.adventure && !this.c.equipment.arme && this.type === 'briselame' && this.c.kin === 'briselame';
     const arm = { type: bare ? 'parapluie' : this.type, id };
     const stage = el('div', 'stage'), poses = el('div', 'poses'), list = el('div', 'looks'), tabs = el('div', 'tabs');
-    poses.append(heroPortrait(w.outfit, arm, stock), heroPortrait(w.outfit, arm, stock, true));
+    poses.append(heroPortrait(w.outfit, arm), heroPortrait(w.outfit, arm, true));
     stage.append(poses, el('b', '', lookName(w.outfit)), el('p', '', arm.id ? lookName(arm.id) : t.plain));
     if (!this.c.adventure) stage.append(el('p', 'dim', t.old));
     const count = (all: Record<string, unknown>) => fill(T.powers.count, { n: Object.keys(all).filter((id) => w.owned.has(id)).length, total: Object.keys(all).length });

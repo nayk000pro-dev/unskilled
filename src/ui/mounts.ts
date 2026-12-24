@@ -3,7 +3,7 @@ import type { Character } from '../core/items';
 import type { World } from '../core/world';
 import { DATA } from '../data';
 import type { Bindings } from '../game/bindings';
-import { mountPortrait } from '../game/mount-art';
+import { mountPortrait } from '../dragon/heros';
 import { fill, T } from '../i18n';
 import { withKeys } from './keys';
 import { el } from './panels';

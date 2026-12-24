@@ -46,7 +46,7 @@ import { DUSK, GLOW, makeShadowArt, makeSilhouette, NIGHT, ShadowView } from './
 import { FLAIRS, HeroTrail, makeHeroFx, type Flair } from './hero-fx';
 import { HERO_SIZE, HeroRig, makeHeroParts } from './hero-rig';
 import { makeMounts } from './mount-art';
-import { makeArms, type Stock } from './arm-art';
+import { makeArms } from './arm-art';
 import { OUTFITS } from './outfit-art';
 import { MountRig } from './mount-rig';
 import { NatureView, Scarf } from './nature-view';
@@ -704,13 +704,10 @@ export class ArenaScene extends Phaser.Scene {
     this.sfx.play('gem'); this.sfx.play('monture', Object.keys(DATA.mounts.list).indexOf(id));
   }
 
-  /** Dessins d'origine des armes, pour l'écran des cosmétiques. */
-  readonly stock: Stock = { canvas: (key) => this.textures.get(key).getSourceImage() as HTMLCanvasElement };
-
   /** Un cosmétique trouvé ou gagné : bandeau et fête. */
   adorned(id: string): void {
     const h = this.world.hero;
-    this.hud.adorned(id, this.stock);
+    this.hud.adorned(id);
     this.confetti(h.x, h.y);
     this.sfx.play('power');
   }

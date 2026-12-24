@@ -71,7 +71,7 @@ const mounts = new MountsPanel(document.body, bindings, (id) => { sfx.play('mont
 /** Une seule garde-robe pour toutes les parties. */
 const wardrobe = newWardrobe(DATA);
 readWardrobe(browserStore(), wardrobe);
-const looks = new WardrobeScreen(document.body, () => scene.stock, () => { scene.outfit(); sfx.play('gem'); writeWardrobe(browserStore(), wardrobe); save(); });
+const looks = new WardrobeScreen(document.body, () => { scene.outfit(); sfx.play('gem'); writeWardrobe(browserStore(), wardrobe); save(); });
 const ceremony = new Ceremony(document.body, bindings);
 /** L'aventure du Sans-Don : c'est elle qu'on propose d'abord. */
 const ADVENTURE = DATA.powers.hero.id;

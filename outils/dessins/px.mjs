@@ -113,7 +113,7 @@ export function render(m,w,h,ox,oy,o={}){
   if(q.dim)k=Math.max(0,k-q.dim);idx[i]=k}
  // Pixels isolés effacés : la forme reste lisible.
  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(idx[i]<0||GLOW.has(mat[i]))continue;const nb=[i-1,i+1,i-w,i+w].filter(j=>mat[j]===mat[i]);if(nb.length>2&&nb.every(j=>idx[j]!==idx[i])){const v=nb.map(j=>idx[j]).sort();idx[i]=v[1]}}
- const im=new Img(w,h);const tint=o.tint;
+ const im=new Img(w,h);im.dep=dep;const tint=o.tint;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(idx[i]<0){if(o.line===false)continue;let near=null,gl=false;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b;if(X<0||Y<0||X>=w||Y>=h)continue;const j=Y*w+X;if(idx[j]>=0){near=mat[j];if(GLOW.has(near))gl=true}}if(near)im.set(x,y,gl?lerp(M[near][0],INK,.55):lerp(M[near][0],INK,.7));continue}
   let k=idx[i],col;if(!GLOW.has(mat[i])){for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b;if(X<0||Y<0||X>=w||Y>=h)continue;const j=Y*w+X;if(idx[j]>=0&&dep[i]-dep[j]>(o.edge??2.2)*sc&&grp[j]!==grp[i]){k=0;break}if(idx[j]>=0&&dep[i]-dep[j]>6*sc){k=0;break}}}
   col=M[mat[i]][k];if(tint&&!GLOW.has(mat[i]))col=tint(col,k,x,y);im.set(x,y,col)}

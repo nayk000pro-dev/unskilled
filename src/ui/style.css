@@ -274,13 +274,13 @@ button.power { cursor: pointer; } button.power:disabled { cursor: default; opaci
 /* Montures */
 .bar.stable { grid-template-columns: repeat(9, 78px); } .slot[hidden] { display: none; }
 
-.emblem.beast { width: 92px; height: 92px; overflow: hidden; } .emblem.beast canvas { width: 78px; height: 88px; }
+.emblem.beast { width: 92px; height: 92px; overflow: hidden; } .emblem.beast canvas { image-rendering: pixelated; }
 .panel.mounts { width: min(1180px, calc(96vw / var(--ui))); }
 .mounts h3 small { margin-left: 12px; font-size: 14px; color: #ffc4f4; } .mounts .lead { font-size: 16px; margin: 6px 0 14px; } .mounts > .dim { font-size: 14px; margin-top: 14px; }
 .mount-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .mount { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px; margin: 0; font: inherit; text-align: center; color: #efe6d6; cursor: pointer; }
 .mount:disabled { cursor: default; opacity: 1; }
-.mount .picture { width: 100%; display: grid; place-items: center; background: #2a2145; } .mount.unknown .picture { background: #262040; } .mount canvas { width: 150px; height: 170px; }
+.mount .picture { width: 100%; display: grid; place-items: center; background: #2a2145; } .mount.unknown .picture { background: #262040; } .mount canvas { width: 152px; height: 180px; image-rendering: pixelated; }
 .mount b { font-size: 19px; } .mount p { font-size: 14px; line-height: 1.35; margin: 2px 0 6px; flex: 1; } .mount.unknown p { font-style: italic; color: #cfc6e6; }
 .mount i { font-style: normal; font-size: 13px; font-weight: 700; } .mount .speed { font-size: 15px; font-weight: 700; color: #c8f0a8; } .mount .state { color: #cfc6e6; } .mount.chosen .state { color: #f8d98a; }
 .mount .rarity { padding: 2px 12px; background: #0a0612; } .mount.commune .rarity { color: #efe6d6; } .mount.rare .rarity { color: #8fc4ff; } .mount.epique .rarity { color: #d9b0ff; } .mount.legendaire .rarity { color: #f8d98a; }
@@ -288,14 +288,13 @@ button.power { cursor: pointer; } button.power:disabled { cursor: default; opaci
 /* Cosmétiques */
 .wardrobe { gap: 10px; z-index: 5; background: rgba(12, 9, 22, .96); justify-content: center; } .wardrobe h1 { font-size: 34px; } .wardrobe .body { display: flex; gap: 20px; width: min(1220px, 96%); min-height: 0; flex: 0 1 640px; }
 .wardrobe .stage { flex: 0 0 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px; }
-.wardrobe .poses canvas { display: block; width: 260px; height: 208px; animation: pose 2.6s ease-in-out infinite; transform-origin: 50% 90%; } .wardrobe .poses canvas + canvas { width: 175px; height: 140px; margin: 0 auto; opacity: .9; }
-@keyframes pose { 50% { transform: scale(.985, 1.02); } }
+.wardrobe .poses canvas { display: block; width: 264px; height: 210px; image-rendering: pixelated; } .wardrobe .poses canvas + canvas { width: 176px; height: 140px; margin: 0 auto; opacity: .9; }
 .wardrobe .stage b { font-size: 20px; color: #f8d98a; } .wardrobe .stage p { font-size: 14px; }
 .wardrobe .side { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; } .wardrobe .looks { overflow-y: auto; padding-right: 8px; text-align: left; min-height: 0; }
 .wardrobe .tabs { display: flex; gap: 10px; } .wardrobe .tabs button { color: #efe6d6; font-size: 16px; padding: 8px 18px; } .wardrobe .tabs button.on { color: #120b18; } .wardrobe .tabs small { margin-left: 10px; font-size: 13px; opacity: .85; }
 .wardrobe h4 { margin: 10px 0 6px; font-size: 18px; color: #efe6d6; } .look-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.look-grid .mount { padding: 9px; } .look-grid .mount b { font-size: 16px; line-height: 1.15; } .look-grid .mount p { font-size: 13px; } .look-grid .picture canvas { width: 120px; height: 96px; } .look-grid .picture canvas[height="180"] { height: 90px; }
-@media (max-width: 1100px) { .look-grid { grid-template-columns: repeat(3, 1fr); } .wardrobe .stage { flex-basis: 230px; } .wardrobe .poses canvas { width: 210px; height: 168px; } }
+.look-grid .mount { padding: 9px; } .look-grid .mount b { font-size: 16px; line-height: 1.15; } .look-grid .mount p { font-size: 13px; } .look-grid .picture canvas { width: 120px; height: 128px; }
+@media (max-width: 1100px) { .look-grid { grid-template-columns: repeat(3, 1fr); } .wardrobe .stage { flex-basis: 230px; } .wardrobe .poses canvas { width: 176px; height: 140px; } }
 .emblem.beast canvas[height="258"], .emblem.beast canvas[height="180"] { width: 88px; height: auto; }
 /* --- Cadres et icônes dessinés ------------------------------------------------------------ */
 .pic { display: block; flex: none; width: 48px; height: 48px; background: url("../dragon/images/icones.png") 0 0 / 576px auto no-repeat; image-rendering: pixelated; }

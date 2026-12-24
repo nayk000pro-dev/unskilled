@@ -8,7 +8,7 @@ export function human(o){
  const m=new Model(),w=o.walk,st=w==null?0:sin(w*TAU),bob=w==null?(o.idle?sin(o.idle*TAU)*.5:0):Math.abs(cos(w*TAU))*1.3-.4,H=o.big??1,h=o.hit;
  const lean=h!=null?.05+.3*sin(Math.min(1,h)*Math.PI):w!=null?.12:0,tw=h!=null?(-.9+1.9*Math.min(1,h*1.5)):st*.2;
  const hip=13*H,cloth=o.cloth,arm=o.arm??cloth;
- for(const s of[-1,1]){const f=st*s*5,up=w!=null?Math.max(0,cos(w*TAU)*s)*2.6:0;m.group(1.5);m.cone([0,s*2.6,hip],[f*.55+1,s*3.1,hip*.52+up],2.7,2.2,o.leg);m.cone([f*.55+1,s*3.1,hip*.52+up],[f,s*3.2,2.2+up],2.2,1.9,o.boot);m.oval([f+1.2,s*3.2,1.7+up],[3.4,2,1.7],o.boot)}
+ if(o.ride)for(const s of[-1,1]){m.group(1.5);const k=[4.2,s*7.2,hip-3.4],f=[2.6,s*8,hip-10.5];m.cone([0,s*2.6,hip],k,2.9,2.4,o.leg);m.cone(k,f,2.3,2,o.boot);m.oval(add(f,[1.4,0,-.6]),[3.4,2,1.7],o.boot)}else for(const s of[-1,1]){const f=st*s*5,up=w!=null?Math.max(0,cos(w*TAU)*s)*2.6:0;m.group(1.5);m.cone([0,s*2.6,hip],[f*.55+1,s*3.1,hip*.52+up],2.7,2.2,o.leg);m.cone([f*.55+1,s*3.1,hip*.52+up],[f,s*3.2,2.2+up],2.2,1.9,o.boot);m.oval([f+1.2,s*3.2,1.7+up],[3.4,2,1.7],o.boot)}
  m.with(chain(mv(0,0,bob+hip),rotY(lean),rotZ(tw*.5)),()=>{
   m.group(2);m.cone([0,0,0],[0,0,9.5],4.1,4.9,cloth,{tex:o.plate?null:'cloth'});m.oval([0,0,10],[3.8,6.2,3.2],cloth);
   if(o.robe){m.group(1);for(let i=0;i<8;i++){const a=i/8*TAU,sw=sin((w??o.idle??0)*TAU+a)*.7;m.cone([cos(a)*2,sin(a)*2.4,3],[cos(a)*(5.4+sw),sin(a)*5.6,-hip+3],2.4,2.2,cloth,{tex:'cloth'})}}
