@@ -1,0 +1,11 @@
+{
+  "speed": {"commune": 0.2, "rare": 0.35, "epique": 0.5, "legendaire": 0.7},
+  "rest": 1.2,
+  "dismount": {"attack": true, "hurt": true, "indoors": true},
+  "list": {
+    "cunegonde": {"rarity": "commune", "from": {"quest": "margote", "step": 1}},
+    "fulgurant": {"rarity": "rare", "from": {"chest": 0.08}},
+    "bicyclette": {"rarity": "epique", "from": {"elite": 0.02, "chest": 0.02}},
+    "sire_roux": {"rarity": "legendaire", "from": {"boss": "maurice"}}
+  }
+}

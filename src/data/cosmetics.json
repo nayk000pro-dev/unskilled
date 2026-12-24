@@ -1,0 +1,30 @@
+{
+  "outfits": {
+    "sweat": {"rarity": "commune", "from": {"start": true}},
+    "cire": {"rarity": "commune", "from": {"quest": "prune", "step": 1}},
+    "jardinier": {"rarity": "commune", "from": {"quest": "anselme", "step": 1}},
+    "pyjama": {"rarity": "rare", "from": {"chest": 0.04}},
+    "carton": {"rarity": "epique", "from": {"elite": 0.012}},
+    "rhubarbe": {"rarity": "rare", "from": {"boss": "rhubarbe", "chance": 0.35}},
+    "taupin": {"rarity": "rare", "from": {"boss": "taupin", "chance": 0.35}},
+    "atchoum": {"rarity": "rare", "from": {"boss": "atchoum", "chance": 0.35}},
+    "odile": {"rarity": "epique", "from": {"boss": "odile", "chance": 0.35}},
+    "bernard": {"rarity": "rare", "from": {"boss": "bernard", "chance": 0.35}},
+    "maurice": {"rarity": "epique", "from": {"boss": "maurice", "chance": 0.35}},
+    "feuilles": {"rarity": "legendaire", "from": {"quest": "marcel", "step": 5}}
+  },
+  "weapons": {
+    "baguette": {"type": "briselame", "rarity": "commune", "from": {"quest": "barnabe", "step": 1}},
+    "crayon": {"type": "briselame", "rarity": "rare", "from": {"enemy": 0.0015, "elite": 0.012}},
+    "tige": {"type": "briselame", "rarity": "epique", "from": {"boss": "rhubarbe", "chance": 0.35}},
+    "balai": {"type": "faucheuse", "rarity": "commune", "from": {"quest": "celeste", "step": 1}},
+    "croissant": {"type": "faucheuse", "rarity": "rare", "from": {"chest": 0.04}},
+    "palme": {"type": "faucheuse", "rarity": "epique", "from": {"boss": "bernard", "chance": 0.35}},
+    "cintre": {"type": "tisse_vent", "rarity": "commune", "from": {"chest": 0.05}},
+    "givre": {"type": "tisse_vent", "rarity": "rare", "from": {"quest": "josephine", "step": 3}},
+    "harpe": {"type": "tisse_vent", "rarity": "epique", "from": {"boss": "odile", "chance": 0.35}},
+    "carotte": {"type": "encriere", "rarity": "commune", "from": {"quest": "anselme", "step": 2}},
+    "stylo": {"type": "encriere", "rarity": "rare", "from": {"enemy": 0.0015, "elite": 0.012}},
+    "sceptre": {"type": "encriere", "rarity": "epique", "from": {"boss": "taupin", "chance": 0.35}}
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "ennoble": {"normal": {"epluchure": 4}, "magic": {"epluchure": 8, "seve": 2}},
+  "add": {"magic": {"epluchure": 5}, "rare": {"epluchure": 6, "seve": 2}},
+  "reroll": {"epluchure": 3, "seve": 1},
+  "rerollGrowth": 0.5,
+  "hone": {"tier": {"epluchure": 4, "seve": 2}, "perfect": {"noyau": 1}},
+  "salvage": {"normal": {"epluchure": 1}, "magic": {"epluchure": 2}, "rare": {"epluchure": 4, "seve": 1}, "set": {"seve": 2, "noyau": 1}, "unique": {"seve": 2, "noyau": 1}},
+  "drops": {"ordinary": {"material": "epluchure", "chance": 0.06}, "elite": {"seve": 1}, "boss": {"seve": 3, "noyau": 1}}
+}

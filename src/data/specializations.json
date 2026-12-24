@@ -1,0 +1,10 @@
+{
+  "ouragan": {"traits": [{"level": 15, "power": "unleash"}, {"level": 20, "power": "unleashKills"}], "class": "briselame"},
+  "sismique": {"traits": [{"level": 15, "power": "fissures"}, {"level": 20, "power": "fissureGrip"}], "class": "briselame"},
+  "courant": {"class": "tisse_vent", "traits": [{"level": 15, "power": "windrun"}, {"level": 20, "power": "rollVolley"}]},
+  "braconniere": {"class": "tisse_vent", "traits": [{"level": 15, "power": "trapShot"}, {"level": 20, "power": "trapMark"}]},
+  "calligraphe": {"class": "encriere", "traits": [{"level": 15, "power": "runeTrail"}, {"level": 20, "power": "chainFinish"}]},
+  "menagerie": {"class": "encriere", "traits": [{"level": 15, "power": "inkPack"}, {"level": 20, "power": "inkBurst"}]},
+  "fossoyeuse": {"class": "faucheuse", "traits": [{"level": 15, "power": "soulBurst"}, {"level": 20, "power": "doubleReap"}]},
+  "noctambule": {"class": "faucheuse", "traits": [{"level": 15, "power": "nightTwin"}, {"level": 20, "power": "twinThrow"}]}
+}

@@ -1,0 +1,45 @@
+{
+  "starts": {"briselame": "force", "tisse_vent": "vitesse", "encriere": "esprit", "faucheuse": "fureur"},
+  "keystones": ["gosier", "main_sure", "coeur_nu", "colere_noire", "dernier_souffle", "pied_leger", "racines", "esprit_avant"],
+  "sectors": [
+    { "id": "vigueur", "small": [{"stat": "life", "value": 5}, {"stat": "lifeRegen", "value": 0.4}, {"stat": "life", "value": 6}],
+      "notable": {"id": "seve", "mods": [{"stat": "life", "value": 14}, {"stat": "lifeRegen", "value": 0.8}]},
+      "clusters": [
+        {"id": "chene", "small": {"stat": "life", "value": 7}, "mods": [{"stat": "life", "value": 22}, {"stat": "armour", "value": 15}], "keystone": "gosier"},
+        {"id": "regain", "small": {"stat": "lifeRegen", "value": 0.5}, "mods": [{"stat": "lifeRegen", "value": 1.6}, {"stat": "lifeOnKill", "value": 2}]}
+      ] },
+    { "id": "force", "small": [{"stat": "increasedDamage", "value": 0.05}, {"stat": "addedDamage", "value": 0.5}, {"stat": "increasedDamage", "value": 0.06}],
+      "notable": {"id": "poigne", "mods": [{"stat": "addedDamage", "value": 2}, {"stat": "increasedDamage", "value": 0.1}]},
+      "clusters": [
+        {"id": "bucheron", "small": {"stat": "increasedDamage", "value": 0.07}, "mods": [{"stat": "increasedDamage", "value": 0.24}, {"stat": "area", "value": 0.08}], "keystone": "main_sure"},
+        {"id": "lame", "small": {"stat": "critMultiplier", "value": 0.08}, "mods": [{"stat": "critChance", "value": 0.04}, {"stat": "critMultiplier", "value": 0.2}], "keystone": "coeur_nu"}
+      ] },
+    { "id": "fureur", "small": [{"stat": "furyGain", "value": 0.06}, {"stat": "increasedDamage", "value": 0.04}, {"stat": "attackSpeed", "value": 0.02}],
+      "notable": {"id": "ebullition", "mods": [{"stat": "furyGain", "value": 0.2}, {"stat": "attackSpeed", "value": 0.04}]},
+      "clusters": [
+        {"id": "tempete", "small": {"stat": "furyGain", "value": 0.07}, "mods": [{"stat": "furyGain", "value": 0.25}, {"stat": "increasedDamage", "value": 0.15}], "keystone": "colere_noire"},
+        {"id": "carnage", "small": {"stat": "attackSpeed", "value": 0.025}, "mods": [{"stat": "attackSpeed", "value": 0.1}, {"stat": "lifeOnKill", "value": 1}], "keystone": "dernier_souffle"},
+        {"id": "venin", "small": {"stat": "poison", "value": 0.03}, "mods": [{"stat": "poison", "value": 0.1}, {"stat": "ailment", "value": 0.15}]}
+      ] },
+    { "id": "vitesse", "small": [{"stat": "moveSpeed", "value": 0.015}, {"stat": "attackSpeed", "value": 0.02}, {"stat": "critChance", "value": 0.01}],
+      "notable": {"id": "vent", "mods": [{"stat": "moveSpeed", "value": 0.05}, {"stat": "attackSpeed", "value": 0.04}]},
+      "clusters": [
+        {"id": "oeil", "small": {"stat": "critChance", "value": 0.012}, "mods": [{"stat": "critChance", "value": 0.05}, {"stat": "critMultiplier", "value": 0.12}]},
+        {"id": "foulee", "small": {"stat": "moveSpeed", "value": 0.02}, "mods": [{"stat": "moveSpeed", "value": 0.07}, {"stat": "cooldown", "value": 0.08}], "keystone": "pied_leger"},
+        {"id": "orage", "small": {"stat": "lightning", "value": 0.025}, "mods": [{"stat": "lightning", "value": 0.08}, {"stat": "ailment", "value": 0.15}]}
+      ] },
+    { "id": "rempart", "small": [{"stat": "armour", "value": 8}, {"stat": "allResist", "value": 0.03}, {"stat": "armour", "value": 10}],
+      "notable": {"id": "ecorce", "mods": [{"stat": "armour", "value": 30}, {"stat": "allResist", "value": 0.05}]},
+      "clusters": [
+        {"id": "muraille", "small": {"stat": "armour", "value": 12}, "mods": [{"stat": "armour", "value": 45}, {"stat": "life", "value": 10}], "keystone": "racines"},
+        {"id": "tison", "small": {"stat": "allResist", "value": 0.04}, "mods": [{"stat": "allResist", "value": 0.12}, {"stat": "lifeRegen", "value": 0.8}]}
+      ] },
+    { "id": "esprit", "small": [{"stat": "mana", "value": 5}, {"stat": "manaRegen", "value": 0.3}, {"stat": "cooldown", "value": 0.03}],
+      "notable": {"id": "clarte", "mods": [{"stat": "mana", "value": 15}, {"stat": "manaRegen", "value": 0.8}]},
+      "clusters": [
+        {"id": "echo", "small": {"stat": "area", "value": 0.03}, "mods": [{"stat": "area", "value": 0.14}, {"stat": "mana", "value": 10}]},
+        {"id": "horloge", "small": {"stat": "cooldown", "value": 0.03}, "mods": [{"stat": "cooldown", "value": 0.12}, {"stat": "manaRegen", "value": 0.8}], "keystone": "esprit_avant"},
+        {"id": "givre", "small": {"stat": "cold", "value": 0.025}, "mods": [{"stat": "cold", "value": 0.08}, {"stat": "ailment", "value": 0.15}]}
+      ] }
+  ]
+}

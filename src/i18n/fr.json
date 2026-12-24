@@ -1,0 +1,3378 @@
+{
+  "title": "Unskilled",
+  "subtitle": "Sans Don, mais pas sans ressources",
+  "start": "Cliquer pour jouer",
+  "controls": "{move} : se déplacer · Souris : viser · {attack} (maintenu) : attaque · {roll} : roulade · {jump} : saut · {mount} : monture · {f1} / {f2} : fioles de vie et de mana · {inventory} : inventaire · {skills} : compétences · {powers} : pouvoirs · {mounts} : montures · {passives} : talents · {craft} : établi · {map} : carte · Échap : pause",
+  "tip": "Les zones rouge-orangé hachurées annoncent un coup : sors‑en ou roule. Les objets se ramassent en marchant dessus.",
+  "pause": "Pause",
+  "resume": "Cliquer pour reprendre",
+  "dead": {
+    "potager": "Un légume a eu raison de toi",
+    "neiges": "La neige a eu le dernier mot",
+    "plage": "La plage a gagné au soleil",
+    "boss": "Le boss garde sa place"
+  },
+  "retry": "Revenir à l'entrée",
+  "wave": "Vague {n}",
+  "kills": "Vaincus : {n}",
+  "fury": "Fureur",
+  "roll": "Roulade",
+  "jump": "Saut",
+  "bindings": {
+    "title": "Touches",
+    "hint": "Cliquer sur une touche pour la changer. Une touche déjà prise est échangée.",
+    "press": "Appuyer sur une touche ou un bouton de souris (Échap : annuler)",
+    "reserved": "Cette touche est réservée, en choisir une autre (Échap : annuler)",
+    "reset": "Touches par défaut",
+    "back": "Retour",
+    "actions": {
+      "up": "Aller en haut",
+      "left": "Aller à gauche",
+      "down": "Aller en bas",
+      "right": "Aller à droite",
+      "attack": "Compétence 1",
+      "skill2": "Compétence 2",
+      "skill3": "Compétence 3",
+      "skill4": "Compétence 4",
+      "skill5": "Compétence 5",
+      "skill6": "Compétence 6",
+      "roll": "Roulade",
+      "jump": "Saut",
+      "mount": "Monter ou descendre",
+      "mounts": "Montures",
+      "lifeFlask": "Fiole de vie",
+      "manaFlask": "Fiole de mana",
+      "inventory": "Inventaire",
+      "skills": "Choix des compétences",
+      "map": "Carte",
+      "passives": "Arbre passif",
+      "craft": "Établi",
+      "powers": "Pouvoirs"
+    }
+  },
+  "events": {
+    "wagers": {
+      "horde": {
+        "name": "Pari de la horde",
+        "offer": "Trois vagues de monstres, puis {items} objets et des matériaux."
+      },
+      "duel": {
+        "name": "Pari du champion",
+        "offer": "Tes fioles se vident et un champion surgit. Vaincs-le : {items} objets, dont un rare ou mieux."
+      },
+      "verre": {
+        "name": "Pacte de verre",
+        "offer": "Jusqu'à la fin de la zone : +{taken} % de dégâts subis, +{dealt} % infligés, et de meilleurs objets."
+      },
+      "epluchures": {
+        "name": "Pari du navet",
+        "offer": "{price} contre un objet rare ou mieux. Une chance sur deux de ne rien recevoir. Essais : {left}."
+      }
+    },
+    "accept": "[{key}] Maintenir pour parier",
+    "closer": "Approche-toi pour parier",
+    "busy": "Bats d'abord les monstres de la salle",
+    "poor": "Il te manque {price}",
+    "won": "Pari gagné !",
+    "lost": "Pari perdu",
+    "nothing": "Raté ! Merci pour les épluchures.",
+    "wave": "Vague {n} / {total}",
+    "champion": "Un champion surgit !",
+    "status": {
+      "horde": "Pari de la horde · vague {n} / {total}",
+      "duel": "Pari du champion",
+      "verre": "Pacte de verre · +{taken} % subis, +{dealt} % infligés"
+    },
+    "hoard": "Navet cousu d'or · {n} s",
+    "spotted": "Il t'a vu !",
+    "gone": "Il s'est enterré avec son or",
+    "caught": "Pactole !",
+    "ball": {
+      "split": "Pactole givré !"
+    },
+    "camp": {
+      "name": "Feu de camp",
+      "offer": "Allume-le et le blizzard se lève. Tiens {s} secondes : le feu baisse, chaque monstre vaincu le ravive. À gagner : {items} objets et des fioles pleines.",
+      "ask": "[{key}] Maintenir pour allumer",
+      "lit": "Le blizzard se lève !",
+      "won": "Tu as tenu bon !",
+      "lost": "Le feu s'est éteint",
+      "status": "Feu de camp · {n} s · chaleur {p} %"
+    },
+    "race": {
+      "name": "Champion de luge",
+      "offer": "Sois au drapeau avant lui : suis les piquets bleus. À gagner : {items} objets, et une gemme si c'est du premier coup. Essais : {left}.",
+      "ask": "[{key}] Maintenir pour courir",
+      "go": "Partez !",
+      "dizzy": "Oups, pardon !",
+      "won": "Première place !",
+      "lost": "Il a gagné. Revanche ?",
+      "over": "Il rentre avec son trophée",
+      "status": "Course · {n} m du drapeau",
+      "wait": "À vos marques…"
+    },
+    "cart": {
+      "name": "Chariot de glaces",
+      "offer": "Escorte-le jusqu'au fanion : il avance si tu restes près de lui, et son parasol te garde au frais. La glace fond vite quand des gourmands la lèchent. À gagner : {items} objets au plus, un de moins par boule fondue.",
+      "ask": "[{key}] Maintenir pour partir",
+      "go": "En route !",
+      "ambush": "Des gourmands !",
+      "scoop": "Une boule fondue !",
+      "won": "Livraison fraîche !",
+      "lost": "Tout a fondu",
+      "status": "Glaces · {n} m · {b} {b|boule|boules} · {what}",
+      "rolling": "il roule",
+      "busy": "à l'arrêt",
+      "wait": "il t'attend"
+    },
+    "volley": {
+      "name": "Championne de volley",
+      "offer": "Va sur la marque et frappe quand le cercle se referme : il part où tu vises. Au tout dernier moment, c'est un smash. Premier à {points} points. À gagner : {items} objets, et une gemme si elle ne marque pas. Essais : {left}.",
+      "ask": "[{key}] Maintenir pour jouer",
+      "go": "À elle de servir !",
+      "smash": "Smash !",
+      "early": "Trop tôt",
+      "mine": "Point pour toi !",
+      "theirs": "Point pour elle",
+      "won": "Victoire !",
+      "lost": "Elle a gagné. Revanche ?",
+      "over": "Elle garde sa médaille",
+      "status": "Volley · toi {mine}, elle {theirs}",
+      "wait": "En place…"
+    },
+    "hunt": {
+      "name": "Détecteur de trésors",
+      "offer": "Trois trésors sont enterrés pas loin. Plus il bipe vite, plus tu brûles. Les piles tiennent {s} secondes, sans compter les combats, et chaque trouvaille les recharge.",
+      "ask": "[{key}] Maintenir pour l'allumer",
+      "spot": "Quelque chose est enterré ici",
+      "dig": "[{key}] Maintenir pour creuser",
+      "go": "Bip !",
+      "found": "Trouvé !",
+      "trap": "Il y a quelqu'un dessous !",
+      "won": "Le gros lot !",
+      "lost": "Plus de piles",
+      "status": "Détecteur · {found} sur {total} · piles {n} s · {heat}",
+      "heat": [
+        "froid",
+        "tiède",
+        "chaud",
+        "brûlant"
+      ]
+    },
+    "near": "Approche-toi"
+  },
+  "debug": {
+    "title": "Debug",
+    "invincible": "Invincibilité",
+    "waves": "Vagues automatiques",
+    "hitboxes": "Zones de collision",
+    "clear": "Retirer les monstres",
+    "restart": "Rejouer avec la graine",
+    "shake": "Secousse d'écran",
+    "spawn": "Ajouter",
+    "elite": "Élite",
+    "stress": "Test de charge (150 / 300)",
+    "level": "Niveau",
+    "item": "Objet",
+    "zone": "Nouvelle zone",
+    "arena": "Arène",
+    "go": "Aller à",
+    "places": {
+      "start": "l'entrée",
+      "chest": "le coffre",
+      "exit": "la sortie",
+      "event": "l'événement"
+    },
+    "gem": "Gemme",
+    "looks": "Tous les cosmétiques",
+    "mounts": "Toutes les montures",
+    "materials": "+20 matériaux",
+    "levels": "+5 niveaux",
+    "boss": "Boss",
+    "seeds": "+20 graines"
+  },
+  "retryArena": "Recommencer",
+  "regions": {
+    "potager": {
+      "origin": "au Potager",
+      "title": "Potager Détraqué · niveau {n}",
+      "done": "Potager nettoyé",
+      "stage": "Potager, niveau {n}",
+      "arrive": ""
+    },
+    "neiges": {
+      "origin": "aux Neiges Éternuelles",
+      "title": "Neiges Éternuelles · niveau {n}",
+      "done": "Piste dégagée",
+      "stage": "Neiges, niveau {n}",
+      "arrive": "Monter aux Neiges Éternuelles"
+    },
+    "plage": {
+      "origin": "à la Plage Caniculaire",
+      "title": "Plage Caniculaire · niveau {n}",
+      "done": "Plage rangée",
+      "stage": "Plage, niveau {n}",
+      "arrive": "Descendre à la Plage Caniculaire"
+    }
+  },
+  "arena": "Arène d'entraînement",
+  "bagFull": "Sac plein",
+  "exitClosed": "La sortie s'ouvre quand sa meute est vaincue",
+  "exitOpen": "Sortie ouverte",
+  "doneStats": "Niveau {level} terminé en {time}, {kills} {kills|monstre vaincu|monstres vaincus}, {deaths} {deaths|mort|morts}.",
+  "next": "Continuer au niveau {n}",
+  "denied": {
+    "mana": "Pas assez de mana",
+    "fury": "Pas assez de Fureur",
+    "cooldown": "Pas encore prête",
+    "shade": "Aucune ombre à récolter"
+  },
+  "rupture": "Rupture !",
+  "crash": "Boum !",
+  "sneeze": {
+    "warn": "Aaah… aaaah…",
+    "bless": "TCHOUM ! À tes souhaits !"
+  },
+  "combo": "Combo × {n}",
+  "comboTotal": "Combo × {n} : {total} dégâts",
+  "skills": {
+    "title": "Compétences",
+    "hint": "Clique sur une touche pour y mettre {name}.",
+    "mana": "{n} mana",
+    "fury": "{n} Fureur",
+    "cooldown": "recharge {n} s",
+    "free": "Gratuite",
+    "damage": "{n} % des dégâts de l'arme",
+    "list": {
+      "taillade": [
+        "Taillade",
+        "Trois coups enchaînés, le dernier interrompt les attaques. Remplit la Fureur."
+      ],
+      "fendoir": [
+        "Fend-la-Bûche",
+        "Un coup vertical, long et étroit, qui étourdit."
+      ],
+      "ruade": [
+        "Ruade",
+        "Fonce droit devant et bouscule tout sur le passage."
+      ],
+      "toupie": [
+        "Toupie",
+        "Tourne tant que la touche est tenue et qu'il reste de la Fureur."
+      ],
+      "sillon": [
+        "Sillon",
+        "Une vague d'énergie qui traverse les ennemis."
+      ],
+      "gueulante": [
+        "Gueulante",
+        "Étourdit autour de soi, donne de la Fureur et 25 % de dégâts en plus pendant 5 s."
+      ],
+      "enclume": [
+        "Saut de l'Enclume",
+        "Bondit vers le curseur et écrase la zone d'arrivée."
+      ],
+      "dernier_mot": [
+        "Dernier Mot",
+        "Dépense toute la Fureur : plus il y en a, plus le coup est fort."
+      ],
+      "tir_vif": [
+        "Tir Vif",
+        "Une flèche rapide. Tu peux tirer en courant, sans presque ralentir."
+      ],
+      "volee": [
+        "Volée",
+        "Cinq flèches en éventail, qui traversent un ennemi chacune."
+      ],
+      "ricochet": [
+        "Flèche Ricochet",
+        "La flèche saute d'un ennemi à l'autre, cinq fois au plus."
+      ],
+      "perce_vent": [
+        "Perce-Vent",
+        "Un tir long à bander, qui traverse tout et interrompt les attaques."
+      ],
+      "piege": [
+        "Piège à Ressort",
+        "Se pose vers le curseur et éclate sous les pieds du premier ennemi. Trois au plus."
+      ],
+      "pas_de_brise": [
+        "Pas de Brise",
+        "Bondit dans le sens de la course, ou en arrière à l'arrêt, intouchable, en tirant trois flèches. Donne 20 Fureur."
+      ],
+      "tourbillon": [
+        "Tourbillon",
+        "Un petit cyclone avance droit devant et aspire les ennemis."
+      ],
+      "pluie_plumes": [
+        "Pluie de Plumes",
+        "Dépense toute la Fureur : plus il y en a, plus la pluie de flèches dure sur la zone visée."
+      ],
+      "trait_plume": [
+        "Trait de Plume",
+        "Une giclée d'encre rapide. En traversant une flaque, elle fait 50 % de dégâts en plus et transperce deux ennemis."
+      ],
+      "rune": [
+        "Rune Éclatante",
+        "Se dessine vers le curseur et éclate sous les pieds du premier ennemi. Fait aussi éclater les runes et les flaques qu'elle touche. Quatre au plus."
+      ],
+      "flaque": [
+        "Flaque",
+        "Une mare d'encre qui blesse et ralentit de 40 %. Une rune qui éclate à côté la fait jaillir : gros dégâts, mais la flaque disparaît."
+      ],
+      "gribouillis": [
+        "Gribouillis",
+        "Dessine une créature qui chasse à tes côtés 14 s. Deux au plus. Dans une flaque, elle mord deux fois plus vite."
+      ],
+      "rature": [
+        "Rature",
+        "Un grand coup de pinceau qui traverse les ennemis et fait éclater toutes les zones qu'il raye. Un Gribouillis rayé devient géant 4 s : il mord 40 % plus fort, et tout autour de lui."
+      ],
+      "saut_page": [
+        "Saut de Page",
+        "Glisse dans le sens de la course, ou en arrière à l'arrêt, intouchable. Laisse une petite flaque derrière et donne 10 Encre."
+      ],
+      "siphon": [
+        "Siphon",
+        "Un tourbillon d'encre qui attire les ennemis, les runes et les flaques en son centre, puis les fait éclater ensemble."
+      ],
+      "paraphe": [
+        "Grand Paraphe",
+        "Dépense toute l'Encre : plus il y en a, plus la tache est forte. Puis toutes tes runes et tes flaques éclatent."
+      ],
+      "fauchage": [
+        "Fauchage",
+        "Trois larges coups de faux. Le bout de la lame frappe 35 % plus fort et pose une ombre sur l'ennemi, trois au plus. Garde tes distances : ni collé, ni loin. Remplit l'Effroi."
+      ],
+      "faux_volante": [
+        "Faux Volante",
+        "Lance ta faux à mi-distance. Elle blesse à l'aller, puis encore au retour, où elle pose une ombre."
+      ],
+      "main_ombre": [
+        "Main d'Outre-Ombre",
+        "Une grande main noire attrape jusqu'à cinq ennemis devant toi, les ramène pile au bout de ta lame et leur pose une ombre. Interrompt les attaques. Les boss ne bougent pas."
+      ],
+      "pas_ombre": [
+        "Pas de l'Ombre",
+        "Glisse dans le sens de la course, ou en arrière à l'arrêt, intouchable. Un double reste sur place, puis fauche et marque tout autour de lui. Donne 8 Effroi."
+      ],
+      "ronde": [
+        "Ronde Macabre",
+        "Des faux d'ombre tournent autour de toi pendant 4 s. Elles frappent 40 % plus fort les ennemis qui portent une ombre. Tout contre toi, elles ne touchent personne."
+      ],
+      "recolte": [
+        "La Récolte",
+        "Arrache d'un coup toutes les ombres des ennemis proches. Chaque ombre blesse son porteur et te rend 1 % de vie. Sans ombre à récolter, elle ne part pas."
+      ],
+      "voile": [
+        "Voile de Minuit",
+        "Un nuage de nuit qui ralentit de 45 % les ennemis et leur pose une ombre à chaque morsure."
+      ],
+      "derniere_heure": [
+        "Dernière Heure",
+        "Un immense coup de faux, qui dépense tout l'Effroi : plus il y en a, plus il est fort. Frappe 60 % plus fort les ennemis qui ont moins de 35 % de vie."
+      ],
+      "coup": [
+        "Coup de Parapluie",
+        "Trois coups enchaînés. Le dernier, plus lourd, interrompt les attaques."
+      ],
+      "carapace": [
+        "Carapace",
+        "Rentre dans une coquille : rien ne te touche. Elle éclate ensuite, d'autant plus fort que tu as encaissé de coups."
+      ],
+      "sifflet": [
+        "Coup de Sifflet",
+        "Tout le monde s'arrête net, tirs compris. Les boss continuent, mais encaissent un peu plus."
+      ]
+    },
+    "key": "Touche",
+    "unset": "Pas équipée",
+    "rows": {
+      "damage": "Dégâts",
+      "cost": "Coût",
+      "cooldown": "Recharge",
+      "area": "Portée",
+      "time": "Durée du geste",
+      "duration": "Durée",
+      "count": "Projectiles",
+      "elements": "Éléments"
+    }
+  },
+  "monsters": {
+    "navet": "Navet belliqueux",
+    "escargot": "Escargot-canon",
+    "courge": "Courge-bélier",
+    "epouvantail": "Épouvantail somnambule",
+    "luciole": "Luciole infirmière",
+    "congere": "Escargot-congère",
+    "pissenlit": "Pissenlit d'orage",
+    "vesse": "Vesse-de-loup",
+    "navet_dor": "Navet cousu d'or",
+    "boule": "Boule de neige teigneuse",
+    "pingouin": "Pingouin-luge",
+    "renard": "Renard enrhumé",
+    "marmotte": "Marmotte à catapulte",
+    "bonhomme": "Bonhomme de neige bourru",
+    "thermos": "Thermos réconfortant",
+    "crabe": "Crabe susceptible",
+    "noix": "Noix de coco roulante",
+    "mouette": "Mouette chapardeuse",
+    "meduse": "Méduse à lunettes",
+    "barbecue": "Barbecue cracheur",
+    "bouee": "Bouée-canard gonflée à bloc",
+    "chateau": "Château de sable",
+    "cornet": "Cornet deux boules",
+    "tambour": "Tambour en folie",
+    "compost": "Tas de compost",
+    "igloo": "Igloo surpeuplé"
+  },
+  "elites": {
+    "vif": "rapidité",
+    "cuirasse": "cuirasse",
+    "explosif": "explosion",
+    "givrant": "givre",
+    "orageux": "orage",
+    "toxique": "poison"
+  },
+  "items": {
+    "title": "Inventaire",
+    "filter": "Afficher et ramasser",
+    "filters": {
+      "normal": "Tout",
+      "magic": "Tout sauf les normaux",
+      "rare": "Rares, panoplies et uniques",
+      "set": "Panoplies et uniques",
+      "unique": "Uniques seulement"
+    },
+    "level": "Niveau d'objet {n}",
+    "worn": "Porté",
+    "compare": "Si tu le portes :",
+    "same": "Aucun changement",
+    "rarity": {
+      "normal": "Normal",
+      "magic": "Magique",
+      "rare": "Rare",
+      "set": "Panoplie",
+      "unique": "Unique"
+    },
+    "slots": {
+      "arme": "Arme",
+      "second": "Main secondaire",
+      "casque": "Casque",
+      "torse": "Torse",
+      "gants": "Gants",
+      "bottes": "Bottes",
+      "ceinture": "Ceinture",
+      "amulette": "Amulette",
+      "anneau": "Anneau",
+      "anneau1": "Anneau",
+      "anneau2": "Anneau"
+    },
+    "bases": {
+      "epee_bois": "Épée de bois",
+      "hachoir": "Hachoir de cuisine",
+      "claymore": "Claymore ébréchée",
+      "couvercle": "Couvercle de marmite",
+      "bouclier_chene": "Bouclier de chêne",
+      "chapeau_paille": "Chapeau de paille",
+      "marmite": "Marmite retournée",
+      "tablier": "Tablier renforcé",
+      "plastron_ecorce": "Plastron d'écorce",
+      "gants_jardin": "Gants de jardin",
+      "gantelets": "Gantelets rouillés",
+      "sabots": "Sabots légers",
+      "bottes_boue": "Bottes crottées",
+      "ficelle": "Ceinture de ficelle",
+      "ceinturon": "Ceinturon de cuir",
+      "pendentif_graine": "Pendentif-graine",
+      "medaillon": "Médaillon du verger",
+      "anneau_cuivre": "Anneau de cuivre",
+      "anneau_rubis": "Anneau de rubis",
+      "anneau_saphir": "Anneau de saphir",
+      "anneau_topaze": "Anneau de topaze",
+      "anneau_jade": "Anneau de jade",
+      "arc_noisetier": "Arc de noisetier",
+      "arc_courbe": "Arc courbé",
+      "arc_long": "Arc long du verger",
+      "carquois": "Carquois d'osier",
+      "carquois_cuir": "Carquois de cuir",
+      "plume_oie": "Plume d'oie",
+      "plume_fer": "Plume de fer",
+      "pinceau": "Grand pinceau",
+      "carnet": "Carnet froissé",
+      "grimoire": "Grimoire taché",
+      "faucille": "Faucille de potager",
+      "faux_foin": "Faux à foin",
+      "grande_faux": "Grande faux",
+      "lanterne": "Lanterne à lucioles",
+      "sablier": "Sablier de poche"
+    },
+    "affixes": {
+      "vigueur": "de Vigueur",
+      "source": "de la Source",
+      "ecorce": "d'Écorce",
+      "tranchant": "du Tranchant",
+      "carnage": "du Carnage",
+      "rancune": "de Rancune",
+      "lievre": "du Lièvre",
+      "celerite": "de Célérité",
+      "precision": "de Précision",
+      "cruaute": "de Cruauté",
+      "braise": "de Braise",
+      "sangsue": "de la Sangsue",
+      "racine": "de Racine",
+      "rosee": "de Rosée",
+      "givre": "du Givre",
+      "orage": "de l'Orage",
+      "antidote": "de l'Antidote",
+      "harmonie": "d'Harmonie",
+      "morsure": "de Morsure",
+      "etincelle": "d'Étincelle",
+      "venin": "de Venin",
+      "contagion": "de Contagion",
+      "ampleur": "de l'Ampleur",
+      "elan": "de l'Élan",
+      "entaille": "de l'Entaille",
+      "tique": "de la Tique",
+      "fossoyeur": "du Fossoyeur",
+      "surprise": "de la Surprise",
+      "geant": "du Tueur de Géants",
+      "fracas": "du Fracas",
+      "cabriole": "de la Cabriole",
+      "chardon": "du Chardon",
+      "brume": "de la Brume",
+      "bulle": "de la Bulle",
+      "gourde": "de la Gourde",
+      "ivresse": "de l'Ivresse",
+      "economie": "de l'Économie",
+      "toupet": "du Toupet",
+      "savoir": "du Savoir",
+      "trefle": "du Trèfle"
+    },
+    "rareFirst": [
+      "Fléau",
+      "Soupir",
+      "Orgueil",
+      "Caprice",
+      "Serment",
+      "Murmure",
+      "Revanche",
+      "Souvenir",
+      "Colère",
+      "Festin"
+    ],
+    "rareSecond": [
+      "du Potager",
+      "des Limaces",
+      "du Vieux Chêne",
+      "de Minuit",
+      "du Compost",
+      "des Ronces",
+      "de la Mauvaise Herbe",
+      "du Premier Gel",
+      "de Grand-Mère",
+      "du Corbeau"
+    ],
+    "uniques": {
+      "derniere_buche": {
+        "name": "La Dernière Bûche",
+        "power": "Fend-la-Bûche libère un Sillon au bout du coup, sans dépenser de Fureur.",
+        "flavour": "Après elle, plus personne n'a froid."
+      },
+      "tranche_chagrin": {
+        "name": "Tranche-Chagrin",
+        "power": "Le troisième coup de Taillade fait exploser le sol devant toi.",
+        "flavour": "Les oignons s'excusent d'avance."
+      },
+      "couvercle_tetu": {
+        "name": "Couvercle Têtu",
+        "power": "Esquiver un coup en roulant donne 30 Fureur et repousse tout autour de toi.",
+        "flavour": "Il n'a jamais cédé, même à la soupe."
+      },
+      "marmite_chantante": {
+        "name": "La Marmite qui Chante",
+        "power": "La Gueulante remet à zéro la recharge de toutes les autres compétences.",
+        "flavour": "Un seul couplet, mais quel couplet."
+      },
+      "peau_somnambule": {
+        "name": "Peau de Somnambule",
+        "power": "La Fureur ne diminue plus avec le temps.",
+        "flavour": "Cousue main, les yeux fermés."
+      },
+      "poigne_ogre": {
+        "name": "Poigne de l'Ogre",
+        "power": "Vaincre un ennemi avec la Ruade la recharge aussitôt.",
+        "flavour": "Taille unique, malheureusement."
+      },
+      "vent_contraire": {
+        "name": "Sabots du Vent Contraire",
+        "power": "La roulade fait exploser l'endroit que tu quittes.",
+        "flavour": "Ils claquent toujours la porte."
+      },
+      "ceinture_toupet": {
+        "name": "Ceinture à Toupet",
+        "power": "La Toupie attire les ennemis au lieu de les repousser.",
+        "flavour": "Tout tourne autour d'elle."
+      },
+      "coeur_betterave": {
+        "name": "Cœur de Betterave",
+        "power": "Quand la mana manque, les compétences se paient en vie.",
+        "flavour": "Il bat encore, un peu à côté."
+      },
+      "boomerang": {
+        "name": "L'Anneau Boomerang",
+        "power": "Le Sillon revient vers toi et frappe une seconde fois.",
+        "flavour": "Perdu trois fois, retrouvé quatre."
+      },
+      "compost": {
+        "name": "L'Alliance du Compost",
+        "power": "Un ennemi vaincu sur trois explose et blesse ses voisins.",
+        "flavour": "Rien ne se perd."
+      },
+      "point_final": {
+        "name": "Le Point Final",
+        "power": "Un Dernier Mot qui abat au moins un ennemi rend la moitié de la Fureur dépensée.",
+        "flavour": "Discussion close."
+      },
+      "battant_porte": {
+        "name": "Battant de Porte",
+        "power": "Pendant la Ruade, rien ne te touche et les tirs se brisent sur toi.",
+        "flavour": "Arraché à une auberge qui fermait trop tôt."
+      },
+      "chapeau_premier": {
+        "name": "Chapeau du Premier Venu",
+        "power": "Un coup porté à un ennemi indemne est toujours critique.",
+        "flavour": "Poli, mais jamais longtemps."
+      },
+      "vieille_ecorce": {
+        "name": "Vieille Écorce",
+        "power": "Quand un coup te blesse, l'écorce éclate : elle blesse et repousse tout autour. Une fois toutes les 3 s.",
+        "flavour": "Elle a déjà eu trois propriétaires, tous vivants."
+      },
+      "mains_pleines": {
+        "name": "Les Mains Pleines",
+        "power": "Chaque coup critique avance de 0,3 s la recharge de toutes les compétences.",
+        "flavour": "Et pourtant elles en redemandent."
+      },
+      "bottes_fossoyeur": {
+        "name": "Bottes du Fossoyeur",
+        "power": "Traverser un ennemi en roulant l'étourdit et interrompt son attaque.",
+        "flavour": "Pardon, je ne fais que passer."
+      },
+      "ceinture_glouton": {
+        "name": "Ceinture du Glouton",
+        "power": "Boire une fiole remplit toute la Fureur, même quand la vie ou la mana est déjà pleine.",
+        "flavour": "Un cran de plus, toujours."
+      },
+      "medaillon_arracheur": {
+        "name": "Médaillon de l'Arracheur",
+        "power": "Une rupture remplit la Fureur et rend toutes les compétences prêtes.",
+        "flavour": "Gagné au concours de la plus grosse carotte."
+      },
+      "anneau_ricochet": {
+        "name": "L'Anneau Ricochet",
+        "power": "Le Saut de l'Enclume s'utilise deux fois de suite avant de se recharger.",
+        "flavour": "Trois serait de la vantardise."
+      },
+      "corde_sensible": {
+        "name": "La Corde Sensible",
+        "power": "Un Tir Vif sur cinq part en éventail de cinq flèches.",
+        "flavour": "Ne jamais lui parler de son ex."
+      },
+      "carquois_rancunier": {
+        "name": "Carquois Rancunier",
+        "power": "Un piège qui éclate se réarme une fois.",
+        "flavour": "Il n'oublie rien, surtout pas les pieds."
+      },
+      "mitaines_folles": {
+        "name": "Les Mitaines Folles",
+        "power": "Chaque saut de la Flèche Ricochet fait 20 % de dégâts de plus que le précédent.",
+        "flavour": "Tricotées sans patron ni patience."
+      },
+      "echarpe_tempete": {
+        "name": "L'Écharpe Tempête",
+        "power": "Le Tourbillon te suit au lieu de partir tout droit.",
+        "flavour": "Elle prend froid quand on l'oublie."
+      },
+      "brochette": {
+        "name": "La Brochette",
+        "power": "Perce-Vent fait 20 % de dégâts en plus par ennemi déjà traversé, jusqu'à doubler.",
+        "flavour": "Servie avec trois navets et un escargot."
+      },
+      "semelles_farceuses": {
+        "name": "Semelles Farceuses",
+        "power": "Pas de Brise laisse un piège à l'endroit que tu quittes.",
+        "flavour": "Elles rient toujours les dernières."
+      },
+      "capuche_averse": {
+        "name": "Capuche de l'Averse",
+        "power": "La Pluie de Plumes suit ton curseur.",
+        "flavour": "Il ne pleut que là où elle regarde."
+      },
+      "sifflet_bourrasque": {
+        "name": "Sifflet à Bourrasque",
+        "power": "Lancé avec la jauge pleine, Perce-Vent part en trois tirs.",
+        "flavour": "Seuls les chiens et les tempêtes l'entendent."
+      },
+      "anneau_commeres": {
+        "name": "L'Anneau des Commères",
+        "power": "Une flèche qui abat un ennemi repart aussitôt vers un autre.",
+        "flavour": "La nouvelle a vite fait le tour du potager."
+      },
+      "ceinture_pressee": {
+        "name": "La Ceinture Pressée",
+        "power": "Une Volée qui touche au moins quatre fois se recharge aussitôt.",
+        "flavour": "Bouclée de travers, mais à l'heure."
+      },
+      "plume_bavarde": {
+        "name": "La Plume Bavarde",
+        "power": "Un ennemi abattu par le Trait de Plume laisse une petite flaque.",
+        "flavour": "Elle ne sait pas s'arrêter à la marge."
+      },
+      "grand_buvard": {
+        "name": "Le Grand Buvard",
+        "power": "Dans une de tes flaques, tu regagnes 2 % de vie et 3 mana par seconde.",
+        "flavour": "Il a tout bu, même les secrets."
+      },
+      "manteau_marges": {
+        "name": "Le Manteau des Marges",
+        "power": "Chaque créature d'encre à tes côtés réduit les dégâts reçus de 8 %.",
+        "flavour": "Plein de petits dessins qui mordent."
+      },
+      "anneau_virgule": {
+        "name": "L'Anneau Virgule",
+        "power": "Chaque réaction d'un combo rend 4 mana.",
+        "flavour": "Il laisse toujours la phrase en suspens,"
+      },
+      "gants_taches": {
+        "name": "Les Gants Tachés",
+        "power": "Le Siphon finit par une explosion.",
+        "flavour": "Ça ne part pas au lavage."
+      },
+      "chaussons_papier": {
+        "name": "Chaussons de Papier",
+        "power": "Saut de Page laisse un Gribouillis à l'endroit que tu quittes.",
+        "flavour": "Éviter la pluie."
+      },
+      "sceau_cire": {
+        "name": "Le Sceau de Cire",
+        "power": "Le Grand Paraphe fait éclater tes runes et tes flaques sans les effacer.",
+        "flavour": "Lu et approuvé, plusieurs fois."
+      },
+      "dictionnaire": {
+        "name": "Le Dictionnaire",
+        "power": "Une rune gagne 10 % de dégâts par seconde d'attente, jusqu'à 80 %.",
+        "flavour": "Les gros mots sont à la fin."
+      },
+      "bonnet_griffonne": {
+        "name": "Le Bonnet Griffonné",
+        "power": "Un ennemi abattu par un Gribouillis laisse une rune.",
+        "flavour": "Dessiné pendant un cours très long."
+      },
+      "cordon_marque_page": {
+        "name": "Le Cordon Marque-Page",
+        "power": "À l'arrêt, tu gagnes 8 Encre par seconde.",
+        "flavour": "Ne jamais corner les pages."
+      },
+      "mitaines_givre": {
+        "name": "Les Mitaines de Givre",
+        "power": "Un ennemi gelé qui meurt vole en éclats, blesse ses voisins et les glace.",
+        "flavour": "Tricotées par quelqu'un qui n'aimait pas les gens."
+      },
+      "paratonnerre": {
+        "name": "Le Paratonnerre",
+        "power": "La foudre se décharge un coup sur deux au lieu d'un sur trois, et touche cinq voisins.",
+        "flavour": "Il marche dans l'autre sens."
+      },
+      "fiole_belle_mere": {
+        "name": "La Fiole de Belle-Maman",
+        "power": "Un ennemi empoisonné qui meurt transmet le poison qui lui reste à ses voisins.",
+        "flavour": "Une recette de famille. Il n'y a plus de famille."
+      },
+      "luge_poche": {
+        "name": "La Luge de Poche",
+        "power": "Après une roulade, tu files 40 % plus vite pendant 1,6 seconde et tu bouscules les ennemis sur ton passage.",
+        "flavour": "Un pingouin la cherche encore."
+      },
+      "haut_de_forme": {
+        "name": "Le Haut-de-Forme du Bonhomme",
+        "power": "Un ennemi vaincu se défait en deux boules de neige, qui foncent sur ses voisins.",
+        "flavour": "Il reste un peu de tête dedans."
+      },
+      "bouillotte": {
+        "name": "La Bouillotte Rancunière",
+        "power": "Boire une fiole libère un souffle glacé qui blesse et gèle les ennemis autour de toi.",
+        "flavour": "Tiède d'un côté, vexée de l'autre."
+      },
+      "coeur_hiver": {
+        "name": "Le Cœur de l'Hiver",
+        "power": "Geler un ennemi fait tomber une avalanche sur lui et ses voisins. Une élite ou un boss l'attire aussi quand le givre le gagne.",
+        "flavour": "Atchoum dormait dessus, les pieds bien au chaud."
+      },
+      "patins_odile": {
+        "name": "Les Patins d'Odile",
+        "power": "Bis ! Toutes les 6 secondes, la compétence que tu lances n'a pas à se recharger : tu peux la relancer aussitôt.",
+        "flavour": "Pointure 52. Palmés."
+      },
+      "coeur_ete": {
+        "name": "Le Cœur de l'Été",
+        "power": "Toutes les 4 secondes, un rayon de soleil tombe sur l'ennemi le plus coriace autour de toi. Et le soleil de la Plage ne te gêne plus.",
+        "flavour": "Bernard s'en servait de lampe de chevet."
+      },
+      "sifflet_maurice": {
+        "name": "Le Sifflet de Maurice",
+        "power": "Toutes les 8 secondes, le premier ennemi qui prépare un coup te fait siffler : autour de toi, tous restent figés 1,5 seconde et subissent 30 % de dégâts en plus. Un boss ne se fige pas, mais il subit le bonus.",
+        "flavour": "Interdiction de courir. Interdiction de mordre."
+      },
+      "pelle_neige": {
+        "name": "La Pelle à Neige",
+        "power": "Tes coups lourds gèlent d'un coup les ennemis. Le coup lourd suivant brise la glace.",
+        "flavour": "Le trottoir ne se dégagera pas tout seul."
+      },
+      "carquois_gele": {
+        "name": "Le Carquois Gelé",
+        "power": "Tes pièges gèlent tout ce qu'ils attrapent.",
+        "flavour": "Les flèches collent aux doigts. C'est voulu."
+      },
+      "encrier_gele": {
+        "name": "L'Encrier Gelé",
+        "power": "Les ennemis qui restent dans tes flaques d'encre finissent gelés.",
+        "flavour": "Il faut souffler dessus avant d'écrire."
+      },
+      "bob_parasol": {
+        "name": "Le Bob Parasol",
+        "power": "Quand ta roulade s'arrête, tu plantes un parasol pour 6 secondes, au plus toutes les 8 secondes. À son ombre, tu infliges 30 % de dégâts en plus et tu en subis 20 % en moins. Il protège aussi du soleil de la Plage.",
+        "flavour": "S'ouvre à la moindre contrariété."
+      },
+      "tongs_claquantes": {
+        "name": "Les Tongs Claquantes",
+        "power": "Marche un peu, et tes tongs se chargent. Ton prochain coup de compétence claque alors si fort qu'il blesse et étourdit tout autour de l'ennemi touché.",
+        "flavour": "On les entend venir de loin. C'est le but."
+      },
+      "bague_ballon": {
+        "name": "La Bague à Ballon",
+        "power": "Un coup critique lance un ballon de plage qui rebondit 4 fois d'ennemi en ennemi, au plus une fois par seconde.",
+        "flavour": "Gonflée par quelqu'un qui n'avait plus de souffle."
+      },
+      "espadon": {
+        "name": "L'Espadon",
+        "power": "Chaque ennemi traversé par ta Ruade reçoit, un instant plus tard, un geyser sous les pieds.",
+        "flavour": "C'est une épée. Il insiste pour qu'on dise « poisson »."
+      },
+      "arc_palmier": {
+        "name": "L'Arc-en-Palmier",
+        "power": "Une flèche qui rate sa cible ou frappe un mur ricoche une fois vers l'ennemi le plus proche, avec 40 % de dégâts en plus.",
+        "flavour": "La noix de coco sert de viseur."
+      },
+      "poulpe_peluche": {
+        "name": "Le Poulpe en Peluche",
+        "power": "Quand un Gribouillis disparaît, il crache 8 jets d'encre tout autour de lui.",
+        "flavour": "Il a huit bras et n'en lève aucun pour aider."
+      },
+      "tondeuse": {
+        "name": "La Tondeuse",
+        "power": "Le bout de ta lame pose deux ombres au lieu d'une.",
+        "flavour": "Pelouses, haies, destins."
+      },
+      "lanterne_curieuse": {
+        "name": "La Lanterne Curieuse",
+        "power": "Chaque ombre récoltée te rend 2 mana.",
+        "flavour": "Elle éclaire surtout ce qui ne la regarde pas."
+      },
+      "pyjama_minuit": {
+        "name": "Le Pyjama de Minuit",
+        "power": "Dans ton Voile de Minuit, tu reçois 25 % de dégâts en moins.",
+        "flavour": "Noir, chaud, et des poches pour les biscuits."
+      },
+      "anneau_yoyo": {
+        "name": "L'Anneau Yo-Yo",
+        "power": "Faux Volante repart une deuxième fois, vers le curseur, avant de revenir.",
+        "flavour": "Interdit dans la cour de récréation."
+      },
+      "moufles_outre": {
+        "name": "Les Moufles d'Outre-Tombe",
+        "power": "La Main d'Outre-Ombre attrape tout autour de toi, jusqu'à dix ennemis.",
+        "flavour": "Un câlin dont on ne revient pas."
+      },
+      "pantoufles_velours": {
+        "name": "Pantoufles de Velours",
+        "power": "Le Pas de l'Ombre laisse un petit Voile de Minuit à ton point de départ.",
+        "flavour": "On ne l'entend jamais venir. On sent juste la lavande."
+      },
+      "medaillon_famille": {
+        "name": "Le Médaillon de Famille",
+        "power": "Un ennemi peut porter cinq ombres au lieu de trois.",
+        "flavour": "Le portrait de tante Agathe. Elle fauchait mieux que personne."
+      },
+      "sablier_retourne": {
+        "name": "Le Sablier Retourné",
+        "power": "Chaque ennemi abattu pendant la Ronde Macabre la prolonge d'une seconde, 9 s au plus.",
+        "flavour": "Tricher avec le temps, c'est tout un métier."
+      },
+      "chapeau_deuil": {
+        "name": "Le Chapeau de Deuil",
+        "power": "La Dernière Heure récolte aussi les ombres de tous les ennemis qu'elle touche.",
+        "flavour": "La voilette est très pratique pour bâiller."
+      },
+      "ceinture_alibi": {
+        "name": "La Ceinture Alibi",
+        "power": "Une roulade qui évite un coup pose une ombre sur tous les ennemis proches.",
+        "flavour": "Au moment des faits, elle tenait un pantalon."
+      },
+      "sablier_givre": {
+        "name": "Le Sablier Givré",
+        "power": "Récolter trois ombres ou plus sur un ennemi le couvre de givre, souvent jusqu'au gel.",
+        "flavour": "Le temps s'est arrêté à midi moins le froid."
+      },
+      "faux_nageuse": {
+        "name": "La Faux-Nageuse",
+        "power": "Rattraper Faux Volante soulève une vague qui blesse et repousse tout autour de toi.",
+        "flavour": "Elle flotte. Personne ne sait pourquoi."
+      }
+    },
+    "sets": {
+      "eclosion": {
+        "name": "L'Éclosion",
+        "four": "Les ennemis vaincus laissent une fleur, les élites et les boss en perdent pendant le combat. Marcher dessus rend 3 % de vie et avance toutes les recharges d'une seconde.",
+        "pieces": {
+          "couronne_eclosion": [
+            "Couronne d'Éclosion",
+            "Elle pousse un peu chaque matin."
+          ],
+          "corset_eclosion": [
+            "Corset d'Éclosion",
+            "À arroser une fois par semaine."
+          ],
+          "gants_eclosion": [
+            "Gants d'Éclosion",
+            "Main verte, poing lourd."
+          ],
+          "bottes_eclosion": [
+            "Bottes d'Éclosion",
+            "L'herbe repousse derrière elles."
+          ]
+        }
+      },
+      "plein_soleil": {
+        "name": "Le Plein Soleil",
+        "four": "Après 4 secondes sans perdre de vie, le soleil se lève au-dessus de toi : ton prochain coup éclate autour de sa cible, étourdit et augmente tous tes dégâts de 30 % pendant 3 secondes. Le bouclier te protège sans faire tomber le soleil.",
+        "pieces": {
+          "canotier_soleil": [
+            "Canotier du Plein Soleil",
+            "Il fait de l'ombre, surtout aux autres."
+          ],
+          "chemise_soleil": [
+            "Chemise du Plein Soleil",
+            "Légère, à fleurs, à l'épreuve des navets."
+          ],
+          "ceinture_soleil": [
+            "Ceinture du Plein Soleil",
+            "Elle marque la peau jusqu'en octobre."
+          ],
+          "collier_soleil": [
+            "Collier du Plein Soleil",
+            "Toujours à midi pile."
+          ]
+        }
+      },
+      "moisson": {
+        "name": "La Moisson",
+        "four": "Tous les 4 coups critiques, une grande faux tranche tout autour de ta cible, fait saigner ce qu'elle touche et te rend 3 % de vie. Un critique lourd compte double.",
+        "pieces": {
+          "chapeau_moisson": [
+            "Chapeau de la Moisson",
+            "Emprunté à un épouvantail qui court toujours."
+          ],
+          "mitaines_moisson": [
+            "Mitaines de la Moisson",
+            "Des doigts libres pour compter les sacs."
+          ],
+          "corde_moisson": [
+            "Corde de la Moisson",
+            "Elle tient les bottes et les pantalons."
+          ],
+          "grelot_moisson": [
+            "Grelot de la Moisson",
+            "Quand il sonne, les courges se taisent."
+          ]
+        }
+      },
+      "long_hiver": {
+        "name": "Le Long Hiver",
+        "four": "Ta roulade laisse une grande plaque de verglas pendant 5 secondes. Les ennemis qui s'y trouvent ralentissent, se blessent et gèlent, et subissent 35 % de dégâts en plus. Les élites et les boss avancent vers la rupture.",
+        "pieces": {
+          "moufles_hiver": [
+            "Moufles du Long Hiver",
+            "Tricotées par quelqu'un qui n'avait pas confiance."
+          ],
+          "bottes_hiver": [
+            "Bottes du Long Hiver",
+            "Elles glissent, mais seulement quand tu le veux."
+          ],
+          "anneau_flocon": [
+            "Anneau Flocon",
+            "Aucun autre ne lui ressemble."
+          ],
+          "anneau_glacon": [
+            "Anneau Glaçon",
+            "Il fond à l'idée de te quitter."
+          ]
+        }
+      },
+      "gros_rhume": {
+        "name": "Le Gros Rhume",
+        "four": "Tes coups te chatouillent le nez. Au bout de 7, tu éternues : le souffle blesse, repousse et gèle tout autour de toi, puis tu subis 25 % de dégâts en moins pendant 4 secondes. Les élites et les boss avancent vers la rupture.",
+        "pieces": {
+          "bonnet_rhume": [
+            "Bonnet du Gros Rhume",
+            "Le pompon sert de thermomètre."
+          ],
+          "robe_rhume": [
+            "Robe de Chambre du Gros Rhume",
+            "Pour sauver le monde sans quitter le lit."
+          ],
+          "mouchoir_rhume": [
+            "Mouchoir du Gros Rhume",
+            "Ne le déplie pas."
+          ],
+          "echarpe_rhume": [
+            "Écharpe du Gros Rhume",
+            "Trois tours de cou, et on ne voit plus les navets."
+          ]
+        }
+      },
+      "vacances": {
+        "name": "Les Grandes Vacances",
+        "four": "Une fois sur trois, tes compétences soulèvent une marée devant toi (l'attaque de base ne compte pas). Elle blesse et repousse, puis se retire en ramenant les ennemis avec un second coup. Tu récupères aussi 5 % de ta vie.",
+        "pieces": {
+          "lunettes_vacances": [
+            "Lunettes des Grandes Vacances",
+            "Elles cachent très bien les cernes."
+          ],
+          "chemise_vacances": [
+            "Chemise des Grandes Vacances",
+            "Les perroquets du motif jugent tout le monde."
+          ],
+          "bouee_vacances": [
+            "Bouée des Grandes Vacances",
+            "En forme de canard. Le canard n'est pas au courant."
+          ],
+          "collier_vacances": [
+            "Collier des Grandes Vacances",
+            "Des fleurs, des coquillages et un ticket de parking."
+          ]
+        }
+      }
+    },
+    "from": "Butin propre {name}",
+    "fromBoss": "Donné seulement par {name}",
+    "setCount": "{name} : {n} {n|pièce|pièces} sur 4",
+    "setBonus": "{n} pièces",
+    "hints": [
+      [
+        "Clic",
+        "porter ou retirer"
+      ],
+      [
+        "Maj + clic",
+        "l'autre anneau"
+      ],
+      [
+        "Ctrl + clic",
+        "recycler"
+      ],
+      [
+        "F",
+        "protéger"
+      ],
+      [
+        "Clic droit",
+        "jeter"
+      ]
+    ],
+    "count": "Sac : {n} / {max}",
+    "sort": "Trier le sac",
+    "recycle": "En ramassant",
+    "recycles": [
+      "Tout garder",
+      "Recycler les normaux inutiles",
+      "Recycler les normaux et magiques inutiles"
+    ],
+    "offence": "Dégâts",
+    "toughness": "Solidité",
+    "special": "Un pouvoir ou une panoplie est en jeu : ce bilan n'en tient pas compte.",
+    "wornNow": "Porté actuellement",
+    "locked": "Protégé : ni recyclé, ni jeté.",
+    "sure": "Ctrl + clic encore pour détruire",
+    "better": "▲ {name} : mieux que ce que tu portes",
+    "scrapped": "Recyclé : +{gain}",
+    "bagFull": "Sac plein : {key} pour faire de la place"
+  },
+  "stats": {
+    "life": "vie maximale",
+    "lifeRegen": "vie par seconde",
+    "lifeOnKill": "vie par ennemi vaincu",
+    "mana": "mana maximale",
+    "manaRegen": "mana par seconde",
+    "armour": "armure",
+    "fireResist": "résistance au feu",
+    "coldResist": "résistance au froid",
+    "lightningResist": "résistance à la foudre",
+    "poisonResist": "résistance au poison",
+    "allResist": "toutes les résistances",
+    "addedDamage": "dégâts ajoutés",
+    "increasedDamage": "dégâts augmentés",
+    "cold": "dégâts de froid ajoutés",
+    "lightning": "dégâts de foudre ajoutés",
+    "poison": "dégâts de poison ajoutés",
+    "ailment": "effets des éléments",
+    "attackSpeed": "vitesse d'attaque",
+    "critChance": "chance de critique",
+    "critMultiplier": "dégâts critiques",
+    "furyGain": "gain de Fureur",
+    "moveSpeed": "vitesse de déplacement",
+    "area": "zone des compétences",
+    "cooldown": "recharge plus rapide",
+    "bleed": "des coups critiques en saignement",
+    "leech": "des dégâts rendus en vie",
+    "execute": "dégâts sous 35 % de vie",
+    "opener": "dégâts aux ennemis intacts",
+    "eliteDamage": "dégâts aux élites et aux boss",
+    "rupture": "jauge de rupture",
+    "momentum": "dégâts après une roulade",
+    "thorns": "dégâts d'épines",
+    "dodge": "chance d'éviter un coup",
+    "barrier": "bouclier",
+    "flaskPower": "effet des fioles",
+    "manaOnKill": "mana par ennemi vaincu",
+    "manaCost": "coût en mana réduit",
+    "rollCooldown": "roulade plus vite prête",
+    "xpGain": "expérience",
+    "find": "chance d'objets rares"
+  },
+  "passives": {
+    "title": "Arbre passif",
+    "hint": "Glisser : se déplacer · Molette : zoomer",
+    "points": "{n} {n|point|points} à dépenser",
+    "seeds": "{n} {n|graine|graines}",
+    "small": "Nœud mineur",
+    "notable": "Nœud notable",
+    "keystone": "Nœud clé",
+    "start": "Départ de classe",
+    "starts": {
+      "briselame": "Briselame",
+      "tisse_vent": "Tisse-Vent",
+      "encriere": "Encrière",
+      "faucheuse": "Faucheuse"
+    },
+    "sectors": {
+      "vigueur": "Vigueur",
+      "force": "Force",
+      "fureur": "Fureur",
+      "vitesse": "Vitesse",
+      "rempart": "Rempart",
+      "esprit": "Esprit"
+    },
+    "notables": {
+      "seve": "Sève Épaisse",
+      "poigne": "Poigne de Fer",
+      "ebullition": "Ébullition",
+      "vent": "Vent dans le Dos",
+      "ecorce": "Peau d'Écorce",
+      "clarte": "Tête Claire",
+      "chene": "Cœur de Chêne",
+      "regain": "Regain",
+      "bucheron": "Bras de Bûcheron",
+      "lame": "Lame Affûtée",
+      "tempete": "Tempête sous un Crâne",
+      "carnage": "Frénésie",
+      "oeil": "Œil de Lynx",
+      "foulee": "Longue Foulée",
+      "muraille": "Muraille",
+      "tison": "Cuir Tanné",
+      "echo": "Longue Portée",
+      "horloge": "Horloge Interne",
+      "venin": "Langue de Vipère",
+      "orage": "Doigts Crépitants",
+      "givre": "Souffle d'Hiver"
+    },
+    "keystones": {
+      "gosier": {
+        "name": "Gosier sans Fond",
+        "text": "Les fioles soignent deux fois plus, mais chaque ennemi vaincu les recharge deux fois moins."
+      },
+      "main_sure": {
+        "name": "Main Sûre",
+        "text": "30 % de dégâts en plus, mais tes coups ne sont jamais critiques."
+      },
+      "coeur_nu": {
+        "name": "Cœur à Nu",
+        "text": "40 % de dégâts en plus, mais 30 % de vie maximale en moins."
+      },
+      "colere_noire": {
+        "name": "Colère Noire",
+        "text": "La Fureur augmente trois fois plus les dégâts, mais au-delà de la moitié elle te brûle : 2 % de vie par seconde."
+      },
+      "dernier_souffle": {
+        "name": "Dernier Souffle",
+        "text": "Tes coups achèvent les ennemis ordinaires sous 20 % de vie, mais 15 % de vitesse d'attaque en moins."
+      },
+      "pied_leger": {
+        "name": "Pied Léger",
+        "text": "La roulade se recharge 40 % plus vite, mais l'armure est divisée par deux."
+      },
+      "racines": {
+        "name": "Racines Profondes",
+        "text": "Armure doublée, mais 12 % de vitesse de déplacement en moins."
+      },
+      "esprit_avant": {
+        "name": "L'Esprit d'Abord",
+        "text": "40 % des dégâts reçus sont pris sur la mana, mais elle se régénère deux fois moins vite."
+      }
+    },
+    "refund": "Clic droit : rendre pour {cost} {cost|graine|graines}",
+    "locked": "Impossible de le rendre : d'autres nœuds en dépendent",
+    "result": "Pour ton héros",
+    "take": "Clic : prendre ({n} point)",
+    "takePath": "Clic : prendre tout le chemin ({n} points)",
+    "missing": "Il manque {n} {n|point|points} pour l'atteindre",
+    "owned": "Tes bonus",
+    "none": "Aucun nœud pris pour l'instant. Commence par un des nœuds blancs autour de ton départ.",
+    "legend": "Repères",
+    "legends": [
+      "Nœud pris",
+      "Nœud à prendre maintenant",
+      "Nœud plus loin : clique, le chemin se prend tout seul",
+      "Notable : gros bonus",
+      "Nœud clé : change une règle, avec un défaut"
+    ],
+    "all": "Voir tout l'arbre",
+    "home": "Revenir au départ",
+    "poor": "Le rendre coûte {cost} {cost|graine|graines}, tu en as {n}",
+    "specialization": {
+      "title": "Spécialisation",
+      "locked": "Tu choisiras une voie au niveau {n}.",
+      "choose": "Choisis une voie. Le premier choix est gratuit.",
+      "pick": "Choisir",
+      "change": "Changer pour {n} graines",
+      "chosen": "Ta voie",
+      "at": "Niveau {n}",
+      "list": {
+        "ouragan": {
+          "name": "Ouragan",
+          "style": "Frapper vite, remplir la Fureur, tout lâcher.",
+          "traits": [
+            "La Fureur diminue 60 % moins vite. Pleine, elle se déchaîne 6 s : tout ce qui en coûte est gratuit, tu frappes 40 % plus vite et les recharges vont deux fois plus vite. Puis elle retombe à zéro.",
+            "Chaque ennemi vaincu prolonge le Déchaînement d'une demi-seconde, jusqu'à 6 s."
+          ]
+        },
+        "sismique": {
+          "name": "Casse-Montagne",
+          "style": "Préparer le terrain, puis tout faire sauter.",
+          "traits": [
+            "Fend-la-Bûche et le troisième coup de Taillade ouvrent une fissure au sol, 5 au plus. Saut de l'Enclume, Gueulante et Dernier Mot les font toutes éclater.",
+            "Les ennemis sur une fissure sont ralentis de 40 %, et son éclatement remplit deux fois plus vite la jauge de rupture."
+          ]
+        },
+        "courant": {
+          "name": "Courant d'Air",
+          "style": "Ne jamais s'arrêter, tirer en courant.",
+          "traits": [
+            "Tirer ne te ralentit plus. Tant que tu bouges, chaque tir compte une flèche de plus.",
+            "Chaque roulade lâche huit flèches autour de toi. Chaque flèche qui touche avance ta prochaine roulade de 0,1 s."
+          ]
+        },
+        "braconniere": {
+          "name": "Braconnière",
+          "style": "Truffer le sol, puis attirer tout le monde dessus.",
+          "traits": [
+            "Tu peux poser six pièges au lieu de trois. Une flèche qui en touche un le fait éclater, avec 50 % de dégâts en plus, et l'explosion se propage aux pièges voisins.",
+            "Un ennemi pris dans un piège subit 40 % de dégâts en plus pendant 4 s. S'il meurt pendant ce temps, il laisse un piège."
+          ]
+        },
+        "calligraphe": {
+          "name": "Calligraphe",
+          "style": "Couvrir le sol de runes, puis tout enchaîner.",
+          "traits": [
+            "En combat, tu sèmes une petite rune en marchant, à 60 % de sa force. Huit runes au plus au lieu de quatre. Chaque réaction d'un combo renforce la suivante de 35 % au lieu de 25 %.",
+            "La quatrième réaction d'un combo déclenche une énorme explosion et donne 20 Encre."
+          ]
+        },
+        "menagerie": {
+          "name": "Ménagerie",
+          "style": "S'entourer de créatures, puis les sacrifier.",
+          "traits": [
+            "Chaque Gribouillis dessine deux créatures, et tu peux en avoir quatre. Elles mordent 35 % moins fort.",
+            "Une créature qui disparaît éclate, laisse une petite flaque et fait réagir les zones voisines. Le Grand Paraphe les fait toutes éclater."
+          ]
+        },
+        "fossoyeuse": {
+          "name": "Fossoyeuse",
+          "style": "Marquer la foule, puis tout récolter.",
+          "traits": [
+            "Un ennemi qui tombe avec une ombre libère son âme : elle fonce sur le plus proche, le blesse et lui pose une ombre.",
+            "Récolter six ombres ou plus d'un coup déclenche une deuxième Récolte, à la moitié de sa force."
+          ]
+        },
+        "noctambule": {
+          "name": "Noctambule",
+          "style": "Se battre à deux, avec son ombre.",
+          "traits": [
+            "Ton ombre répète chaque Fauchage un instant plus tard, à 40 % de sa force. Le bout de sa lame marque aussi.",
+            "Ton ombre lance aussi sa propre Faux Volante, à 40 % de sa force. Le double du Pas de l'Ombre fauche deux fois."
+          ]
+        }
+      }
+    },
+    "renown": "Au niveau 40, l'expérience ne se perd plus : chaque barre remplie donne un rang de renommée, avec des dégâts et de la vie en plus."
+  },
+  "supports": {
+    "title": "Gemmes de soutien",
+    "none": "Aucune gemme pour cette compétence pour l'instant. Les élites, le coffre et le boss en donnent.",
+    "hint": "Une gemme modifie une seule compétence. Clic : la poser ou la retirer, sans frais.",
+    "found": "Gemme : {name}",
+    "list": {
+      "dedoublement": {
+        "name": "Dédoublement",
+        "good": "Deux projectiles de plus, en éventail",
+        "bad": "35 % de dégâts en moins chacun"
+      },
+      "rebond": {
+        "name": "Rebond",
+        "good": "Les projectiles rebondissent trois fois sur les murs",
+        "bad": "Coût +20 %"
+      },
+      "fin_explosive": {
+        "name": "Fin Explosive",
+        "good": "Les ennemis vaincus explosent",
+        "bad": "Coût +30 %, 10 % de dégâts en moins"
+      },
+      "envergure": {
+        "name": "Grande Envergure",
+        "good": "Zone 30 % plus large",
+        "bad": "15 % de dégâts en moins"
+      },
+      "brutalite": {
+        "name": "Brutalité",
+        "good": "35 % de dégâts en plus",
+        "bad": "Geste 20 % plus lent"
+      },
+      "main_leste": {
+        "name": "Main Leste",
+        "good": "Geste 25 % plus rapide",
+        "bad": "12 % de dégâts en moins"
+      },
+      "frugalite": {
+        "name": "Frugalité",
+        "good": "Coût réduit de moitié",
+        "bad": "15 % de dégâts en moins"
+      },
+      "soif": {
+        "name": "Soif de Sève",
+        "good": "Rend en vie 3 % des dégâts infligés",
+        "bad": "15 % de dégâts en moins"
+      },
+      "rancoeur": {
+        "name": "Rancœur",
+        "good": "70 % de Fureur gagnée en plus",
+        "bad": "10 % de dégâts en moins"
+      },
+      "echo": {
+        "name": "Écho",
+        "good": "Frappe une seconde fois à moitié de force",
+        "bad": "Coût +50 %"
+      },
+      "brise_garde": {
+        "name": "Brise-Garde",
+        "good": "Rupture remplie 70 % plus vite, étourdissement plus long",
+        "bad": "12 % de dégâts en moins"
+      },
+      "impatience": {
+        "name": "Impatience",
+        "good": "Recharge 35 % plus courte",
+        "bad": "Coût +40 %"
+      },
+      "givre": {
+        "name": "Givre",
+        "good": "18 % des dégâts ajoutés en froid : ralentit, puis gèle. Un coup lourd brise la glace : 80 % de dégâts en plus, et les éclats blessent les voisins",
+        "bad": "10 % de dégâts en moins"
+      },
+      "orage": {
+        "name": "Orage",
+        "good": "14 % des dégâts ajoutés en foudre : l'ennemi encaisse 12 % de plus, et un coup sur trois, ou sa mort, le foudroie avec trois voisins",
+        "bad": "10 % de dégâts en moins"
+      },
+      "venin": {
+        "name": "Venin",
+        "good": "20 % des dégâts ajoutés en poison : infligés presque deux fois, en 4 secondes, et cumulables",
+        "bad": "10 % de dégâts en moins"
+      }
+    },
+    "placed": "posée",
+    "others": "Tes autres gemmes vont sur d'autres compétences",
+    "free": "Emplacement vide",
+    "full": "Emplacements pleins : retire d'abord une gemme",
+    "available": "{n} à poser",
+    "remove": "Clic : retirer",
+    "toPlace": "Gemme à poser · {key}"
+  },
+  "bosses": {
+    "rhubarbe": {
+      "name": "Rhubarbe Ière, reine du Potager",
+      "short": "Rhubarbe Ière",
+      "lair": "Trône de Rhubarbe · niveau {n}",
+      "done": "Cœur du Printemps retrouvé",
+      "beaten": "Rhubarbe Ière rend le Cœur du Printemps en maugréant : on lui avait promis que rien ne fanerait plus. Son potager repousse déjà, en plus coriace.",
+      "challenge": "Affronter Rhubarbe Ière",
+      "closed": "Sortie fermée"
+    },
+    "taupin": {
+      "name": "Taupin, grand-duc des Galeries",
+      "short": "Taupin",
+      "lair": "Galeries de Taupin · niveau {n}",
+      "done": "Taupin rentre sous terre",
+      "beaten": "Le grand-duc rebouche les trous où il cachait les Dons volés. Quelques braises filent vers le Refuge. Par le dernier trou souffle un air glacé, et quelqu'un renifle.",
+      "challenge": "Affronter Taupin",
+      "closed": "Sortie fermée"
+    },
+    "atchoum": {
+      "name": "Atchoum Ier, yéti enrhumé",
+      "short": "Atchoum Ier",
+      "lair": "Grotte d'Atchoum · niveau {n}",
+      "done": "Cœur de l'Hiver retrouvé",
+      "beaten": "Atchoum Ier se mouche dans une avalanche et te rend le Cœur de l'Hiver, sa bouillotte. Plus loin, sur le lac gelé, quelqu'un s'applaudit tout seul.",
+      "challenge": "Affronter Atchoum Ier",
+      "closed": "Sortie fermée"
+    },
+    "odile": {
+      "name": "Odile, étoile des Glaces",
+      "short": "Odile",
+      "lair": "Patinoire d'Odile · niveau {n}",
+      "done": "Rideau sur la patinoire",
+      "beaten": "Odile voulait un hiver sans fin, pour un rappel sans fin. Elle salue sous les sifflets, puis te jette ses patins à la figure. C'est un hommage, paraît-il.",
+      "challenge": "Affronter Odile",
+      "closed": "Sortie fermée"
+    },
+    "bernard": {
+      "name": "Bernard, l'ermite en vacances",
+      "short": "Bernard",
+      "lair": "Terrasse de Bernard · niveau {n}",
+      "done": "Cœur de l'Été retrouvé",
+      "beaten": "Bernard rend le Cœur de l'Été, son bob et la clé de la caravane. On lui avait promis des vacances éternelles : il part bouder à l'ombre.",
+      "challenge": "Affronter Bernard",
+      "closed": "Sortie fermée"
+    },
+    "maurice": {
+      "name": "Maurice, maître-nageur",
+      "short": "Maurice",
+      "lair": "Poste de Maurice · niveau {n}",
+      "done": "Baignade de nouveau autorisée",
+      "beaten": "Maurice te tend son sifflet, la palme sur le cœur. L'été sans fin n'a plus de règlement, et tout le monde se baigne.",
+      "challenge": "Affronter Maurice",
+      "closed": "Sortie fermée"
+    }
+  },
+  "level": "Niveau {n}",
+  "levelUp": "Niveau {n} !",
+  "renown": "Renommée {n}",
+  "renownUp": "Renommée {n} !",
+  "toSpend": "{n} {n|point|points} de talent · {key}",
+  "phase": "Phase {n}",
+  "entrance": "Espace pour passer",
+  "craft": {
+    "title": "Établi",
+    "hint": "Choisis un objet, puis survole une action pour voir ce qu'elle peut donner. Rien n'est dépensé avant le clic.",
+    "materials": {
+      "epluchure": [
+        "épluchure",
+        "épluchures"
+      ],
+      "seve": [
+        "sève",
+        "sèves"
+      ],
+      "noyau": [
+        "noyau",
+        "noyaux"
+      ]
+    },
+    "sources": {
+      "epluchure": "Objets recyclés, ennemis",
+      "seve": "Élites, rares recyclés",
+      "noyau": "Boss, uniques recyclés"
+    },
+    "empty": "Aucun objet à travailler. Ramasse-en quelques-uns et reviens.",
+    "noAffix": "Aucun bonus pour l'instant.",
+    "before": "avant : {mod}",
+    "reroll": "Relancer",
+    "hone": "Affûter",
+    "add": "Ajouter un bonus",
+    "ennoble": {
+      "normal": "Rendre magique",
+      "magic": "Rendre rare"
+    },
+    "salvage": "Recycler : +{gain}",
+    "sure": "Clique encore pour détruire",
+    "bulk": "Recycler {n} {n|objet|objets} sans intérêt : +{gain}",
+    "sureBulk": "Clique encore pour détruire {n} {n|objet|objets}",
+    "noBulk": "Aucun objet sans intérêt à recycler",
+    "hover": "Survole une action pour voir ses résultats possibles.",
+    "results": "Résultats possibles",
+    "poor": "Il te manque des matériaux.",
+    "explain": {
+      "ennobleNormal": "L'objet devient magique et reçoit un ou deux bonus parmi :",
+      "ennobleMagic": "L'objet devient rare, garde ses bonus et en a au moins trois. Les nouveaux sont parmi :",
+      "add": "Un bonus de plus, tiré parmi :",
+      "reroll": "Remplace « {mod} » par un seul de ces bonus. Chaque relance coûte plus cher sur le même objet.",
+      "hone": "Améliore « {mod} » à coup sûr :"
+    },
+    "blocked": {
+      "full": "complet",
+      "fixed": "impossible",
+      "level": "niveau {n}",
+      "best": "au maximum",
+      "plain": "normal"
+    },
+    "why": {
+      "full": "Cet objet ne peut plus recevoir d'autre bonus.",
+      "fixed": "Les bonus d'un unique ou d'une panoplie ne changent pas. Tu peux seulement les affûter.",
+      "level": "Ce bonus est au maximum pour cet objet. Le palier suivant demande un objet trouvé en zone {n} ou plus.",
+      "best": "Ce bonus est déjà au maximum.",
+      "plain": "Rends d'abord cet objet magique."
+    }
+  },
+  "save": {
+    "new": "Nouvelle partie",
+    "confirm": "Effacer la partie en cours ?",
+    "export": "Exporter la sauvegarde",
+    "imp": "Importer une sauvegarde",
+    "continue": "Continuer · niveau {level}, zone {zone}",
+    "imported": "Sauvegarde importée",
+    "invalid": "Ce fichier n'est pas une sauvegarde valide. La partie en cours n'a pas changé.",
+    "blocked": "Le navigateur refuse la sauvegarde automatique. Exporte ta partie avant de fermer."
+  },
+  "gotSeeds": "+{n} {n|graine|graines}",
+  "bossDown": "Victoire !",
+  "unleashed": "Déchaînement {n} s",
+  "unleash": "Déchaînement !",
+  "toSpecialize": "Spécialisation à choisir · {key}",
+  "classes": {
+    "choose": "Choisis ton héros. Chacun a sa propre sauvegarde.",
+    "new": "Nouvelle partie",
+    "level": "Niveau {n}, zone {zone}",
+    "list": {
+      "aventurier": {
+        "name": "Sans-Don",
+        "text": "L'aventure de « Unskilled ». Tu arrives sans aucun pouvoir, et tu les gagnes sur tes ennemis."
+      },
+      "briselame": {
+        "name": "Briselame",
+        "text": "Mêlée. Encaisse, enchaîne et frappe de plus en plus fort grâce à la Fureur."
+      },
+      "tisse_vent": {
+        "name": "Tisse-Vent",
+        "text": "Distance. Arc, pièges et tourbillons. Son Élan monte tant qu'elle reste en mouvement."
+      },
+      "encriere": {
+        "name": "Encrière",
+        "text": "Magie. Runes, flaques et créatures d'encre, qui éclatent ensemble en combos. Les boss résistent en partie à l'encre."
+      },
+      "faucheuse": {
+        "name": "Faucheuse",
+        "text": "Mi-portée. Le bout de sa faux pose des ombres sur les ennemis. Elle les ramène à bonne distance, puis récolte tout d'un coup."
+      }
+    }
+  },
+  "freeze": "Gelé !",
+  "shatter": "Brisé !",
+  "afflictions": {
+    "chilled": "Froid",
+    "shocked": "Foudre",
+    "poisoned": "Poison",
+    "heat": "Coup de chaud"
+  },
+  "elements": {
+    "cold": "froid",
+    "lightning": "foudre",
+    "poison": "poison",
+    "none": "aucun"
+  },
+  "settings": {
+    "music": "Musique",
+    "sfx": "Effets",
+    "ambience": "Ambiance",
+    "shake": "Secousses",
+    "replay": "Revoir les conseils",
+    "skip": "Passer les conseils",
+    "replayed": "Les conseils reviendront en jeu.",
+    "skipped": "Plus aucun conseil ne s'affichera.",
+    "scale": "Taille de l'interface",
+    "numbers": "Chiffres de dégâts",
+    "numbersList": {
+      "all": "Tous",
+      "big": "Gros coups",
+      "none": "Aucun"
+    },
+    "infos": "Infos techniques",
+    "full": "Plein écran"
+  },
+  "tutorial": {
+    "guide": "Tremblin, cartographe",
+    "done": "Bravo !",
+    "skipHint": "Échap pour les passer",
+    "steps": {
+      "marcher": [
+        "Déplace-toi avec {move}.",
+        "J'ai dessiné la carte sans sortir. Toi, tu peux y aller."
+      ],
+      "attaquer": [
+        "Vise avec la souris et maintiens {attack} pour attaquer.",
+        "Même dans le vide, ça détend."
+      ],
+      "roulade": [
+        "Appuie sur {roll} pour rouler. Rien ne te touche pendant la roulade.",
+        "C'est ma technique préférée. Avec la fuite."
+      ],
+      "sauter": [
+        "Un muret : cours vers lui et appuie sur {jump} pour sauter par-dessus. Les haies, elles, sont trop hautes.",
+        "Moi, je fais le tour. C'est pour la vue."
+      ],
+      "monture": [
+        "Tu as une monture ! {mount} pour monter, et pour descendre. {mounts} pour en choisir une autre.",
+        "Moi, j'ai le vertige à partir de deux pommes."
+      ],
+      "competence": [
+        "Essaie ta deuxième compétence avec {skill2}. Les autres sont sur {others}.",
+        "Vise bien. Je suis derrière toi."
+      ],
+      "danger": [
+        "Sol hachuré rouge-orangé : un coup arrive. Sors de la zone, ou roule avec {roll}.",
+        "Hachuré, c'est non. Toujours non."
+      ],
+      "fiole": [
+        "Ta vie baisse. Bois une fiole avec {f1}. Vaincre des monstres la remplit.",
+        "Goût betterave. Désolé."
+      ],
+      "butin": [
+        "Marche sur un objet pour le ramasser.",
+        "Si ça brille, c'est à toi. Si ça grogne, non."
+      ],
+      "equiper": [
+        "Ouvre l'inventaire avec {inventory} et clique sur un objet pour l'équiper. Le jeu t'attend.",
+        "Un casque ne rend pas courageux. J'ai vérifié."
+      ],
+      "talents": [
+        "Tu as gagné un niveau. Ouvre l'arbre avec {passives} et choisis un talent.",
+        "Un arbre qui ne mord pas. Profites-en."
+      ],
+      "gemme": [
+        "Tu as une gemme. Ouvre les compétences avec {skills} et pose-la sur l'une d'elles.",
+        "Elle change la compétence. En bien, le plus souvent."
+      ],
+      "sortie": [
+        "Trouve la sortie sur la carte avec {map}. Elle s'ouvre quand sa meute est vaincue.",
+        "Je l'ai marquée d'une croix. En tremblant."
+      ],
+      "etat": [
+        "Un élément t'a touché : le froid ralentit, la foudre renforce le prochain coup reçu, le poison ronge. Une fiole de vie soigne tout.",
+        "J'ai attrapé les trois le même jour. Un mardi."
+      ],
+      "elite": [
+        "Ennemi d'élite ! Tes coups remplissent sa jauge jaune, sous sa vie. Pleine, il est sonné.",
+        "Son nom est écrit en haut. Moi, je lis de loin."
+      ],
+      "rupture": [
+        "Rupture ! Il est sonné pendant 3 s et tes fioles sont pleines. Frappe fort.",
+        "C'est le moment. Vas-y. Moi, je garde les sacs."
+      ],
+      "gele": [
+        "Ennemi gelé ! Un coup lourd brise la glace, fait bien plus mal et blesse ses voisins.",
+        "Joli bruit. Très joli bruit."
+      ],
+      "boss": [
+        "Le boss a trois phases. Quand il fonce, place-toi devant un mur ou un rocher : il s'y assomme.",
+        "Je t'attends dehors. Loin dehors."
+      ],
+      "taupin": [
+        "Quand il creuse, suis la motte des yeux. Cours près d'un rocher, puis écarte-toi : il sortira dessous et s'y cognera.",
+        "Moi aussi, j'aimerais bien un trou. Pour y rester."
+      ],
+      "refugeSol": [
+        "Tout s'effondre, sauf le cercle vide au milieu des hachures. Cours-y vite !",
+        "Je dessine un rond sur ma carte et je m'assois dedans."
+      ],
+      "atchoum": [
+        "Atchoum éternue si fort que toute la grotte y passe. Garde toujours un rocher en vue : c'est ton seul abri.",
+        "J'ai apporté un mouchoir. Un seul. Il est à moi."
+      ],
+      "odile": [
+        "Odile trace sa figure au sol avant de patiner. Place-toi pour qu'un rocher coupe son trait : elle tombe, et tu peux frapper.",
+        "J'ai payé ma place. Je regarderai entre mes doigts."
+      ],
+      "projecteur": [
+        "Toute la patinoire gèle, sauf sous le projecteur. Cours dans la lumière et suis-la !",
+        "Moi, la lumière, ça m'intimide."
+      ],
+      "tourbillon": [
+        "Le tourbillon t'aspire. Cours dans l'autre sens, ou fais une roulade pour t'en arracher.",
+        "Ma carte a déjà fait trois tours."
+      ],
+      "soleil": [
+        "Un, deux, trois, soleil ! Quand il se retourne, ne bouge plus du tout. Tu peux encore frapper sur place.",
+        "Moi, je suis champion. Je ne bouge jamais."
+      ],
+      "bernard": [
+        "Bernard porte sa maison sur le dos : elle encaisse la moitié de tes coups. Frappe-le de face, ou fais-le rouler contre un rocher.",
+        "Il a pris l'emplacement avec vue. Sur nous."
+      ],
+      "maurice": [
+        "Maurice lance des bouées qui reviennent par le même chemin. Quand il saute, attire-le près d'un rocher : il s'y cogne, et tu peux frapper.",
+        "Le règlement fait douze pages. J'ai la treizième."
+      ],
+      "canicule": [
+        "Tout va brûler, sauf à l'ombre. Cours sous un parasol ! Après, il est ébloui : frappe.",
+        "Moi, je bronze par plaques."
+      ],
+      "plage": [
+        "Le soleil tape. En restant trop longtemps dehors, tu perds un peu de vie. Un passage à l'ombre d'un parasol te rafraîchit, et tu frappes plus fort.",
+        "J'ai trouvé l'été. Je le rends à qui le veut."
+      ],
+      "chaud": [
+        "La jauge à tes pieds monte. Va sous un parasol, ou vaincs un cornet de glace : il fond en une flaque bien fraîche.",
+        "J'ai mis de la crème. Sur la carte."
+      ],
+      "chateau": [
+        "Un château de sable fait sortir des crabes tant qu'il est debout. Va le démolir en premier.",
+        "Ils n'ont même pas payé la taxe de séjour."
+      ],
+      "eternuement": [
+        "Il va éternuer ! Mets un rocher entre lui et toi, là où le sol n'est pas hachuré.",
+        "Ne respire plus. Moi, j'ai arrêté depuis l'entrée."
+      ],
+      "neiges": [
+        "Ici, tout le monde est enrhumé. Un bonhomme de neige vaincu se défait en deux boules : garde un coup pour elles.",
+        "Selon ma carte, l'été est par là. Ma carte a fondu."
+      ],
+      "verglas": [
+        "Du verglas : tu y cours plus vite, mais tu glisses en changeant de direction. La roulade, elle, reste précise.",
+        "Je ne tombe pas. Je vérifie le sol."
+      ],
+      "mana": [
+        "Tu n'as presque plus de mana. Bois une fiole avec {f2}, ou attends qu'elle revienne.",
+        "Goût navet. Pire que l'autre."
+      ],
+      "autel": [
+        "Un autel à pari. Lis son marché, puis maintiens {attack} à côté pour accepter. Tu peux aussi passer ton chemin.",
+        "J'ai parié mes chaussettes. Il a gagné."
+      ],
+      "doree": [
+        "Une meute dorée ! Elle est plus solide, mais chaque monstre lâche un objet, et son meneur bien plus.",
+        "Tout ce qui brille n'est pas gentil."
+      ],
+      "navetDor": [
+        "Un navet cousu d'or ! Il s'enfuit, mais il s'essouffle. Rattrape-le avant qu'il ne creuse son trou.",
+        "Enfin quelqu'un qui court plus vite que moi."
+      ],
+      "coffre": [
+        "Un coffre ! Bats ses gardes, puis marche dessus. Le premier contient toujours une gemme.",
+        "Des gardes, donc un trésor. Ou un piège. Ou les deux."
+      ],
+      "etabli": [
+        "Ton sac se remplit. Ouvre l'établi avec {craft} : recycle ce qui ne sert pas, puis améliore ce que tu portes.",
+        "J'y ai amélioré ma chaise. Elle a +12 en confort."
+      ],
+      "voie": [
+        "Niveau 15 ! Ouvre l'arbre avec {passives} et choisis ta spécialisation. Le premier choix est gratuit.",
+        "Deux chemins. Je les ai cartographiés. En pleurant."
+      ],
+      "refuge": [
+        "Voici le refuge. Approche-toi d'un habitant et fais {attack} pour lui parler. Tes matériaux reconstruisent sa maison.",
+        "Commence par la mienne. Ou pas. Mais quand même."
+      ],
+      "depart": [
+        "Pour repartir, marche sur le cercle bleu.",
+        "Je te regarderai partir. De très loin."
+      ],
+      "quete": [
+        "Un villageois a une quête pour toi : cherche le point d'exclamation bleu et fais {attack} à côté de lui.",
+        "Moi, je n'ai rien à te demander. À part de revenir."
+      ],
+      "boule": [
+        "Une boule géante, avec quelque chose qui brille dedans ! Frappe-la : elle part à l'opposé de toi, écrase les monstres et s'ouvre au troisième choc contre un mur.",
+        "J'en ai fait une plus grosse. Elle m'a suivi."
+      ],
+      "feu": [
+        "Un feu éteint. Maintiens {attack} à côté pour l'allumer, puis reste dans sa lumière : dehors, le blizzard te ralentit.",
+        "J'ai fait griller des navets. Un seul s'est plaint."
+      ],
+      "course": [
+        "Ce pingouin cherche un adversaire. Repère la piste et ses monstres d'abord, puis maintiens {attack} près de lui. Rouler et couper les virages fait gagner du temps.",
+        "Je le laisse gagner. Par politesse."
+      ],
+      "glaces": [
+        "Un marchand de glaces en détresse ! Maintiens {attack} près du chariot, puis reste à côté : il avance avec toi. Des gourmands vont lui sauter dessus.",
+        "Garde-moi la pistache. Elle est à moi."
+      ],
+      "volley": [
+        "Une otarie cherche un adversaire. Maintiens {attack} sur le terrain, cours vers la marque et frappe quand le cercle se referme.",
+        "J'arbitre. Je ne connais pas les règles."
+      ],
+      "detecteur": [
+        "Un détecteur de métaux ! Maintiens {attack} pour l'allumer et suis les bips : plus ils sont rapides, plus tu brûles.",
+        "J'ai trouvé ma propre clé. Elle ne m'avait pas manqué."
+      ],
+      "ronde": [
+        "Cette meute fait sa ronde. Le halo au sol montre ce qu'elle voit : restes-y trop longtemps et elle attaque. Frappe par derrière, et toute la meute reste étourdie.",
+        "Ils tournent en rond. Je connais, c'est ma méthode."
+      ],
+      "embuscade": [
+        "Une embuscade ! La prochaine fois, guette les tas qui clignent des yeux, et frappe-les en premier. Les autres tas sont vides.",
+        "Un panier tout seul au milieu d'un champ. Évidemment que c'était un piège."
+      ],
+      "tambour": [
+        "Le tambour excite ses voisins : plus rapides, plus coriaces. Crève-le, et toute la meute reste bouche bée.",
+        "Il n'a qu'un seul morceau. Il l'a joué toute la nuit."
+      ],
+      "chamaillerie": [
+        "Ces deux bandes se disputent et s'abîment toutes seules. Regarde de loin, ou fonce dans le tas : ils se réconcilieront sur ton dos.",
+        "Je crois que c'est une histoire de place de parking."
+      ],
+      "nid": [
+        "Il en sort sans arrêt de là-dedans. Démolis ce nid, sinon tu y seras encore demain.",
+        "J'ai toqué. Ils étaient quarante."
+      ],
+      "barrage": [
+        "Les passages sont fermés ! Tiens bon deux vagues, et ils se rouvriront.",
+        "J'aurais dû prendre un livre."
+      ],
+      "totem": [
+        "Une tour de navets ! Chaque coup décroche celui du dessus, un coup lourd les renverse tous. Quand elle penche, sors du couloir.",
+        "J'ai essayé avec les pigeons. Ils n'ont pas voulu être en dessous."
+      ],
+      "statue": [
+        "Cet épouvantail n'avance que lorsque tu regardes ailleurs. Garde un œil dessus.",
+        "Moi, je ne le regarde jamais. On s'est croisés trois fois."
+      ],
+      "coquille": [
+        "Un escargot caché dans sa coquille, ça glisse ! Frappe-le vers ses copains.",
+        "Au refuge, on appelle ça le bowling."
+      ],
+      "bouee": [
+        "Un coup lourd envoie valser cette bouée. Vise les autres, elle les renverse.",
+        "Elle dit qu'elle adore ça. Je n'ai pas vérifié."
+      ],
+      "ronde_crabes": [
+        "Ces crabes t'encerclent et pincent deux par deux, face à face. Laisse passer le tour, puis frappe pendant qu'ils soufflent.",
+        "C'est une danse. Très mal notée."
+      ],
+      "vesse": [
+        "Vaincue, une vesse éclate et son gaz blesse aussi ses copains. Achève-la au milieu d'eux, et recule.",
+        "Ça sent comme mon ancien métier."
+      ],
+      "congere": [
+        "La glace de cette congère arrête tes coups de face. Contourne-la, ou casse-la d'un coup lourd.",
+        "J'ai essayé de discuter. Un mur."
+      ],
+      "champion_vif": [
+        "Élite rapide ! Son trajet est tracé au sol. Sors des couloirs, puis frappe pendant qu'elle reprend son souffle.",
+        "Je courais comme ça, avant. Avant quoi, je ne sais plus."
+      ],
+      "champion_cuirasse": [
+        "Élite cuirassée ! Ses plaques arrêtent la moitié des dégâts. Un coup lourd en casse une. Sans plaque, elle entre en rupture.",
+        "Le bouton du haut a l'air de serrer."
+      ],
+      "champion_explosif": [
+        "Élite explosive ! Frappe ses bombes pour les renvoyer. Elles ne te blessent plus, et ses copains les détestent.",
+        "Renvoyer un cadeau, ça ne se fait pas. Là, si."
+      ],
+      "champion_givrant": [
+        "Élite givrante ! Le givre éclate sous elle, puis tout autour. Recule, puis reviens contre elle après le premier éclat.",
+        "J'ai perdu une chaussette en essayant."
+      ],
+      "champion_orageux": [
+        "Élite orageuse ! Elle tend des éclairs jusqu'à ses voisins. Ne reste pas entre eux, ou débarrasse-toi des voisins.",
+        "J'y ai fait sécher mon linge. Une fois."
+      ],
+      "champion_toxique": [
+        "Élite toxique ! Elle court en semant des flaques qui éclatent. Ne la suis pas, coupe-lui la route.",
+        "Quelqu'un devrait lui offrir une serpillière."
+      ],
+      "claque": [
+        "Ne marche pas sur ce qui traîne par terre : ça se relève d'un coup. Les monstres tombent aussi dans le panneau.",
+        "Je me suis assis à côté. Trois heures. Ça valait le coup."
+      ],
+      "jets": [
+        "Ces trous soufflent chacun leur tour. Attire les monstres dessus et regarde-les s'envoler.",
+        "J'y fais ma toilette. Une fois l'an."
+      ],
+      "rouleau": [
+        "Quelque chose de rond va traverser la salle. Sors de l'allée, et laisse les monstres dedans.",
+        "Au refuge, on parie dessus. Je perds."
+      ],
+      "eau": [
+        "On ne traverse pas l'eau, mais on tire par-dessus. Les monstres aussi.",
+        "Je sais nager. Je n'ai juste pas envie."
+      ],
+      "faille": [
+        "Il y a de la lumière derrière cette haie fendue. Frappe-la plusieurs fois.",
+        "Je l'avais notée « mur, rien à voir ». Je corrige."
+      ],
+      "carillon": [
+        "Écoute la mélodie, puis frappe les cloches dans le même ordre avec {attack}.",
+        "J'ai l'oreille absolue. L'autre n'entend rien."
+      ],
+      "intrus": [
+        "Un de ces nains est vivant. De loin, il te suit des yeux. Frappe le bon.",
+        "J'en ai un pareil chez moi. Enfin, j'en avais un."
+      ],
+      "gouter": [
+        "Ces monstres prennent le thé. Reste près de la table sans frapper personne, et tu auras ta part.",
+        "Petit doigt levé. C'est tout ce qu'ils demandent."
+      ],
+      "bonneteau": [
+        "Regarde sous quel pot se cache le navet, suis-le des yeux, puis frappe le bon pot.",
+        "J'y ai laissé deux mois d'économies. Et un oncle."
+      ],
+      "lanternes": [
+        "Frapper une lanterne la change, et ses voisines avec. Il faut les allumer toutes.",
+        "J'ai fini par dormir la lumière allumée."
+      ],
+      "paires": [
+        "Frappe un seau pour voir dessous, puis cherche le même objet sous un autre.",
+        "Je commence toujours par celui qui pince."
+      ],
+      "vitrine": [
+        "Un seul de ces trois objets est pour toi. Approche-toi pour voir ce qu'il t'apporterait.",
+        "Prends ton temps. Moi, j'ai mis quatre jours."
+      ],
+      "pinata": [
+        "Frappe la piñata sans t'arrêter : elle éclate si tu vas assez vite.",
+        "C'est du papier. Je préfère le préciser."
+      ]
+    },
+    "classes": {
+      "briselame": [
+        "Tes coups remplissent la Fureur. Pleine, elle renforce tes dégâts et paie tes plus gros coups.",
+        "Plus tu tapes, plus tu tapes. Terrifiant."
+      ],
+      "tisse_vent": [
+        "Reste en mouvement pour remplir ta jauge : elle renforce tes flèches et paie tes plus gros tirs.",
+        "Courir et tirer. Moi, je ne fais que courir."
+      ],
+      "encriere": [
+        "Pose une rune et une flaque côte à côte : quand l'une éclate, elle entraîne l'autre, et les dégâts montent.",
+        "J'ai perdu trois cartes dans cette encre."
+      ],
+      "faucheuse": [
+        "Frappe du bout de la lame : chaque ennemi touché porte une ombre. Puis récolte-les toutes d'un coup.",
+        "La grande faux, là. C'est pour le jardin, hein ? Dis oui."
+      ],
+      "aventurier": [
+        "Chaque monstre vaincu te laisse des étincelles. Jauge pleine : un pouvoir de plus. {powers} les montre tous.",
+        "Moi, une étincelle, je l'éteins."
+      ]
+    },
+    "book": {
+      "title": "Carnet de Tremblin",
+      "open": "Carnet",
+      "back": "Fermer",
+      "intro": "Tout ce que j'ai noté, caché derrière un tonneau.",
+      "sections": [
+        {
+          "title": "Brindelune",
+          "lines": [
+            "Quatre Cœurs-Saisons font tourner l'année. À la naissance, chacun reçoit une de leurs braises : son Don.",
+            "La Gardienne de l'Automne a eu peur de la fin. Elle a arrêté l'année, gardé son Cœur et confié les trois autres à des souverains.",
+            "Tu viens d'ailleurs, sans Don. Mais un Don arraché cherche une place libre : la tienne.",
+            "Un souverain battu rend son Cœur. Tant que l'Automne manque, les saisons rechutent, et il revient plus fort."
+          ]
+        },
+        {
+          "title": "Se battre",
+          "lines": [
+            "Un coup lourd (dernier coup d'un enchaînement, grosse compétence) interrompt l'attaque qu'un ennemi prépare. Les coups légers, non.",
+            "La roulade {roll} annule ton geste en cours. Pendant son premier quart de seconde environ, rien ne te touche.",
+            "Le saut {jump} franchit les murets et les petits rochers, jamais les haies ni l'eau. Les coups portent aussi en l'air : pour les éviter, roule.",
+            "Une monture te porte plus vite : {mount} pour monter ou descendre, {mounts} pour choisir. Attaquer, rouler ou prendre un coup te fait descendre. Quêtes, coffres, élites et souverains en cachent.",
+            "Tenues et apparences d'armes changent ton allure, jamais ta force. On les trouve chez les villageois, dans les coffres, sur les élites et les souverains. Pour les porter, ouvre Cosmétiques depuis la pause.",
+            "Sol hachuré rouge-orangé : un coup va tomber là. Un signe au centre dit son élément.",
+            "Fioles {f1} et {f2} : elles se remplissent quand tu vaincs des monstres."
+          ]
+        },
+        {
+          "title": "Élites et boss",
+          "lines": [
+            "Le nom d'une élite s'affiche en haut de l'écran. À côté, ses pouvoirs. Rapidité : elle court. Cuirasse : elle encaisse. Explosion : éloigne-toi quand elle tombe. Givre, orage, poison : elle fait naître des zones de danger.",
+            "La jauge jaune sous sa vie est la rupture. Tes dégâts la remplissent, les coups lourds plus vite. Pleine : ennemi sonné, fioles pleines.",
+            "Un boss change de comportement à chaque tiers de sa vie. Le changement efface les dangers au sol et remplit tes fioles.",
+            "Rhubarbe Ière charge : un mur ou un rocher l'assomme. Taupin creuse : attire-le sous un rocher. Atchoum Ier éternue : cache-toi derrière un rocher, puis frappe pendant qu'il reprend son souffle. Odile patine : fais-la trébucher sur un rocher, et reste sous son projecteur. Bernard se cache dans sa coquille : frappe-le de face, et garde un parasol en vue. Maurice crie « soleil » : ne bouge plus.",
+            "Après Taupin, le chemin monte aux Neiges Éternuelles, puis descend à la Plage Caniculaire. Ensuite, les trois régions se relaient.",
+            "À la Plage, la chaleur monte au soleil et retombe à l'ombre. Coup de chaud : tu perds un peu de vie, sans jamais en mourir. Bien au frais après une suée, tu frappes 20 % plus fort pendant 8 secondes."
+          ]
+        },
+        {
+          "title": "Éléments",
+          "lines": [
+            "Froid : ralentit, puis gèle. Un coup lourd brise la glace. Une élite ne gèle pas, mais sa jauge de rupture monte.",
+            "Foudre : l'ennemi encaisse plus de dégâts. Un coup sur trois tombe du ciel et saute sur ses voisins.",
+            "Poison : ronge pendant 4 secondes. Chaque coup s'ajoute au précédent.",
+            "Contre toi : le froid ralentit, la foudre renforce le prochain coup reçu, le poison ronge sans jamais tuer. Une fiole de vie soigne tout, et les résistances réduisent les dégâts."
+          ]
+        },
+        {
+          "title": "Objets",
+          "lines": [
+            "Inventaire {inventory} : ▲ l'objet est meilleur, ▼ il est moins bon, ◆ tu gagnes d'un côté et perds de l'autre. Survole-le pour voir l'écart avec l'objet porté.",
+            "Ctrl + clic recycle un objet, F le protège. En bas de l'inventaire, choisis ce que tu ramasses et ce qui part tout seul en matériaux.",
+            "Blanc : normal. Bleu : magique. Jaune : rare. Turquoise : unique, avec un pouvoir. Vert citron : pièce de panoplie, plus forte à plusieurs.",
+            "Panoplies : une par saison, et d'autres propres à une région. Deux pièces donnent un bonus, quatre changent ta façon de jouer. Une panoplie commencée tombe plus souvent.",
+            "Les Neiges Éternuelles cachent des uniques et une panoplie qu'on ne trouve que là-bas. Atchoum Ier en donne à chaque victoire, et son Cœur dès la première. Odile laisse ses patins. La Plage a aussi son butin à elle : Bernard garde le Cœur de l'Été, et Maurice son sifflet.",
+            "Bouclier : encaisse avant la vie, et remonte après 4 secondes sans coup. Saignement : vient des coups critiques, deux fois plus vif sur un ennemi qui bouge.",
+            "Établi {craft} : recycler donne des matériaux, qui ajoutent, relancent ou affûtent les bonus d'un objet. Survoler une action montre ce qu'elle peut donner."
+          ]
+        },
+        {
+          "title": "Tes pouvoirs",
+          "lines": [
+            "Tu commences avec un parapluie et une roulade. L'écran {powers} montre les pouvoirs acquis, et des indices sur les autres.",
+            "Un boss vaincu te cède son Don : un style de combat entier, ou un pouvoir utile à tous les styles.",
+            "Un monstre laisse une étincelle, une élite en laisse huit. La jauge rose, sous tes compétences, montre le prochain pouvoir. Clique sur un autre dans {powers} pour le viser.",
+            "Un seul style à la fois, à changer hors combat. Chacun garde ses armes, ses touches et ses talents.",
+            "Les petits pouvoirs marchent tout seuls, avec tous les styles."
+          ]
+        },
+        {
+          "title": "Progresser",
+          "lines": [
+            "Un point de talent par niveau, à dépenser dans l'arbre {passives}. Le rendre coûte des graines, trouvées dans les coffres, sur les élites et les boss.",
+            "Les gemmes se posent sur une compétence {skills}, deux par compétence. Tu peux les retirer sans frais.",
+            "Au niveau 15, choisis une spécialisation dans l'arbre. Elle gagne un second pouvoir au niveau 20.",
+            "Dès la zone 2, chaque zone cache une surprise : un autel à pari, une meute dorée ou un navet cousu d'or. Mourir fait perdre un pari en cours. Près d'un autel, maintiens {attack} pour accepter.",
+            "Dans les Neiges, d'autres surprises s'ajoutent : une boule géante à faire rouler sur les monstres, un feu de camp à défendre du blizzard et une course contre un pingouin.",
+            "À la Plage, tu peux escorter un chariot de glaces, jouer au volley contre une otarie ou chercher des trésors au détecteur.",
+            "Une haie fendue cache une salle : frappe-la trois fois. Ailleurs, une énigme t'attend une fois la salle vidée de ses monstres. L'attaque {attack} suffit pour toutes. Le bilan de fin de zone compte les secrets trouvés.",
+            "Trois zones, puis un boss. Mourir te ramène à l'entrée, sans rien perdre. La carte est sur {map}."
+          ]
+        },
+        {
+          "title": "Le refuge",
+          "lines": [
+            "Rentre au refuge depuis l'écran de fin d'une zone, après une mort ou depuis la pause. Quitter une zone en cours oblige à la refaire.",
+            "Approche-toi d'un habitant et fais {attack} pour lui parler. Point d'exclamation jaune : tu as de quoi agrandir sa maison. Bleu : il a une quête. Coche verte : ta récompense t'attend.",
+            "Bourrasse, à la forge, vend des objets. Distrel, au jardin, prépare des breuvages pour la prochaine sortie et agrandit tes fioles.",
+            "Ma tour montre les coffres et la sortie sur la carte, puis permet de revenir à une étape déjà atteinte, puis ouvre la route risquée : plus d'élites, plus de butin.",
+            "Un breuvage ou la route risquée ne valent que pour une sortie : jusqu'à la fin de la zone, ou jusqu'à ton retour au refuge.",
+            "Chaque villageois a trois quêtes, puis des services à répéter. Trois à la fois au plus. Un animal ou un objet perdu est marqué d'un point blanc sur la carte. Leur dernier cadeau dure pour toujours.",
+            "Chaque niveau de maison fait venir un villageois de plus."
+          ]
+        }
+      ]
+    }
+  },
+  "village": {
+    "title": "Le Refuge",
+    "go": "Rentrer au refuge",
+    "goPause": "Rentrer au refuge (la zone sera à refaire)",
+    "continueHere": "Continuer au refuge (niveau {level})",
+    "nudge": "Au refuge, tes épluchures et ta sève reconstruisent la forge, le jardin et la tour.",
+    "next": "Prochaine étape : {stage}",
+    "exit": "Marche sur le cercle bleu pour partir",
+    "talk": "[{key}] Parler",
+    "portal": "Partir : {stage}",
+    "level": "Niveau {n} sur 3",
+    "ruined": "En ruine",
+    "raise": [
+      "Reconstruire",
+      "Agrandir",
+      "Terminer"
+    ],
+    "complete": "Entièrement reconstruit",
+    "nextLevel": "Prochain niveau",
+    "cost": "Prix",
+    "poor": "Il te manque des matériaux.",
+    "close": "Au revoir",
+    "built": "{name} : niveau {n}",
+    "locked": "Au niveau {n}",
+    "places": {
+      "forge": {
+        "name": "La forge",
+        "who": "Bourrasse",
+        "role": "forgeronne",
+        "quips": [
+          "Une forge sans toit, c'est un barbecue. Aide-moi ou pousse-toi.",
+          "J'ai un toit. J'ai presque souri. Regarde ce que je vends.",
+          "Ça chauffe, ça tape, ça vend. Ne touche à rien avec tes doigts sales.",
+          "La plus belle forge du pays. C'est aussi la seule. Et alors ?"
+        ],
+        "levels": [
+          "Vend trois objets, renouvelés à chaque nouvelle étape franchie.",
+          "Vend quatre objets, dont trois rares.",
+          "Vend trois rares et un objet unique ou de panoplie."
+        ],
+        "talk": [
+          "Mon premier marteau, je l'ai offert à mon mari. Il a compris le message. On rit beaucoup, chez nous.",
+          "Un bon coup d'épée, c'est comme une bonne soupe : ça part du dos.",
+          "Tremblin m'a commandé un bouclier pour le visage. Les deux côtés du visage.",
+          "Tu tiens ton arme comme une louche. Continue, ça surprend.",
+          "Avant, je ferrais des chevaux. Maintenant je ferre des chaises. L'époque veut ça.",
+          "Mon Don, c'était le feu. Il m'en reste une étincelle. Elle a mauvais caractère, comme moi."
+        ],
+        "news": {
+          "boss": "Tu as cabossé une tête couronnée. Mon feu a repris un peu. Ne me le fais pas redire.",
+          "death": "Tu t'es fait aplatir. Moi, quand on m'aplatit du fer, je le rends plus dur. À méditer.",
+          "risk": "La route risquée, avec cet équipement ? Tu as du cran. Ou un trou dans la tête."
+        },
+        "classes": {
+          "briselame": "Une grande épée. Enfin quelqu'un de raisonnable.",
+          "tisse_vent": "Un arc. Tu fais la guerre de loin, comme on fait la lessive.",
+          "encriere": "Tu te bats avec une plume. Je ne juge pas. Si, je juge.",
+          "faucheuse": "Belle lame. Je l'aiguise gratuitement si tu regardes ailleurs.",
+          "aventurier": "Un parapluie. J'ai vendu des clous plus dangereux."
+        }
+      },
+      "jardin": {
+        "name": "Le jardin",
+        "who": "Distrel",
+        "role": "herboriste",
+        "quips": [
+          "Bonjour ! C'était ici, mon jardin. Ou là. Je ne sais plus, il y avait un toit.",
+          "Bois ça. Je crois que c'est la soupe. Sinon, tu le sauras vite.",
+          "J'ai agrandi tes fioles. Enfin, j'espère que c'étaient les tiennes.",
+          "Deux breuvages d'un coup ! Mélangés, ils font une jolie mousse."
+        ],
+        "levels": [
+          "Prépare un breuvage qui dure toute la prochaine sortie.",
+          "Tes fioles contiennent une gorgée de plus. Deux nouveaux breuvages.",
+          "Deux breuvages à la fois pour chaque sortie."
+        ],
+        "talk": [
+          "J'ai perdu mes lunettes. Je n'en porte pas, mais ça m'inquiète.",
+          "Cette plante guérit tout. Celle d'à côté donne tout. Ou l'inverse.",
+          "Je parle aux abeilles. Elles me trouvent un peu long.",
+          "Je t'ai déjà dit bonjour ? Bonjour. Je t'ai déjà dit bonjour ?",
+          "Ne marche pas là, c'est semé. Ah non. C'est là. Non plus. Reste en l'air.",
+          "Mon Don faisait tout pousser. Maintenant, je dois demander poliment. Ou c'était l'inverse ?"
+        ],
+        "news": {
+          "boss": "Un souverain est tombé ? Lequel ? J'en compte trois. Peut-être quatre. Non, le quatrième était un chou.",
+          "death": "Tu as un peu trépassé, je crois. J'ai une tisane pour ça. Pour avant, surtout.",
+          "risk": "Tu reviens de la route risquée ? Je l'ai prise une fois. Je cherchais la boulangerie."
+        },
+        "classes": {
+          "briselame": "Tu dois avoir mal au dos. Moi aussi, et je ne porte qu'une feuille.",
+          "tisse_vent": "Tu cours si vite que je t'ai salué deux fois. Trois ?",
+          "encriere": "Cette encre, c'est comestible ? Je demande après.",
+          "faucheuse": "Une faux ! Enfin de l'aide pour les foins. C'est bien pour les foins ?",
+          "aventurier": "Un parapluie ? Ici il ne pleut que des navets. Bonne idée, remarque."
+        }
+      },
+      "tour": {
+        "name": "La tour",
+        "who": "Tremblin",
+        "role": "cartographe",
+        "quips": [
+          "De là-haut, je verrais tout. Sans y aller. Le rêve.",
+          "Je vois les coffres d'ici. Je vois aussi ce qui les garde. Bonne chance.",
+          "J'ai retrouvé les anciens chemins. Je les ai testés. Sur le papier.",
+          "Il y a une route plus riche. Il y a une raison pour que personne n'en revienne."
+        ],
+        "levels": [
+          "Les coffres et la sortie apparaissent sur ta carte dès l'entrée.",
+          "Tu peux retourner à une étape déjà atteinte.",
+          "Ouvre la route risquée : bien plus d'élites, mais bien plus de butin."
+        ],
+        "talk": [
+          "J'ai cartographié ma chambre. Le coin nord reste mystérieux.",
+          "Le plus dangereux, ce n'est pas le Potager. C'est l'escalier de la tour.",
+          "J'ai une carte des endroits où je n'ai pas peur. Elle tient sur un timbre.",
+          "Tu as entendu ? Non ? Moi non plus. C'est louche.",
+          "Un jour, je sortirai. J'ai noté une date. Je l'ai cachée.",
+          "Mon Don, c'est de ne jamais me perdre. Il s'éteint. Hier, j'ai confondu la cave et le grenier."
+        ],
+        "news": {
+          "boss": "Une tête couronnée de moins ? Alors je peux effacer le crâne sur ma carte. Je vais le laisser au crayon.",
+          "death": "Une chute ? J'ai marqué l'endroit d'une croix. Une petite. Par politesse.",
+          "risk": "Te revoilà de la route risquée ! Assieds-toi. Non, moi, je m'assois."
+        },
+        "classes": {
+          "briselame": "Marche devant moi. Toujours devant. Tu es large, c'est parfait.",
+          "tisse_vent": "Tu te bats de loin ? Moi aussi. De beaucoup plus loin.",
+          "encriere": "De l'encre ! Tu m'en prêtes ? La mienne a séché de peur.",
+          "faucheuse": "Tu viens pour moi ? Je suis sorti. Repasse dans quarante ans.",
+          "aventurier": "Pas de Don, pas d'épée. Enfin quelqu'un qui me ressemble."
+        }
+      }
+    },
+    "stock": "À vendre",
+    "stockHint": "De nouveaux objets arrivent quand tu franchis une nouvelle étape ou quand la forge grandit.",
+    "sold": "Vendu",
+    "buy": "Acheter",
+    "bagFull": "Ton sac est plein.",
+    "noStock": "La forge est en ruine : rien à vendre pour l'instant.",
+    "brewing": "Breuvages",
+    "brewHint": [
+      "",
+      "Un seul breuvage à la fois. Son effet dure toute la prochaine sortie.",
+      "Un seul breuvage à la fois. Son effet dure toute la prochaine sortie.",
+      "Deux breuvages à la fois. Leur effet dure toute la prochaine sortie."
+    ],
+    "drink": "Boire",
+    "replace": "Remplacer",
+    "drunk": "Bu",
+    "flask": "Tes fioles contiennent {n} gorgées.",
+    "brews": {
+      "soupe": "Soupe de caillou",
+      "tisane": "Tisane qui pique",
+      "sirop": "Sirop de lièvre",
+      "bouillon": "Bouillon d'écorce",
+      "infusion": "Infusion d'étoile"
+    },
+    "map": "Où aller ?",
+    "mapHint": "Ton étape la plus lointaine est choisie d'avance.",
+    "risk": "Prendre la route risquée",
+    "riskOn": "Route risquée choisie",
+    "riskText": "Pour la prochaine sortie : les élites sont bien plus nombreuses et ont deux modificateurs. Chaque élite laisse un objet de plus, chaque coffre deux.",
+    "riskBoss": "Aucune route risquée ne mène à un boss.",
+    "book": "Lire le carnet",
+    "hey": [
+      "Hé !",
+      "Mes orteils !",
+      "Attention, je tricote !",
+      "On marche, au refuge !"
+    ],
+    "poule": [
+      "Cot !",
+      "Cot cot ?",
+      "COT !",
+      "Cot. Cot cot."
+    ],
+    "poussin": [
+      "Piou !",
+      "Piou piou !",
+      "Piou ?",
+      "PIOU !"
+    ],
+    "chat": [
+      "Miaou.",
+      "Prrr…",
+      "Mrrp ?",
+      "Miaou !"
+    ],
+    "chats": [
+      [
+        "Tu as vu la taille des navets, cette année ?",
+        "Un m'a volé mon chapeau.",
+        "Il te va mieux qu'à lui ?",
+        "Non. C'est ça le pire."
+      ],
+      [
+        "Bourrasse a souri, hier.",
+        "Tu as vérifié ?",
+        "Elle avait mal aux dents.",
+        "Ah. Je préfère."
+      ],
+      [
+        "Distrel m'a soigné le pied.",
+        "Lequel te faisait mal ?",
+        "L'autre.",
+        "Il progresse."
+      ],
+      [
+        "J'ai entendu la reine éternuer.",
+        "De si loin ?",
+        "Mes volets sont encore de travers.",
+        "À tes souhaits, Majesté."
+      ],
+      [
+        "Tremblin a dit bonjour au facteur.",
+        "Et alors ?",
+        "Il s'est caché après.",
+        "Quel courage, quand même."
+      ],
+      [
+        "Tu dors bien, toi ?",
+        "Non, ma courge ronfle.",
+        "Laisse-la dehors.",
+        "C'est elle qui m'y laisse."
+      ],
+      [
+        "Il fait meilleur, non ?",
+        "Depuis que quelqu'un tape sur les légumes.",
+        "On devrait lui faire une tarte.",
+        "Pas aux navets, par pitié."
+      ],
+      [
+        "Mon mur est droit, maintenant.",
+        "Droit comment ?",
+        "Droit vers la gauche.",
+        "C'est le style du pays."
+      ],
+      [
+        "Tu as encore ton Don, toi ?",
+        "Un bout. Je siffle juste un jour sur deux.",
+        "Et Sans-Don, alors ?",
+        "Zéro. Et regarde tout ce que ça fait."
+      ],
+      [
+        "On est quel mois ?",
+        "Le même qu'hier.",
+        "Et demain ?",
+        "Demande à l'Automne, si tu la croises."
+      ],
+      [
+        "Joséphine a dormi dehors, cette nuit.",
+        "Par ce temps ?",
+        "Il faisait trop chaud dans l'igloo.",
+        "Il fait froid ou chaud, faut choisir."
+      ],
+      [
+        "Il paraît qu'il neige, là-haut.",
+        "De la vraie neige ?",
+        "De la neige qui mord.",
+        "Je reste ici, alors."
+      ],
+      [
+        "Tu as goûté le thé des cimes ?",
+        "J'ai cassé une dent dessus.",
+        "Il fallait le laisser fondre.",
+        "On ne me dit jamais rien."
+      ],
+      [
+        "Mon puits a gelé, ce matin.",
+        "C'est grave ?",
+        "Non, on patine dessus.",
+        "Garde-moi une place."
+      ],
+      [
+        "Marcel est encore en vacances ?",
+        "Il dit qu'il part demain.",
+        "Il le dit depuis quand ?",
+        "Depuis hier. Depuis toujours."
+      ],
+      [
+        "Marcel m'a prêté sa bouée.",
+        "Elle flotte bien ?",
+        "Il n'y a pas d'eau, ici.",
+        "Alors elle ne coule pas."
+      ],
+      [
+        "Il y a du sable dans ma soupe.",
+        "C'est le vent de la Plage.",
+        "Ça croque un peu.",
+        "Dis que c'est la recette."
+      ],
+      [
+        "Joséphine a prêté sa neige à Marcel.",
+        "Pour quoi faire ?",
+        "Pour ses glaçons.",
+        "Et Glaçon, il l'a bien pris ?"
+      ]
+    ],
+    "news": {
+      "zone": [
+        "Te revoilà ! Et en un seul morceau.",
+        "Un coin de moins à craindre."
+      ],
+      "boss": [
+        "Sa Majesté a mordu la poussière ! Enfin, le compost.",
+        "On l'a entendu râler jusqu'ici, avec sa couronne. Merci !",
+        "Depuis sa chute, mon Don me chatouille. C'est bon signe."
+      ],
+      "death": [
+        "Tu as un peu de navet dans les cheveux. Ne dis rien.",
+        "Tomber, c'est rien. C'est se faire mâchouiller qui vexe."
+      ],
+      "risk": [
+        "La route risquée ! Tu n'as donc pas de tapis chez toi ?",
+        "Tu reviens de là-bas ? Assieds-toi. Loin de moi."
+      ]
+    },
+    "people": {
+      "margote": {
+        "name": "Margote",
+        "role": "éleveuse de poules",
+        "lines": [
+          "Une poule, c'est un réveil qui fait des œufs.",
+          "Elles t'aiment bien. Elles ne t'ont pas encore pincé.",
+          "Si tu entends caqueter la nuit, c'est moi. Je m'entraîne."
+        ],
+        "asks": [
+          "Ma poule Gertrude s'est enfuie dans le Potager ! Elle est ronde, blanche et elle juge les gens.",
+          "Les escargots-canons empêchent mes poules de pondre. Tu peux faire taire l'orchestre ?",
+          "Trois poussins ont suivi une odeur de compost. Ramène-les avant qu'ils y prennent goût."
+        ],
+        "thanks": [
+          "Gertrude ! Tu as encore jugé quelqu'un, hein ? Merci à toi. Prends donc Cunégonde, sa grande sœur : elle adore courir.",
+          "Écoute ce silence. J'ai même une nouvelle pondeuse pour fêter ça.",
+          "Mes petits ! Tiens, des œufs tous les matins, à vie. Ça rend costaud."
+        ]
+      },
+      "anselme": {
+        "name": "Anselme",
+        "role": "jardinier vexé",
+        "lines": [
+          "J'ai planté des carottes. Elles m'ont insulté.",
+          "Un légume poli, ça se mérite.",
+          "Je parle à mes plantes. Elles répondent. C'est ça, le souci."
+        ],
+        "asks": [
+          "Un navet m'a traité de fumier. Moi ! Va en remettre une quarantaine à leur place.",
+          "Les courges chargent ma clôture. Huit de moins, et je peux reposer le portillon.",
+          "Rhubarbe garde le Cœur du Printemps, et mes légumes se prennent pour des princes. Va lui dire deux mots. Des mots lourds."
+        ],
+        "thanks": [
+          "Quarante excuses. Je les ai comptées. Merci.",
+          "Ma clôture tient debout. Enfin, penchée, mais debout.",
+          "Mon jardin me dit bonjour, maintenant ! Tiens, un gilet en écorce. Il protège de tout sauf du ridicule."
+        ]
+      },
+      "prune": {
+        "name": "Prune",
+        "role": "chasseuse de lucioles",
+        "lines": [
+          "Quand je serai grande, je serai une tour.",
+          "J'ai six ans et demi. Le demi, c'est important.",
+          "Tu marches vite. Moi, je marche fort."
+        ],
+        "asks": [
+          "Mon ballon s'est envolé dans le Potager ! Il est rose et il s'appelle Monsieur Ballon.",
+          "Les lucioles d'ici sont méchantes, mais leur lumière est jolie. Tu m'en rapportes six ?",
+          "J'ai entendu miauler, là-bas. C'est sûrement mon chat. Je n'ai pas encore de chat."
+        ],
+        "thanks": [
+          "Monsieur Ballon ! Il dit que tu sens la soupe.",
+          "On les a mises dans des lanternes ! La nuit, on dirait des étoiles basses.",
+          "Il s'appelle Biscuit ! Il t'apprend à marcher sans bruit, si tu veux. Moi, je n'y arrive pas."
+        ]
+      },
+      "gedeon": {
+        "name": "Gédéon",
+        "role": "ancien charretier",
+        "lines": [
+          "Si tu croises ma brouette, dis-lui que je lui pardonne.",
+          "De mon temps, l'année avait quatre saisons. On n'avait pas le temps de s'ennuyer.",
+          "Mes genoux annoncent la pluie. Ou des navets."
+        ],
+        "asks": [
+          "Ma brouette est restée là-bas. On s'est disputés. Ramène-la, je m'excuserai.",
+          "J'ai enterré mes économies dans des coffres. Trois. Je ne sais plus où, alors ouvre tout.",
+          "Les grosses bêtes à nom ronflant ont mangé mes bottes. Huit d'entre elles, et on est quittes."
+        ],
+        "thanks": [
+          "Ma vieille ! Tu grinces toujours aussi bien. Merci à toi.",
+          "Ce n'étaient pas mes coffres. Garde le contenu, et on n'en parle plus.",
+          "Mes bottes ! Mâchées à point. Tiens, mon vieux truc de charretier : chaque victoire requinque."
+        ]
+      },
+      "celeste": {
+        "name": "Céleste",
+        "role": "veilleuse",
+        "lines": [
+          "La nuit, je compte les étoiles. Il en manque trois.",
+          "Depuis que l'année s'est arrêtée, la nuit hésite avant de tomber.",
+          "Chut. Écoute. Voilà, c'était rien."
+        ],
+        "asks": [
+          "Tout le monde tombe, dehors. Montre-moi que c'est possible autrement : deux étapes, debout du début à la fin.",
+          "Les épouvantails me regardent, la nuit. Six paires d'yeux en moins, et je dormirai le jour.",
+          "Trois éclats d'étoile sont tombés dans le Potager. Ramène-les, je sais où les raccrocher."
+        ],
+        "thanks": [
+          "Debout, deux fois. Je l'ai noté dans le ciel. Enfin, sur un papier.",
+          "Plus personne ne me fixe. Sauf Tremblin, mais c'est de la peur.",
+          "Regarde au-dessus du puits. Elles veillent sur toi aussi, maintenant."
+        ]
+      },
+      "barnabe": {
+        "name": "Barnabé",
+        "role": "cuisinier optimiste",
+        "lines": [
+          "Tu sens bon la soupe. C'est un compliment.",
+          "Mon Don, c'est le goût. Il s'éteint. Dis-moi si c'est trop salé.",
+          "Ma recette secrète, c'est le sel. Zut."
+        ],
+        "asks": [
+          "Ma marmite a roulé jusque dans le Potager. Sans elle, je fais des salades. Personne ne veut ça.",
+          "J'ai une idée de sorbet. Il me faut le cœur de six congères. Mets des moufles.",
+          "Le banquet approche ! Dix élites, bien battues. C'est pour attendrir."
+        ],
+        "thanks": [
+          "Ma marmite ! Cabossée comme je l'aime. Ce soir, c'est soupe.",
+          "Sorbet au froid ! Il a le goût du froid. C'est un succès.",
+          "Quel festin ! Tiens, un bol à emporter. Après ça, plus rien ne te brûle ni ne te gèle vraiment."
+        ]
+      },
+      "josephine": {
+        "name": "Joséphine",
+        "role": "alpiniste frileuse",
+        "lines": [
+          "J'ai gravi neuf sommets. J'ai eu froid sur les dix.",
+          "Mon igloo est très bien isolé. Le froid n'en sort jamais.",
+          "Là-haut, l'air est pur. Je l'ai senti passer. Dans mes bottes."
+        ],
+        "asks": [
+          "Te voilà ! Je descends des Neiges, la route est ouverte. Moi, je suis descendue à pied : ma luge est partie sans moi. Tu me la retrouves ?",
+          "Douze pingouins ont mangé mes tartines, puis m'ont doublée en luge. Je pardonne les tartines.",
+          "J'ai perdu trois moufles là-haut. Oui, trois. La troisième, c'est pour le nez.",
+          "Un bonhomme de neige a pris la carotte de ma soupe. Pour s'en faire un nez ! Va lui en parler, et à ses cinq copains aussi.",
+          "Atchoum dort sur le Cœur de l'Hiver, alors il s'enrhume. Il éternue, et mon thé se renverse. Va le moucher. Une bonne fois."
+        ],
+        "thanks": [
+          "Ma luge ! Elle a pris de la vitesse et du caractère. Merci à toi.",
+          "Un des pingouins t'a suivi jusqu'ici. Il a l'air de regretter. Il s'appelle Glaçon, maintenant.",
+          "Mes trois moufles ! Je les mets à sécher. Tu peux regarder, mais avec les mains propres.",
+          "Ma carotte ! Bon, elle a servi. J'ai fait un bonhomme à nous, bien élevé. Il dit bonjour. Presque.",
+          "Plus un éternuement ! J'allume enfin un feu sans qu'on me le souffle. Tiens, mon secret contre le froid : bouger plus vite."
+        ]
+      },
+      "marcel": {
+        "name": "Marcel",
+        "role": "vacancier à rallonge",
+        "lines": [
+          "Je suis venu pour une semaine. C'était il y a trois étés.",
+          "Je ne fais rien, mais je le fais à fond.",
+          "Je bronze à l'ombre. C'est plus long, mais j'ai le temps."
+        ],
+        "asks": [
+          "Ah, te voilà ! Je remonte de la Plage, il y avait trop de monde qui pince. J'y ai laissé une tong. Avec une seule, je tourne en rond. Tu me la retrouves ?",
+          "Quarante crabes ont pincé ma serviette pendant la sieste. J'étais dessus. Va leur apprendre les bonnes manières.",
+          "Il me faut trois coquillages. On y entend la mer. J'en veux trois, pour la stéréo.",
+          "Des châteaux de sable m'ont refusé l'entrée. Je n'avais pas de seau. Cinq châteaux, cinq refus ! Démolis-moi ça.",
+          "L'été ne finit plus, alors Maurice ne dort plus. Il me siffle dès que je bouge un orteil, même ici ! Va lui reprendre son calme, et le mien avec."
+        ],
+        "thanks": [
+          "Ma tong ! Je peux enfin me lever. Donc je m'assois : j'ai déplié le transat.",
+          "Un des crabes t'a suivi. Il a mis un nœud papillon et il s'excuse. Je l'appelle Pincette.",
+          "Tu entends ? La mer à gauche, la mer à droite, et une mouette au milieu. Magnifique.",
+          "Bien fait ! J'en ai bâti un à nous. L'entrée est libre, si tu es tout petit.",
+          "Quel silence… J'ai gonflé la piscine pour fêter ça. Tiens, mon secret de vacancier : bien se reposer, pour repartir plus vite."
+        ]
+      }
+    },
+    "favour": "Tu as un moment ? J'aurais encore besoin d'un coup de main.",
+    "favourThanks": "Toujours là quand il faut. Voilà pour toi.",
+    "quests": {
+      "title": "Quête",
+      "favour": "Service",
+      "step": "Quête {n} sur {total}",
+      "accept": "J'accepte",
+      "later": "Plus tard",
+      "claim": "Recevoir",
+      "giveUp": "Abandonner",
+      "giveUpSure": "Clique encore : l'avancée sera perdue",
+      "full": "Tu as déjà {n} quêtes en cours.",
+      "reward": "Récompense",
+      "gift": "Pour toujours : {mod}",
+      "adds": "Au refuge : {what}",
+      "seeds": "{n} graines",
+      "seed": "{n} graine",
+      "gem": "une gemme",
+      "ready": "Retourne voir {name}",
+      "line": "{name} : {goal}",
+      "mount": "Une monture : {name}",
+      "complete": "Quête accomplie !",
+      "accepted": "Quête acceptée",
+      "rest": "Reviens après une nouvelle étape, j'aurai sûrement besoin de toi."
+    },
+    "goals": {
+      "kill": "Vaincre des {what}",
+      "elite": "Vaincre des élites",
+      "boss": "Vaincre un boss",
+      "chest": "Ouvrir des coffres",
+      "clean": "Finir des étapes sans tomber",
+      "find": "Retrouver {what}",
+      "named": "Vaincre {what}"
+    },
+    "kinds": {
+      "navet": "navets",
+      "escargot": "escargots-canons",
+      "courge": "courges-béliers",
+      "epouvantail": "épouvantails",
+      "luciole": "lucioles",
+      "congere": "congères",
+      "pissenlit": "pissenlits",
+      "vesse": "vesses",
+      "pingouin": "pingouins-luges",
+      "renard": "renards enrhumés",
+      "marmotte": "marmottes à catapulte",
+      "bonhomme": "bonshommes de neige",
+      "boule": "boules de neige",
+      "atchoum": "Atchoum Ier",
+      "crabe": "crabes",
+      "chateau": "châteaux de sable",
+      "meduse": "méduses à lunettes",
+      "noix": "noix de coco",
+      "mouette": "mouettes chapardeuses",
+      "maurice": "Maurice"
+    },
+    "finds": {
+      "poule": "une poule",
+      "poussin": "des poussins",
+      "ballon": "un ballon",
+      "chat": "un chat",
+      "brouette": "une brouette",
+      "marmite": "une marmite",
+      "etoile": "des éclats d'étoile",
+      "luge": "une luge",
+      "moufle": "des moufles",
+      "tong": "une tong",
+      "coquillage": "des coquillages"
+    },
+    "adds": {
+      "poule": "une poule",
+      "poussin": "trois poussins",
+      "potager": "un carré de carottes polies",
+      "ballon": "Monsieur Ballon",
+      "lampe": "des lanternes à lucioles",
+      "chat": "Biscuit le chat",
+      "brouette": "la brouette de Gédéon",
+      "etoile": "trois étoiles au-dessus du puits",
+      "marmite": "la marmite de Barnabé",
+      "luge": "la luge de Joséphine",
+      "pingouin": "Glaçon le pingouin",
+      "moufles": "trois moufles qui sèchent",
+      "bonhomme": "un bonhomme de neige poli",
+      "foyer": "un feu de camp",
+      "transat": "le transat de Marcel",
+      "crabe": "Pincette le crabe",
+      "coquillages": "une guirlande de coquillages",
+      "chateau": "un château de sable accueillant",
+      "piscine": "une piscine gonflable et son canard"
+    },
+    "salut": [
+      "Tiens, Sans-Don !",
+      "Bonjour, bonjour !",
+      "Bienvenue au refuge !",
+      "Entre, essuie tes bottes !"
+    ],
+    "enfant": [
+      "Regarde qui arrive !",
+      "Tu joues avec nous ?",
+      "Ouah, la grande arme !",
+      "On t'attendait !"
+    ],
+    "musicien": [
+      "Une petite chanson ?",
+      "Ce couac est pour toi, et rien que pour toi.",
+      "J'ai trois cordes. C'est bien assez.",
+      "Ta légende rime avec potage."
+    ],
+    "touche": [
+      "Touché !",
+      "C'est toi le navet !",
+      "Attrapé !",
+      "À toi, maintenant !"
+    ],
+    "chien": [
+      "Ouaf !",
+      "Ouaf ouaf !",
+      "Wouf ?",
+      "Ouaf !"
+    ],
+    "dogTalk": [
+      "Patate roule sur le dos. C'est un oui.",
+      "Patate t'offre un bâton. Invisible, mais de qualité.",
+      "Patate te lèche la main. Elle devait sentir le navet.",
+      "Bon chien, Patate. Très bon chien."
+    ],
+    "voleur": [
+      "Hihihi !",
+      "À moi, les épluchures !",
+      "Navet perché !"
+    ],
+    "alerte": [
+      "Au voleur ! Attrapez ce navet !",
+      "Il a pris les épluchures !",
+      "Un navet ! Sus au navet !"
+    ],
+    "thiefCaught": "Navet attrapé !",
+    "thiefGone": "Il s'est sauvé…",
+    "ronde": [
+      "Tout le monde au puits, on danse !",
+      "Basile, joue-nous quelque chose !",
+      "Allez, une ronde !"
+    ],
+    "soupe": [
+      "À table ! C'est l'heure de la soupe !",
+      "La soupe est chaude ! Qui en veut ?",
+      "Goûtez-moi ça ! C'est sans danger. Presque."
+    ],
+    "etoiles": [
+      "Regardez là-haut, elles brillent !",
+      "Une étoile filante ! Faites un vœu !",
+      "Chut… Écoutez le ciel."
+    ],
+    "dogWord": "Patate\n[{key}] Caresser",
+    "chatTalk": [
+      "Prrr… Biscuit accepte une caresse. Une.",
+      "Biscuit te regarde comme un meuble. Un beau meuble.",
+      "Biscuit a posé une patte sur ta botte. C'est un contrat.",
+      "Mrrp. Biscuit a fini. Tu peux disposer."
+    ],
+    "chatWord": "[{key}] Caresser",
+    "discuss": "Discuter",
+    "foundIt": {
+      "poule": "Gertrude retrouvée !",
+      "poussin": "Poussin retrouvé !",
+      "ballon": "Monsieur Ballon retrouvé !",
+      "chat": "Un chat retrouvé !",
+      "brouette": "Brouette retrouvée !",
+      "marmite": "Marmite retrouvée !",
+      "etoile": "Éclat d'étoile retrouvé !",
+      "luge": "Luge retrouvée !",
+      "moufle": "Moufle retrouvée !",
+      "tong": "Tong retrouvée !",
+      "coquillage": "Coquillage retrouvé !"
+    },
+    "neige": [
+      "Il neige ! Bataille de boules !",
+      "De la neige ! Tous aux abris, ou à l'attaque !",
+      "Qui veut une boule bien fraîche ?"
+    ],
+    "pingouin": [
+      "Couic !",
+      "Couic couic ?",
+      "COUIC !",
+      "Couic… couac."
+    ],
+    "penguinTalk": [
+      "Glaçon te tend un caillou. C'est très sérieux, chez les pingouins.",
+      "Glaçon se dandine. Tu te dandines aussi, sans le vouloir.",
+      "Glaçon sent la tartine. Il nie tout.",
+      "Glaçon ferme les yeux. Il fond un peu. De joie."
+    ],
+    "penguinWord": "Glaçon\n[{key}] Caresser",
+    "plage": [
+      "Le ballon est de sortie ! À toi !",
+      "Personne ne le laisse tomber, hein ?",
+      "Pause plage pour tout le monde !"
+    ],
+    "crabe": [
+      "Clac !",
+      "Clac clac ?",
+      "CLAC !",
+      "Clic… clac."
+    ],
+    "crabTalk": [
+      "Pincette te serre la main. Tout doucement. C'est très gênant pour lui.",
+      "Pincette marche de côté pour te suivre. Il fait de son mieux.",
+      "Pincette rajuste son nœud papillon. Il attend un compliment.",
+      "Pincette fait claquer ses pinces. C'est un applaudissement."
+    ],
+    "crabWord": "Pincette\n[{key}] Caresser"
+  },
+  "evaded": "Raté !",
+  "zenith": "Zénith !",
+  "harvest": "Fauché !",
+  "atchi": "Atchi !",
+  "avalanche": "Avalanche !",
+  "encore": "Bis !",
+  "show": {
+    "light": "Silence, on patine !",
+    "fall": "Aïe, mon tutu !",
+    "spin": "Admire ça !"
+  },
+  "beach": {
+    "fresh": "Ah, de l'ombre ! +20 %",
+    "stroke": "Coup de chaud !",
+    "glare": "Canicule ! À l'ombre !",
+    "roll": "Je roule !",
+    "fall": "Ma caravane !",
+    "bucket": "Mon seau !",
+    "shell": "Toc !",
+    "move": "Je déménage !",
+    "bare": "Rends-moi ça !",
+    "clap": "Clac !",
+    "tide": "Marée haute !"
+  },
+  "pool": {
+    "count": [
+      "Un…",
+      "Deux…",
+      "Trois…"
+    ],
+    "now": "Soleil !",
+    "caught": "Tu as bougé !",
+    "unmoved": "Personne n'a bougé…",
+    "whirl": "Baignade agitée !",
+    "fall": "Un plat !",
+    "tangled": "Mes bouées !",
+    "jump": "La bombe !",
+    "whistle": "Tuuut !"
+  },
+  "scenes": {
+    "surprise": "Surprise !",
+    "ambush": "Embuscade !",
+    "foiled": "Embuscade ratée !",
+    "picnic": "Pique-nique : fioles remplies",
+    "truce": "Trêve !",
+    "shut": "Passage fermé !",
+    "wave": "En voilà d'autres !",
+    "open": "Passage ouvert !",
+    "silence": "Silence !",
+    "razed": "Démoli !",
+    "quarrel": [
+      "Non, toi !",
+      "Toi-même !",
+      "C'est ma place !",
+      "Voleur !",
+      "Pousse pas !"
+    ],
+    "doubt": "?",
+    "spotted": "!"
+  },
+  "antics": {
+    "stack": "Hop, hop, hop !",
+    "bowl": "Strike !",
+    "shed": "Mon ventre !",
+    "smoke": "Pfff…",
+    "ring": "Clac clac !",
+    "land": "Ouf…",
+    "tumble": "Oups…",
+    "crack": "Crac !"
+  },
+  "champions": {
+    "dash": "Zou !",
+    "winded": "Pfff…",
+    "bare": "Crac !",
+    "throw": "Attrape !",
+    "bombBack": "Retour à l'envoyeur !",
+    "trail": "Splotch…"
+  },
+  "gadgets": {
+    "claque": "Paf !",
+    "bowled": "Strike !"
+  },
+  "secrets": {
+    "open": "Passage secret !",
+    "spring": "Vie et fioles pleines, coups plus forts",
+    "served": "Une part pour toi !",
+    "spoiled": "Le goûter est gâché",
+    "rude": "Et la politesse ?",
+    "turn": "À toi",
+    "round": "Bien ! La suite",
+    "wrong": "Raté ! On recommence",
+    "sung": "Bravo, maestro !",
+    "unmasked": "Démasqué !",
+    "smashed": "C'était un vrai",
+    "escaped": "Il s'est sauvé en riant",
+    "listen": "Carillon · écoute la mélodie",
+    "play": "Carillon · à toi, {n} / {total}",
+    "tally": "Secrets : {found} sur {total}.",
+    "busy": "Des monstres dorment encore ici",
+    "candy": "Pluie de bonbons !",
+    "gone": "Trop tard, elle est partie",
+    "read": "Que de savoir",
+    "guess": "Où est-il ?",
+    "peekaboo": "Coucou ! Plus vite",
+    "empty": "Raté, il rigole",
+    "keen": "Quel œil !",
+    "bright": "Que la lumière soit !",
+    "pinch": "Le locataire n'est pas content",
+    "matched": "Quelle mémoire !",
+    "follow": "Jeu des pots · suis le navet, {n} / {total}",
+    "point": "Jeu des pots · frappe le bon",
+    "pinata": "Piñata · encore {n} {n|coup|coups}, {s} s",
+    "compared": "Pour toi :",
+    "same": "rien de changé",
+    "take": "Maintiens {key} pour le choisir. Les deux autres disparaîtront."
+  },
+  "bossTalk": {
+    "rhubarbe": {
+      "hello": "Qui piétine mes plates-bandes ?",
+      "rage": [
+        "Mes feuilles ! Mes belles feuilles !",
+        "Je vais te mettre en confiture !"
+      ],
+      "taunt": [
+        "À genoux, mauvaise herbe !",
+        "Tu sens le compost.",
+        "Il te faudrait un bon coup de binette.",
+        "Je suis acide, et fière de l'être.",
+        "Plus rien ne fanera, jamais !"
+      ],
+      "hit": [
+        "Bien fait !",
+        "Un peu de sucre avec ça ?"
+      ],
+      "hurt": [
+        "Ma tige !",
+        "On ne coupe pas la reine !"
+      ],
+      "win": "Et une tarte, une !",
+      "down": "Je… fane…"
+    },
+    "taupin": {
+      "hello": "Hein ? Qui a allumé la lumière ?",
+      "rage": [
+        "Mes bésicles ! Je n'y vois plus rien !",
+        "Je vais tout creuser ! Tout !"
+      ],
+      "taunt": [
+        "Tu es où, déjà ?",
+        "Attention à la marche.",
+        "C'est toi, le petit flou ?",
+        "Mille galeries, et pas un escalier.",
+        "Les Dons ? Bien cachés. Où, déjà ?"
+      ],
+      "hit": [
+        "J'ai touché quelque chose ?",
+        "Pardon ! Enfin, non."
+      ],
+      "hurt": [
+        "Qui est là ?",
+        "Mon noble museau !"
+      ],
+      "win": "Gagné ! Contre qui ?",
+      "down": "Bon. Je redescends."
+    },
+    "atchoum": {
+      "hello": "Snif… Fermez la porte…",
+      "rage": [
+        "Bon derbobètre !",
+        "J'ai de la fièvre ! Et c'est ta faute !"
+      ],
+      "taunt": [
+        "Tu n'aurais pas un mouchoir ?",
+        "Snirfl.",
+        "J'ai le nez qui coule.",
+        "Ne me fais pas rire, je tousse.",
+        "C'est BA bouillotte !"
+      ],
+      "hit": [
+        "C'est contagieux.",
+        "À tes souhaits !"
+      ],
+      "hurt": [
+        "Aïe, mon dez !",
+        "Doucement, je suis malade !"
+      ],
+      "win": "Au lit, maintenant.",
+      "down": "Aaah… aaaah…"
+    },
+    "odile": {
+      "hello": "Silence ! L'artiste entre en scène.",
+      "rage": [
+        "Mon diadème ! Barbare !",
+        "Tu vas voir mon grand final !"
+      ],
+      "taunt": [
+        "Admire, c'est gratuit.",
+        "Le jury dort, ou quoi ?",
+        "Tu danses comme un sac.",
+        "Et un, et deux, et tombe !",
+        "L'hiver durera. Mon public aussi."
+      ],
+      "hit": [
+        "Note : zéro.",
+        "Quelle chute ! La tienne."
+      ],
+      "hurt": [
+        "Pas le tutu !",
+        "Mes plumes !"
+      ],
+      "win": "Merci, merci, c'est trop d'honneur.",
+      "down": "Rideau… Quelle tragédie…"
+    },
+    "bernard": {
+      "hello": "C'est complet ! Reviens en septembre.",
+      "rage": [
+        "Mon seau ! Il était presque neuf !",
+        "Ne regarde pas, je suis en slip !"
+      ],
+      "taunt": [
+        "Tu me fais de l'ombre.",
+        "Je suis en congés !",
+        "Tu as réservé, au moins ?",
+        "Attention, ça pince.",
+        "La rentrée n'aura jamais lieu !"
+      ],
+      "hit": [
+        "Et sans crème solaire !",
+        "Clac ! Joli, non ?"
+      ],
+      "hurt": [
+        "Hé, ma moustache !",
+        "Je vais me plaindre à la mairie !"
+      ],
+      "win": "Bon. Une petite sieste.",
+      "down": "Je rentre chez maman !"
+    },
+    "maurice": {
+      "hello": "On ne court pas au bord de l'eau !",
+      "rage": [
+        "Drapeau jaune ! Je mets ma bouée !",
+        "Drapeau rouge ! Tout le monde dehors !"
+      ],
+      "taunt": [
+        "Et ton bonnet de bain ?",
+        "Pas de bombe. Sauf les miennes.",
+        "Article douze : j'ai raison.",
+        "Tu as mangé ? Alors deux heures.",
+        "L'été est obligatoire."
+      ],
+      "hit": [
+        "Je t'avais prévenu !",
+        "Règlement, c'est règlement."
+      ],
+      "hurt": [
+        "Respecte l'uniforme !",
+        "Mon sifflet !"
+      ],
+      "win": "Baignade interdite.",
+      "down": "Pfffiiiou…"
+    }
+  },
+  "story": {
+    "next": "Continuer",
+    "skip": "Passer (Échap)",
+    "replay": "Revoir l'introduction",
+    "tales": {
+      "intro": [
+        {
+          "scene": "evening",
+          "text": "Chez toi, c'était un soir d'automne comme les autres. Puis une feuille morte est remontée vers sa branche."
+        },
+        {
+          "scene": "falling",
+          "text": "Tu l'as suivie des yeux, puis du pied. Le sol, lui, n'a pas suivi."
+        },
+        {
+          "scene": "year",
+          "text": "Voici Brindelune. Quatre Cœurs-Saisons y font tourner l'année, et chacun reçoit à la naissance une de leurs braises : son Don."
+        },
+        {
+          "scene": "stopped",
+          "text": "Mais la Gardienne de l'Automne a eu peur de la fin. Elle a arrêté l'année, gardé son Cœur, et confié les trois autres à des souverains très contents d'eux."
+        },
+        {
+          "scene": "giftless",
+          "text": "Depuis, les Dons s'éteignent un à un. Toi, tu n'en as jamais eu. Au Refuge, on t'appelle déjà « Sans-Don »."
+        },
+        {
+          "scene": "spark",
+          "text": "Et c'est ta chance : tu as de la place. Bats tes ennemis, et leurs étincelles viendront à toi."
+        }
+      ],
+      "three": [
+        {
+          "scene": "three",
+          "text": "Trois Cœurs battent de nouveau. Au Refuge, les Dons se rallument. L'année essaie de repartir… et cale : il manque l'Automne."
+        },
+        {
+          "scene": "waiting",
+          "text": "Tant que la Gardienne serre son Cœur contre elle, les saisons rechutent, et leurs souverains avec. Reprends des forces, Sans-Don. Elle, elle a tout son temps."
+        }
+      ]
+    }
+  },
+  "mounts": {
+    "title": "Montures",
+    "slot": "Monture",
+    "unknown": "Monture inconnue",
+    "gained": "Nouvelle monture",
+    "locked": "Pas encore à toi",
+    "choose": "Choisir",
+    "chosen": "Ta monture",
+    "speed": "Vitesse +{n} %",
+    "how": "{mount} pour monter, {mounts} pour en changer",
+    "lead": "{mount} pour monter ou descendre. Clique sur une monture pour la choisir.",
+    "empty": "Aucune monture pour l'instant. Au Refuge, quelqu'un en prête une à qui rend service.",
+    "rules": "Attaquer, rouler ou prendre un coup te fait descendre. Le saut marche aussi en selle. Les antres des souverains et les salles cachées se visitent à pied.",
+    "rarity": {
+      "commune": "Commune",
+      "rare": "Rare",
+      "epique": "Épique",
+      "legendaire": "Légendaire"
+    },
+    "no": {
+      "none": "Tu n'as pas encore de monture",
+      "indoors": "Ici, on entre à pied",
+      "race": "La course se fait à pied, c'est la règle"
+    },
+    "off": {
+      "indoors": "Ta monture attend dehors",
+      "race": "La course se fait à pied, c'est la règle"
+    },
+    "list": {
+      "cunegonde": {
+        "name": "Cunégonde",
+        "text": "La grande sœur de Gertrude. Deux fois plus haute, et le même regard. Elle court vite, parce qu'elle a toujours raison.",
+        "hint": "Au Refuge, une éleveuse cherche sa poule. La grande sœur de cette poule s'ennuie."
+      },
+      "fulgurant": {
+        "name": "Fulgurant",
+        "text": "Ses cousins du Potager portent des canons. Lui a préféré la vitesse. Il a gagné une course : il y était seul, mais il était premier.",
+        "hint": "Quelque chose de très rapide laisse de la bave au fond des coffres."
+      },
+      "bicyclette": {
+        "name": "La Bicyclette",
+        "text": "Elle vient de chez toi. Elle a dû suivre la même feuille. À Brindelune, on la prend pour un animal, et on lui laisse du foin.",
+        "hint": "Un objet de chez toi est tombé ici aussi. Les élites se le disputent, et un coffre le cache parfois."
+      },
+      "sire_roux": {
+        "name": "Sire Roux",
+        "text": "Le cerf de l'Automne. Les feuilles mortes remontent sur ses bois. Maurice le gardait à l'ombre, pour que l'été n'en sache rien.",
+        "hint": "Des feuilles d'automne, en plein été ? Le maître-nageur en sait plus qu'il ne le dit."
+      }
+    }
+  },
+  "menu": {
+    "press": "Appuie sur une touche",
+    "fresh": "Nouvelle partie",
+    "continue": "Continuer",
+    "none": "Aucune partie sauvegardée",
+    "games": "{n} parties en cours",
+    "choose": "Quelle partie reprendre ?",
+    "looks": "Cosmétiques",
+    "options": "Options",
+    "quit": "Quitter",
+    "back": "Écran titre",
+    "sure": "Recommencer l'aventure ?",
+    "sureText": "La partie « {name} », {detail}, sera effacée. Tes cosmétiques restent.",
+    "keep": "Garder ma partie",
+    "erase": "Effacer et recommencer",
+    "fullOn": "Quitter le plein écran",
+    "fullOff": "Plein écran",
+    "bye": "À bientôt",
+    "byeText": "Ta partie est sauvegardée. Tu peux fermer cet onglet.",
+    "stay": "Revenir au menu"
+  },
+  "looks": {
+    "title": "Cosmétiques",
+    "open": "Cosmétiques",
+    "hint": "Tout est pour le style : rien ici ne change ta force. Tes trouvailles servent dans toutes tes parties.",
+    "outfits": "Tenues",
+    "weapons": "Armes",
+    "unknown": "Pas encore trouvé",
+    "locked": "Verrouillé",
+    "wear": "Porter",
+    "worn": "Équipé",
+    "plain": "Arme d'origine",
+    "old": "Les tenues vont au Sans-Don. Tes autres héros gardent leurs habits, mais profitent des apparences d'armes.",
+    "plainText": {
+      "briselame": "La lame que tu trouves, telle que tu la trouves.",
+      "faucheuse": "Un manche, une lame, et beaucoup d'ombre.",
+      "tisse_vent": "Du bois souple et une bonne corde.",
+      "encriere": "Une plume qui n'a jamais eu peur d'une tache."
+    },
+    "types": {
+      "briselame": "Lames",
+      "faucheuse": "Faux",
+      "tisse_vent": "Arcs",
+      "encriere": "Plumes"
+    },
+    "gainedOutfit": "Nouvelle tenue",
+    "gainedWeapon": "Nouvelle apparence d'arme",
+    "how": "À essayer dans « Cosmétiques », depuis le menu pause",
+    "rewardOutfit": "Une tenue : {name}",
+    "rewardWeapon": "Une apparence d'arme : {name}",
+    "list": {
+      "sweat": {
+        "name": "Sweat de chez toi",
+        "text": "Une capuche, deux cordons et un sac à dos. Il sent encore un peu l'automne d'avant."
+      },
+      "cire": {
+        "name": "Ciré jaune",
+        "text": "Chez toi, il annonçait la pluie. Ici, il annonce surtout que tu arrives.",
+        "hint": "Prune cherche un ballon qui s'est envolé. Elle sait remercier."
+      },
+      "jardinier": {
+        "name": "Salopette du Potager",
+        "text": "Chapeau de paille et poche à graines. Les navets te prennent pour un collègue, et ils ont tort.",
+        "hint": "Anselme veut des excuses de ses légumes. Beaucoup d'excuses."
+      },
+      "pyjama": {
+        "name": "Pyjama à nuages",
+        "text": "Le bonnet penche du côté où l'on dort. Parfait pour affronter ce qui empêche de dormir.",
+        "hint": "Quelqu'un range son linge de nuit dans les coffres."
+      },
+      "carton": {
+        "name": "Fusée en carton",
+        "text": "Construite un mercredi, avec du ruban et beaucoup de sérieux. Elle a fini par voler, puisque tu es là.",
+        "hint": "Les élites gardent des souvenirs de chez toi, dont une fusée."
+      },
+      "rhubarbe": {
+        "name": "Pourpoint de Rhubarbe",
+        "text": "Les tiges de la reine du Potager, taillées à ta mesure. La couronne se croque, mais elle est acide.",
+        "hint": "La reine du Potager oublie parfois sa garde-robe en partant."
+      },
+      "taupin": {
+        "name": "Tenue de galerie",
+        "text": "Casque, lampe et bretelles dorées. Taupin y rangeait les Dons volés, et un sandwich.",
+        "hint": "Sous terre, un grand-duc accroche son casque à un clou."
+      },
+      "atchoum": {
+        "name": "Fourrure du yéti enrhumé",
+        "text": "Chaude, douce, et lavée trois fois. Le mouchoir est cousu dans la poche de devant.",
+        "hint": "Un yéti perd ses poils quand il éternue trop fort."
+      },
+      "odile": {
+        "name": "Costume du grand lac",
+        "text": "Des plumes de givre pour danser devant une salle vide. Odile y a brodé ses propres applaudissements.",
+        "hint": "Une danseuse ne salue qu'une fois, et laisse son costume."
+      },
+      "bernard": {
+        "name": "Chemise de vacances éternelles",
+        "text": "Des fleurs, des lunettes, et une coquille pour les affaires. Bernard en a douze, toutes pareilles.",
+        "hint": "Un vacancier fait ses valises quand on l'a assez secoué."
+      },
+      "maurice": {
+        "name": "Uniforme du maître-nageur",
+        "text": "Casquette, sifflet et bouée. On ne court pas au bord de l'eau, sauf quand on la porte.",
+        "hint": "Un maître-nageur rend son uniforme à qui le fait taire."
+      },
+      "feuilles": {
+        "name": "Manteau de feuilles mortes",
+        "text": "Chaque feuille est tombée un jour, puis elle est remontée. L'une d'elles t'a montré le chemin.",
+        "hint": "Un vacancier du Refuge garde un manteau d'automne. Il ne le donnera qu'à la toute fin de l'été."
+      },
+      "baguette": {
+        "name": "Baguette du matin",
+        "text": "Croustillante dehors, redoutable dedans. Barnabé en cuit une par jour, et il ne mange pas la tienne.",
+        "hint": "Un cuisinier cherche sa marmite. Il paie en pain."
+      },
+      "crayon": {
+        "name": "Crayon géant",
+        "text": "Bien taillé, il souligne chaque coup. La gomme au bout ne sert pas : ici, on ne se trompe pas.",
+        "hint": "Une fourniture d'école est tombée parmi les monstres. Les élites la trouvent jolie."
+      },
+      "tige": {
+        "name": "Tige royale",
+        "text": "Coupée dans le trône du Potager. Les feuilles sont toxiques, et la reine aussi.",
+        "hint": "Une reine vaincue lâche parfois son sceptre, qui pousse encore."
+      },
+      "balai": {
+        "name": "Balai de Céleste",
+        "text": "Elle s'en servait pour chasser les nuages. Il marche aussi sur tout le reste.",
+        "hint": "Une astronome du Refuge note chaque sortie sans chute. Au bout de deux, elle sort le grand ménage."
+      },
+      "croissant": {
+        "name": "Croissant de lune",
+        "text": "Un morceau de nuit tombé d'un coffre. Il éclaire un peu, et coupe beaucoup.",
+        "hint": "La lune a perdu un bout. Il est peut-être dans un coffre."
+      },
+      "palme": {
+        "name": "Palme du vacancier",
+        "text": "Bernard s'éventait avec. Une palme aussi grande fait surtout de l'ombre aux ennemis.",
+        "hint": "Un vacancier s'évente avec quelque chose de bien trop grand."
+      },
+      "cintre": {
+        "name": "Cintre à ressort",
+        "text": "Il a tenu ton manteau pendant des années. Tendu avec une ficelle, il tient tête à n'importe qui.",
+        "hint": "Les coffres sont des armoires comme les autres. On y trouve de quoi suspendre un manteau."
+      },
+      "givre": {
+        "name": "Arc de givre",
+        "text": "Taillé dans une stalactite que Joséphine gardait pour plus tard. Ne pas lécher.",
+        "hint": "Une alpiniste a perdu trois moufles. Elle offre quelque chose de très froid en échange."
+      },
+      "harpe": {
+        "name": "Harpe du lac",
+        "text": "Chaque flèche joue une note. Avec de l'entraînement, on dirait presque une berceuse.",
+        "hint": "L'orchestre d'une danseuse range ses instruments quand elle a fini."
+      },
+      "carotte": {
+        "name": "Carotte d'écriture",
+        "text": "Anselme jure qu'elle ne parle pas. Elle écrit très bien, avec un léger goût de soupe.",
+        "hint": "Anselme voit d'un mauvais œil les courges qui s'installent. Fais de la place."
+      },
+      "stylo": {
+        "name": "Stylo quatre couleurs",
+        "text": "Le trésor des salles de classe. Le vert ne marche plus, comme partout.",
+        "hint": "Un trésor de salle de classe roule quelque part, dans la poche d'un monstre ou d'une élite."
+      },
+      "sceptre": {
+        "name": "Lampe du grand-duc",
+        "text": "Taupin lisait la nuit, sous terre, au milieu de la journée. Elle éclaire tes plus belles lignes.",
+        "hint": "Un grand-duc souterrain ne lit jamais sans sa lampe."
+      }
+    }
+  },
+  "powers": {
+    "title": "Pouvoirs",
+    "unknown": "Pouvoir inconnu",
+    "start": "Aucun Don, un parapluie, et beaucoup de place libre.",
+    "count": "{n} sur {total}",
+    "majors": "Dons des souverains",
+    "majorsHint": "Un boss vaincu te cède son Don.",
+    "minors": "Petits pouvoirs",
+    "minorsHint": "Ils marchent tout seuls, avec tous les styles. Clique sur un pouvoir pour le viser avec tes étincelles.",
+    "skills": "Compétences : {name}",
+    "skillsHint": "Chaque style en apprend huit. Celles du boss sont offertes, les autres demandent des étincelles.",
+    "wear": "Prendre ce style",
+    "worn": "Style porté",
+    "fight": "Termine d'abord le combat",
+    "shared": "Pour tous les styles, à placer avec {skills}",
+    "learnt": "Acquis",
+    "cost": "{n} étincelles",
+    "aimed": "Visé : {n} sur {cost}",
+    "bar": "Étincelles · {name} {n} / {cost}",
+    "all": "Toutes les étincelles ont trouvé leur place",
+    "old": "Cette partie a déjà tous ses pouvoirs. Ils s'apprennent un à un dans l'aventure du Sans-Don.",
+    "lesson": "Nouveau pouvoir",
+    "lessonSkill": "Nouvelle compétence",
+    "slot": "Touche {key}",
+    "noSlot": "À placer avec {key}",
+    "award": "{boss} te cède son Don",
+    "style": "Style de combat",
+    "gift": "Pouvoir pour tous les styles",
+    "first": "Tes premières compétences",
+    "take": "Prendre ce style",
+    "keep": "Garder le mien",
+    "go": "En avant",
+    "later": "Tu peux changer de style hors combat, avec {powers}.",
+    "styles": {
+      "briselame": [
+        "Style de la Briselame",
+        "Au corps à corps, à la grande épée. Frappe pour remplir ta jauge : pleine, elle paie tes plus gros coups."
+      ],
+      "faucheuse": [
+        "Style de la Faucheuse",
+        "À mi-distance, à la faux. Le bout de la lame pose des ombres sur les ennemis. Ramène-les, puis récolte tout d'un coup."
+      ],
+      "tisse_vent": [
+        "Style de la Tisse-Vent",
+        "De loin, à l'arc. Reste en mouvement pour remplir ta jauge, pose des pièges et garde tes distances."
+      ],
+      "encriere": [
+        "Style de l'Encrière",
+        "De loin, à la plume. Pose runes et flaques côte à côte : quand l'une éclate, elle entraîne l'autre."
+      ]
+    },
+    "hints": {
+      "rhubarbe": "La reine du Potager se bat de près et fonce tête baissée. Ça s'apprend.",
+      "taupin": "Sous terre, un grand-duc cache des Dons volés. L'un d'eux n'aime que l'ombre.",
+      "atchoum": "Un yéti enrhumé souffle plus loin que n'importe quelle flèche.",
+      "odile": "Une danseuse écrit sur la glace. D'autres écrivent à l'encre.",
+      "bernard": "Un vacancier ne sort jamais de sa coquille. Il y a sûrement une bonne raison.",
+      "maurice": "Un maître-nageur fait taire toute une plage d'un seul souffle."
+    },
+    "small": {
+      "riposte": [
+        "Riposte",
+        "Attaque juste après une roulade : ton coup part en cercle et repousse tout autour de toi."
+      ],
+      "quilles": [
+        "Jeu de Quilles",
+        "Un coup lourd envoie un ennemi dans les autres, et tout le monde tombe."
+      ],
+      "foulee": [
+        "Dans la Foulée",
+        "Chaque ennemi vaincu te rend ta roulade aussitôt."
+      ],
+      "renvoi": [
+        "Retour à l'Envoyeur",
+        "Attaque au moment où un tir t'atteint : il repart vers ton curseur."
+      ],
+      "reflexe": [
+        "Dernière Seconde",
+        "Roule à travers un coup : le temps ralentit pour tout le monde, sauf pour toi."
+      ],
+      "pas_encore": [
+        "Pas Encore",
+        "Une fois par zone, le coup de trop te laisse debout et repousse tout le monde."
+      ]
+    }
+  }
+}

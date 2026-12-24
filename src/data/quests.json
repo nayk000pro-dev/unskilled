@@ -1,0 +1,65 @@
+{
+  "active": 3,
+  "folk": {
+    "margote": [
+      {"goal": "find", "what": "poule", "count": 1, "cost": {"epluchure": 8}, "seeds": 2, "adds": "poule"},
+      {"goal": "kill", "what": "escargot", "count": 10, "cost": {"epluchure": 10}, "seeds": 3, "adds": "poule"},
+      {"goal": "find", "what": "poussin", "count": 3, "cost": {"seve": 3}, "seeds": 3, "adds": "poussin", "gift": {"stat": "life", "value": 12}}
+    ],
+    "anselme": [
+      {"goal": "kill", "what": "navet", "count": 40, "cost": {"epluchure": 12}, "seeds": 2},
+      {"goal": "kill", "what": "courge", "count": 8, "cost": {"seve": 2}, "seeds": 2, "gem": true},
+      {"goal": "boss", "count": 1, "cost": {"seve": 4}, "seeds": 4, "adds": "potager", "gift": {"stat": "armour", "value": 15}}
+    ],
+    "prune": [
+      {"goal": "find", "what": "ballon", "count": 1, "cost": {"epluchure": 8}, "seeds": 3, "adds": "ballon"},
+      {"goal": "kill", "what": "luciole", "count": 6, "cost": {"seve": 2}, "seeds": 2, "adds": "lampe"},
+      {"goal": "find", "what": "chat", "count": 1, "cost": {"seve": 3}, "seeds": 3, "adds": "chat", "gift": {"stat": "moveSpeed", "value": 0.03}}
+    ],
+    "gedeon": [
+      {"goal": "find", "what": "brouette", "count": 1, "cost": {"epluchure": 12}, "seeds": 2, "adds": "brouette"},
+      {"goal": "chest", "count": 3, "cost": {"seve": 4}, "seeds": 2},
+      {"goal": "elite", "count": 8, "cost": {"noyau": 1}, "seeds": 3, "gift": {"stat": "lifeOnKill", "value": 1}}
+    ],
+    "celeste": [
+      {"goal": "clean", "count": 2, "cost": {"epluchure": 10}, "seeds": 4},
+      {"goal": "kill", "what": "epouvantail", "count": 6, "cost": {"seve": 4}, "seeds": 2, "gem": true},
+      {"goal": "find", "what": "etoile", "count": 3, "cost": {"seve": 4}, "seeds": 3, "adds": "etoile", "gift": {"stat": "manaRegen", "value": 0.6}}
+    ],
+    "barnabe": [
+      {"goal": "find", "what": "marmite", "count": 1, "cost": {"epluchure": 12}, "seeds": 2, "adds": "marmite"},
+      {"goal": "kill", "what": "congere", "count": 6, "level": 2, "cost": {"seve": 3}, "seeds": 2, "gem": true},
+      {"goal": "elite", "count": 10, "cost": {"noyau": 1}, "seeds": 3, "gift": {"stat": "allResist", "value": 0.04}}
+    ],
+    "josephine": [
+      {"goal": "find", "what": "luge", "count": 1, "region": "neiges", "cost": {"epluchure": 14, "seve": 3}, "seeds": 3, "adds": "luge"},
+      {"goal": "kill", "what": "pingouin", "count": 12, "region": "neiges", "cost": {"seve": 4}, "seeds": 3, "adds": "pingouin"},
+      {"goal": "find", "what": "moufle", "count": 3, "region": "neiges", "cost": {"seve": 4}, "seeds": 3, "gem": true, "adds": "moufles"},
+      {"goal": "kill", "what": "bonhomme", "count": 6, "region": "neiges", "cost": {"seve": 5}, "seeds": 3, "adds": "bonhomme"},
+      {"goal": "boss", "what": "atchoum", "count": 1, "region": "neiges", "cost": {"seve": 4, "noyau": 1}, "seeds": 5, "adds": "foyer", "gift": {"stat": "attackSpeed", "value": 0.04}}
+    ],
+    "marcel": [
+      {"goal": "find", "what": "tong", "count": 1, "region": "plage", "cost": {"epluchure": 16, "seve": 4}, "seeds": 3, "adds": "transat"},
+      {"goal": "kill", "what": "crabe", "count": 40, "region": "plage", "cost": {"seve": 5}, "seeds": 3, "adds": "crabe"},
+      {"goal": "find", "what": "coquillage", "count": 3, "region": "plage", "cost": {"seve": 5}, "seeds": 3, "gem": true, "adds": "coquillages"},
+      {"goal": "kill", "what": "chateau", "count": 5, "region": "plage", "cost": {"seve": 6}, "seeds": 3, "adds": "chateau"},
+      {"goal": "boss", "what": "maurice", "count": 1, "region": "plage", "cost": {"seve": 5, "noyau": 1}, "seeds": 5, "adds": "piscine", "gift": {"stat": "cooldown", "value": 0.04}}
+    ]
+  },
+  "visitors": {"josephine": "neiges", "marcel": "plage"},
+  "favours": [
+    {"goal": "kill", "what": "navet", "count": 30},
+    {"goal": "elite", "count": 4},
+    {"goal": "kill", "what": "courge", "count": 5},
+    {"goal": "chest", "count": 1},
+    {"goal": "kill", "what": "escargot", "count": 8},
+    {"goal": "clean", "count": 1},
+    {"goal": "kill", "what": "renard", "count": 8, "region": "neiges"},
+    {"goal": "kill", "what": "marmotte", "count": 6, "region": "neiges"},
+    {"goal": "kill", "what": "boule", "count": 40, "region": "neiges"},
+    {"goal": "kill", "what": "meduse", "count": 8, "region": "plage"},
+    {"goal": "kill", "what": "noix", "count": 10, "region": "plage"},
+    {"goal": "kill", "what": "mouette", "count": 6, "region": "plage"}
+  ],
+  "favour": {"cost": {"epluchure": 8, "seve": 2}, "seeds": 2}
+}

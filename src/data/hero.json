@@ -1,0 +1,19 @@
+{
+  "id": "briselame",
+  "radius": 16,
+  "speed": 190,
+  "life": 100,
+  "mana": 60,
+  "armour": 30,
+  "critChance": 0.08,
+  "critMultiplier": 1.6,
+  "furyMax": 100,
+  "furyDecayPerSecond": 6,
+  "roll": {"duration": 0.45, "invulnerable": 0.25, "cooldown": 0.8, "distance": 150},
+  "flasks": {"maxCharges": 30, "cost": 10, "chargePerKill": 3, "lifeRatio": 0.4, "manaRatio": 0.5},
+  "baseDamage": 10,
+  "furyDamage": 0.2,
+  "manaRegen": 2.5,
+  "loadout": ["taillade", "fendoir", "ruade", "toupie", "enclume", "gueulante"],
+  "progress": {"maxLevel": 40, "xpBase": 130, "xpPower": 1.35, "xpPerZoneLevel": 0.25, "life": 4, "mana": 1.5, "sockets": 2}
+}

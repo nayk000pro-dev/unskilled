@@ -1,0 +1,29 @@
+{
+  "hero": {"id": "aventurier", "radius": 16, "speed": 200, "life": 105, "mana": 60, "armour": 26, "critChance": 0.08, "critMultiplier": 1.6, "furyMax": 100, "furyDecayPerSecond": 100, "roll": {"duration": 0.45, "invulnerable": 0.25, "cooldown": 0.8, "distance": 150}, "flasks": {"maxCharges": 30, "cost": 10, "chargePerKill": 3, "lifeRatio": 0.4, "manaRatio": 0.5}, "baseDamage": 10, "furyDamage": 0, "manaRegen": 2.5, "loadout": ["coup", "", "", "", "", ""], "progress": {"maxLevel": 40, "xpBase": 130, "xpPower": 1.35, "xpPerZoneLevel": 0.25, "life": 4, "mana": 1.5, "renown": {"damage": 0.03, "life": 6, "xp": 0.04}, "sockets": 2}, "skills": ["coup"], "furyMoving": 0},
+  "kin": "briselame",
+  "sparks": {"enemy": 1, "elite": 8},
+  "majors": [
+    {"boss": "rhubarbe", "style": "briselame", "gift": ["taillade", "fendoir", "ruade"]},
+    {"boss": "taupin", "style": "faucheuse", "gift": ["fauchage", "faux_volante", "main_ombre", "recolte"]},
+    {"boss": "atchoum", "style": "tisse_vent", "gift": ["tir_vif", "volee", "piege", "pas_de_brise"]},
+    {"boss": "odile", "style": "encriere", "gift": ["trait_plume", "rune", "flaque", "gribouillis"]},
+    {"boss": "bernard", "skill": "carapace"},
+    {"boss": "maurice", "skill": "sifflet"}
+  ],
+  "skillCost": {"first": 45, "step": 12},
+  "minors": [
+    {"id": "riposte", "cost": 16},
+    {"id": "quilles", "cost": 50},
+    {"id": "foulee", "cost": 85},
+    {"id": "renvoi", "cost": 95},
+    {"id": "reflexe", "cost": 110},
+    {"id": "pas_encore", "cost": 130}
+  ],
+  "tuning": {
+    "riposte": {"window": 0.9, "radius": 118, "damage": 26, "knockback": 300, "stagger": 1.1},
+    "quilles": {"seconds": 0.4, "damage": 20, "knockback": 170, "stagger": 0.7},
+    "renvoi": {"reach": 105, "window": 0.24, "rest": 1.6, "damage": 46, "speed": 620},
+    "reflexe": {"seconds": 1.8, "slow": 0.35, "rest": 7},
+    "pas_encore": {"life": 0.35, "invulnerable": 1.4, "radius": 190, "damage": 40}
+  }
+}

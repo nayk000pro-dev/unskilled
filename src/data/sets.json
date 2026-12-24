@@ -1,0 +1,64 @@
+{
+  "eclosion": {
+    "two": [{"stat": "life", "value": 20}, {"stat": "increasedDamage", "value": 0.15}],
+    "four": "bloom",
+    "pieces": {
+      "couronne_eclosion": {"base": "chapeau_paille", "mods": [{"stat": "life", "min": 14, "max": 24}, {"stat": "manaRegen", "min": 0.6, "max": 1.2}]},
+      "corset_eclosion": {"base": "plastron_ecorce", "mods": [{"stat": "life", "min": 14, "max": 24}, {"stat": "lifeRegen", "min": 0.8, "max": 1.6}]},
+      "gants_eclosion": {"base": "gants_jardin", "mods": [{"stat": "addedDamage", "min": 2, "max": 4}, {"stat": "attackSpeed", "min": 0.05, "max": 0.1}]},
+      "bottes_eclosion": {"base": "sabots", "mods": [{"stat": "moveSpeed", "min": 0.05, "max": 0.09}, {"stat": "cooldown", "min": 0.06, "max": 0.12}]}
+    }
+  },
+  "plein_soleil": {
+    "two": [{"stat": "barrier", "value": 20}, {"stat": "eliteDamage", "value": 0.15}],
+    "four": "zenith",
+    "pieces": {
+      "canotier_soleil": {"base": "marmite", "mods": [{"stat": "life", "min": 12, "max": 20}, {"stat": "fireResist", "min": 0.12, "max": 0.2}]},
+      "chemise_soleil": {"base": "plastron_ecorce", "mods": [{"stat": "barrier", "min": 12, "max": 20}, {"stat": "fireResist", "min": 0.12, "max": 0.2}]},
+      "ceinture_soleil": {"base": "ceinturon", "mods": [{"stat": "increasedDamage", "min": 0.1, "max": 0.18}, {"stat": "flaskPower", "min": 0.15, "max": 0.25}]},
+      "collier_soleil": {"base": "medaillon", "mods": [{"stat": "critMultiplier", "min": 0.15, "max": 0.28}, {"stat": "momentum", "min": 0.15, "max": 0.25}]}
+    }
+  },
+  "moisson": {
+    "two": [{"stat": "critChance", "value": 0.12}, {"stat": "bleed", "value": 0.3}],
+    "four": "harvest",
+    "pieces": {
+      "chapeau_moisson": {"base": "chapeau_paille", "mods": [{"stat": "critMultiplier", "min": 0.12, "max": 0.24}, {"stat": "life", "min": 12, "max": 20}]},
+      "mitaines_moisson": {"base": "gants_jardin", "mods": [{"stat": "critChance", "min": 0.03, "max": 0.06}, {"stat": "attackSpeed", "min": 0.04, "max": 0.08}]},
+      "corde_moisson": {"base": "ceinturon", "mods": [{"stat": "execute", "min": 0.15, "max": 0.25}, {"stat": "lifeOnKill", "min": 2, "max": 3}]},
+      "grelot_moisson": {"base": "medaillon", "mods": [{"stat": "critChance", "min": 0.03, "max": 0.06}, {"stat": "find", "min": 0.08, "max": 0.14}]}
+    }
+  },
+  "long_hiver": {
+    "two": [{"stat": "cold", "value": 0.1}, {"stat": "armour", "value": 25}],
+    "four": "ice",
+    "pieces": {
+      "moufles_hiver": {"base": "gantelets", "mods": [{"stat": "cold", "min": 0.06, "max": 0.12}, {"stat": "armour", "min": 14, "max": 24}]},
+      "bottes_hiver": {"base": "bottes_boue", "mods": [{"stat": "rollCooldown", "min": 0.12, "max": 0.2}, {"stat": "coldResist", "min": 0.12, "max": 0.2}]},
+      "anneau_flocon": {"base": "anneau_saphir", "mods": [{"stat": "ailment", "min": 0.15, "max": 0.28}, {"stat": "addedDamage", "min": 2, "max": 4}]},
+      "anneau_glacon": {"base": "anneau_saphir", "mods": [{"stat": "rupture", "min": 0.15, "max": 0.28}, {"stat": "life", "min": 12, "max": 20}]}
+    }
+  },
+  "gros_rhume": {
+    "from": "neiges",
+    "two": [{"stat": "life", "value": 25}, {"stat": "area", "value": 0.12}],
+    "four": "sneeze",
+    "pieces": {
+      "bonnet_rhume": {"base": "chapeau_paille", "mods": [{"stat": "life", "min": 14, "max": 24}, {"stat": "coldResist", "min": 0.12, "max": 0.2}]},
+      "robe_rhume": {"base": "plastron_ecorce", "mods": [{"stat": "life", "min": 14, "max": 24}, {"stat": "poisonResist", "min": 0.12, "max": 0.2}]},
+      "mouchoir_rhume": {"base": "ceinturon", "mods": [{"stat": "increasedDamage", "min": 0.1, "max": 0.18}, {"stat": "lifeRegen", "min": 0.8, "max": 1.6}]},
+      "echarpe_rhume": {"base": "medaillon", "mods": [{"stat": "cold", "min": 0.06, "max": 0.12}, {"stat": "cooldown", "min": 0.06, "max": 0.12}]}
+    }
+  },
+  "vacances": {
+    "from": "plage",
+    "two": [{"stat": "life", "value": 20}, {"stat": "cooldown", "value": 0.12}],
+    "four": "tide",
+    "pieces": {
+      "lunettes_vacances": {"base": "chapeau_paille", "mods": [{"stat": "life", "min": 14, "max": 24}, {"stat": "critChance", "min": 0.03, "max": 0.06}]},
+      "chemise_vacances": {"base": "plastron_ecorce", "mods": [{"stat": "life", "min": 14, "max": 24}, {"stat": "fireResist", "min": 0.12, "max": 0.2}]},
+      "bouee_vacances": {"base": "ceinturon", "mods": [{"stat": "increasedDamage", "min": 0.1, "max": 0.18}, {"stat": "lifeRegen", "min": 0.8, "max": 1.6}]},
+      "collier_vacances": {"base": "medaillon", "mods": [{"stat": "cooldown", "min": 0.06, "max": 0.12}, {"stat": "manaRegen", "min": 0.6, "max": 1.2}]}
+    }
+  }
+}

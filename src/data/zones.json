@@ -1,0 +1,49 @@
+{
+  "potager": {
+    "zonesPerBoss": 3,
+    "main": 6,
+    "side": 3,
+    "levelLife": 0.32,
+    "levelDamage": 0.16,
+    "eliteChance": 0.22,
+    "heights": {"from": 5, "life": 0.03, "steep": 0.0035, "damage": 0.03, "speed": 0.015, "speedMax": 0.25, "haste": 0.025, "hasteMax": 0.4, "elite": 0.012, "eliteMax": 0.42, "pair": 0.05, "pairFrom": 9, "pairMax": 0.6, "crowd": [8, 14, 20], "luck": 0.04, "luckMax": 2, "far": {"from": 24, "life": 0.06, "damage": 0.07}},
+    "chestItems": 3,
+    "packs": [
+      {"weight": 4, "monsters": ["navet", "navet", "navet", "navet", "navet", "navet", "navet"]},
+      {"weight": 3, "monsters": ["navet", "navet", "navet", "navet", "navet", "escargot", "escargot"]},
+      {"weight": 3, "monsters": ["courge", "courge", "navet", "navet", "navet", "navet"]},
+      {"weight": 2, "monsters": ["epouvantail", "navet", "navet", "navet", "navet", "luciole"]},
+      {"weight": 2, "monsters": ["escargot", "escargot", "escargot", "luciole", "navet", "navet", "navet"]},
+      {"weight": 2, "monsters": ["epouvantail", "courge", "escargot", "navet", "navet", "navet"]},
+      {"weight": 2, "level": 2, "monsters": ["vesse", "vesse", "navet", "navet", "navet", "navet"]},
+      {"weight": 2, "level": 2, "monsters": ["congere", "congere", "navet", "navet", "navet", "navet"]},
+      {"weight": 2, "level": 3, "monsters": ["pissenlit", "pissenlit", "courge", "navet", "navet", "navet"]},
+      {"weight": 2, "level": 4, "monsters": ["epouvantail", "vesse", "pissenlit", "congere", "navet", "navet"]}
+    ],
+    "guards": ["epouvantail", "navet", "navet", "navet", "courge", "luciole"]
+  },
+  "neiges": {
+    "zonesPerBoss": 3,
+    "main": 6,
+    "side": 3,
+    "levelLife": 0.32,
+    "levelDamage": 0.16,
+    "eliteChance": 0.22,
+    "heights": {"from": 5, "life": 0.03, "steep": 0.0035, "damage": 0.03, "speed": 0.015, "speedMax": 0.25, "haste": 0.025, "hasteMax": 0.4, "elite": 0.012, "eliteMax": 0.42, "pair": 0.05, "pairFrom": 9, "pairMax": 0.6, "crowd": [8, 14, 20], "luck": 0.04, "luckMax": 2, "far": {"from": 24, "life": 0.06, "damage": 0.07}},
+    "chestItems": 3,
+    "ice": {"rooms": 0.7, "min": 95, "max": 150},
+    "packs": [
+      {"weight": 4, "monsters": ["boule", "boule", "boule", "boule", "boule", "boule", "boule"]},
+      {"weight": 3, "monsters": ["renard", "renard", "boule", "boule", "boule", "boule", "boule"]},
+      {"weight": 3, "monsters": ["pingouin", "pingouin", "boule", "boule", "boule", "boule"]},
+      {"weight": 3, "monsters": ["pingouin", "pingouin", "pingouin", "pingouin", "thermos"]},
+      {"weight": 2, "monsters": ["bonhomme", "boule", "boule", "boule", "thermos"]},
+      {"weight": 3, "monsters": ["marmotte", "marmotte", "boule", "boule", "boule", "boule"]},
+      {"weight": 2, "monsters": ["bonhomme", "marmotte", "congere", "boule", "boule", "boule"]},
+      {"weight": 2, "monsters": ["marmotte", "renard", "pingouin", "pingouin", "thermos", "boule", "boule"]},
+      {"weight": 2, "monsters": ["bonhomme", "pingouin", "pingouin", "renard", "boule", "boule"]}
+    ],
+    "guards": ["bonhomme", "boule", "boule", "boule", "pingouin", "thermos"]
+  },
+  "plage": {"zonesPerBoss": 3, "main": 6, "side": 3, "levelLife": 0.32, "levelDamage": 0.16, "eliteChance": 0.22, "heights": {"from": 5, "life": 0.03, "steep": 0.0035, "damage": 0.03, "speed": 0.015, "speedMax": 0.25, "haste": 0.025, "hasteMax": 0.4, "elite": 0.012, "eliteMax": 0.42, "pair": 0.05, "pairFrom": 9, "pairMax": 0.6, "crowd": [8, 14, 20], "luck": 0.04, "luckMax": 2, "far": {"from": 24, "life": 0.06, "damage": 0.07}}, "chestItems": 3, "sun": {"fill": 24, "cool": 1.5, "burn": 0.02, "floor": 0.35, "rooms": 0.9, "min": 100, "max": 125}, "packs": [{"weight": 4, "monsters": ["crabe", "crabe", "crabe", "crabe", "crabe", "crabe", "crabe"]}, {"weight": 3, "monsters": ["meduse", "meduse", "crabe", "crabe", "crabe", "crabe", "crabe"]}, {"weight": 3, "monsters": ["noix", "noix", "crabe", "crabe", "crabe", "crabe"]}, {"weight": 3, "monsters": ["mouette", "mouette", "crabe", "crabe", "crabe", "crabe"]}, {"weight": 3, "monsters": ["chateau", "crabe", "crabe", "crabe", "cornet"]}, {"weight": 2, "monsters": ["bouee", "crabe", "crabe", "crabe", "cornet"]}, {"weight": 3, "monsters": ["barbecue", "barbecue", "noix", "crabe", "crabe", "crabe"]}, {"weight": 2, "monsters": ["bouee", "mouette", "barbecue", "crabe", "crabe", "crabe"]}, {"weight": 2, "monsters": ["chateau", "meduse", "noix", "crabe", "crabe"]}, {"weight": 2, "monsters": ["noix", "noix", "mouette", "cornet", "crabe", "crabe"]}, {"weight": 2, "monsters": ["bouee", "noix", "noix", "meduse", "crabe", "crabe"]}], "guards": ["bouee", "chateau", "crabe", "crabe", "noix", "cornet"]}
+}

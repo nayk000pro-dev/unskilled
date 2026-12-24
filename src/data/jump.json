@@ -1,0 +1,5 @@
+{
+  "hero": {"time": 0.42, "height": 52, "reach": 185, "ahead": 76, "tolerance": 30, "rest": 0.16, "rock": 34},
+  "enemies": {"time": 0.55, "height": 46, "reach": 190, "ahead": 14, "tolerance": 30, "rest": 1.2, "rock": 0, "sight": 460, "calm": 0.35},
+  "fences": {"rooms": 0.8, "tries": 60, "most": 2, "short": 2, "long": 5, "clear": 80}
+}

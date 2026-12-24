@@ -1,0 +1,40 @@
+{
+  "costs": {
+    "forge": [{"epluchure": 8}, {"epluchure": 18, "seve": 4}, {"epluchure": 30, "seve": 8, "noyau": 1}],
+    "jardin": [{"epluchure": 8}, {"epluchure": 18, "seve": 4}, {"epluchure": 30, "seve": 8, "noyau": 1}],
+    "tour": [{"epluchure": 6}, {"epluchure": 18, "seve": 4}, {"epluchure": 30, "seve": 8, "noyau": 1}]
+  },
+  "stock": [[], ["magic", "magic", "rare"], ["magic", "rare", "rare", "rare"], ["rare", "rare", "rare", "special"]],
+  "prices": {"normal": {"epluchure": 2}, "magic": {"epluchure": 6}, "rare": {"epluchure": 12, "seve": 3}, "set": {"seve": 8, "noyau": 1}, "unique": {"seve": 8, "noyau": 1}},
+  "brewPrice": {"epluchure": 3},
+  "brewSlots": [0, 1, 1, 2],
+  "flaskCharges": [0, 0, 10, 10],
+  "brews": {
+    "soupe": {"level": 1, "stat": "life", "value": 15, "perLevel": 1.5},
+    "tisane": {"level": 1, "stat": "increasedDamage", "value": 0.12, "perLevel": 0},
+    "sirop": {"level": 1, "stat": "moveSpeed", "value": 0.08, "perLevel": 0},
+    "bouillon": {"level": 2, "stat": "allResist", "value": 0.15, "perLevel": 0},
+    "infusion": {"level": 2, "stat": "manaRegen", "value": 1.5, "perLevel": 0.08}
+  },
+  "risk": {"eliteChance": 0.6, "modifiers": 2, "eliteItems": 1, "chestItems": 2},
+  "life": {"start": 3, "first": 7, "every": [12, 20], "thief": {"epluchure": 2}},
+  "map": [
+    "#################",
+    "####.........####",
+    "###...........###",
+    "##...F.....T...##",
+    "#........v......#",
+    "#..v............#",
+    "#.............I.#",
+    "#....v..........#",
+    "#.......W...v...#",
+    "#...............#",
+    "#...............#",
+    "#..J.....S......#",
+    "#......v....X...#",
+    "##.......P.....##",
+    "###....v......###",
+    "####.........####",
+    "#################"
+  ]
+}

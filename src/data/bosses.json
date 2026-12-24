@@ -1,0 +1,102 @@
+{
+  "rhubarbe": {
+    "radius": 46,
+    "life": 5000,
+    "armour": 45,
+    "speed": 78,
+    "weight": 30,
+    "xp": 700,
+    "ruptureShare": 0.16,
+    "transition": 2.4,
+    "attacks": {
+      "gifle": {"kind": "slam", "type": "physical", "damage": 32, "telegraph": 0.95, "recover": 0.7, "radius": 135, "offset": 70},
+      "graines": {"kind": "fan", "type": "physical", "damage": 18, "telegraph": 0.9, "recover": 0.8, "count": 7, "spread": 1.9, "speed": 300, "range": 640, "radius": 12},
+      "ruee": {"kind": "charge", "type": "physical", "damage": 30, "telegraph": 0.9, "recover": 0.5, "length": 700, "width": 96, "speed": 720, "repeat": 2, "crashStagger": 2},
+      "pluie": {"kind": "rain", "type": "physical", "damage": 24, "telegraph": 1.0, "recover": 0.9, "count": 9, "radius": 74, "interval": 0.22, "spread": 300},
+      "couronne": {"kind": "crown", "type": "physical", "damage": 30, "telegraph": 1.15, "recover": 0.9, "inner": 165, "outer": 430, "gap": 0.95},
+      "appel": {"kind": "summon", "telegraph": 0.8, "recover": 0.6, "monsters": ["navet", "navet", "navet"], "limit": 5}
+    },
+    "phases": [
+      {"until": 0.66, "pause": 0.75, "pattern": ["gifle", "graines", "gifle", "gifle", "graines"]},
+      {"until": 0.33, "pause": 0.6, "pattern": ["ruee", "graines", "gifle", "appel", "ruee", "pluie"]},
+      {"until": 0, "pause": 0.45, "pattern": ["couronne", "ruee", "pluie", "gifle", "couronne", "graines", "appel"]}
+    ]
+  },
+  "taupin": {
+    "radius": 42,
+    "life": 4300,
+    "armour": 30,
+    "speed": 96,
+    "weight": 30,
+    "xp": 760,
+    "ruptureShare": 0.16,
+    "transition": 2.4,
+    "attacks": {
+      "pelle": {"kind": "slam", "type": "physical", "damage": 30, "telegraph": 0.8, "recover": 0.6, "radius": 115, "offset": 80},
+      "mottes": {"kind": "fan", "type": "physical", "damage": 17, "telegraph": 1, "recover": 0.7, "count": 9, "spread": 5.585, "speed": 290, "range": 620, "radius": 13},
+      "galerie": {"kind": "burrow", "type": "physical", "damage": 32, "telegraph": 0.7, "recover": 1, "speed": 430, "travel": 1.5, "rise": 0.95, "radius": 125, "repeat": 1, "crashStagger": 2.4},
+      "taupiniere": {"kind": "burrow", "type": "physical", "damage": 30, "telegraph": 0.7, "recover": 1.2, "speed": 470, "travel": 1.2, "rise": 0.85, "radius": 120, "repeat": 3, "crashStagger": 2.4},
+      "faille": {"kind": "rift", "type": "physical", "damage": 24, "telegraph": 0.95, "recover": 0.9, "arms": 3, "spread": 1.1, "length": 560, "step": 78, "radius": 50, "interval": 0.09},
+      "etoile": {"kind": "rift", "type": "physical", "damage": 26, "telegraph": 1.05, "recover": 1, "arms": 7, "spread": 5.386, "length": 560, "step": 78, "radius": 50, "interval": 0.07},
+      "eboulement": {"kind": "shelter", "type": "physical", "damage": 34, "telegraph": 1.7, "recover": 0.6, "inner": 95, "outer": 560, "distance": 190, "count": 1},
+      "effondrement": {"kind": "shelter", "type": "physical", "damage": 32, "telegraph": 1.5, "recover": 0.7, "inner": 90, "outer": 560, "distance": 180, "count": 2},
+      "equipe": {"kind": "summon", "telegraph": 0.8, "recover": 0.6, "monsters": ["navet", "navet", "escargot"], "limit": 5}
+    },
+    "phases": [
+      {"until": 0.66, "pause": 0.75, "pattern": ["pelle", "galerie", "pelle", "mottes", "galerie"]},
+      {"until": 0.33, "pause": 0.6, "pattern": ["galerie", "faille", "pelle", "eboulement", "equipe", "galerie", "mottes"]},
+      {"until": 0, "pause": 0.45, "pattern": ["taupiniere", "etoile", "effondrement", "pelle", "mottes", "taupiniere", "equipe", "faille"]}
+    ]
+  },
+  "atchoum": {
+    "radius": 46,
+    "life": 4700,
+    "armour": 40,
+    "speed": 84,
+    "weight": 30,
+    "xp": 820,
+    "ruptureShare": 0.16,
+    "transition": 2.4,
+    "attacks": {
+      "baffe": {"kind": "slam", "type": "physical", "damage": 31, "telegraph": 0.9, "recover": 0.65, "radius": 128, "offset": 74},
+      "postillons": {"kind": "fan", "type": "poison", "damage": 15, "telegraph": 0.9, "recover": 0.8, "count": 7, "spread": 1.5, "speed": 310, "range": 620, "radius": 13},
+      "congeres": {"kind": "rain", "type": "cold", "damage": 21, "telegraph": 1.05, "recover": 0.9, "count": 9, "radius": 76, "interval": 0.2, "spread": 300},
+      "frissons": {"kind": "rift", "type": "cold", "damage": 23, "telegraph": 1.0, "recover": 0.9, "arms": 5, "spread": 5.027, "length": 560, "step": 78, "radius": 50, "interval": 0.08},
+      "eternuement": {"kind": "sneeze", "type": "cold", "damage": 38, "telegraph": 2.4, "recover": 0.8, "radius": 700, "dazed": 1.6},
+      "grelottement": {"kind": "crown", "type": "cold", "damage": 28, "telegraph": 1.15, "recover": 0.9, "inner": 165, "outer": 430, "gap": 0.95},
+      "boules": {"kind": "summon", "telegraph": 0.8, "recover": 0.6, "monsters": ["boule", "boule", "boule"], "limit": 5}
+    },
+    "phases": [
+      {"until": 0.66, "pause": 0.75, "pattern": ["baffe", "postillons", "eternuement", "baffe", "congeres"]},
+      {"until": 0.33, "pause": 0.6, "pattern": ["frissons", "baffe", "eternuement", "boules", "congeres", "baffe", "postillons"]},
+      {"until": 0, "pause": 0.45, "pattern": ["grelottement", "eternuement", "frissons", "baffe", "congeres", "eternuement", "postillons", "boules"]}
+    ]
+  },
+  "odile": {
+    "radius": 40,
+    "life": 4600,
+    "armour": 30,
+    "speed": 104,
+    "weight": 30,
+    "xp": 900,
+    "ruptureShare": 0.16,
+    "transition": 2.4,
+    "attacks": {
+      "arabesque": {"kind": "slam", "type": "physical", "damage": 30, "telegraph": 0.8, "recover": 0.6, "radius": 122, "offset": 72},
+      "plumes": {"kind": "fan", "type": "physical", "damage": 16, "telegraph": 0.9, "recover": 0.7, "count": 6, "spread": 1.3, "speed": 330, "range": 640, "radius": 12},
+      "figure": {"kind": "skate", "type": "physical", "damage": 27, "telegraph": 1.15, "recover": 0.7, "legs": 3, "length": 520, "width": 92, "speed": 760, "crashStagger": 2.4},
+      "programme": {"kind": "skate", "type": "physical", "damage": 26, "telegraph": 1.35, "recover": 0.8, "legs": 5, "length": 540, "width": 92, "speed": 820, "crashStagger": 2.4},
+      "pirouette": {"kind": "spin", "type": "cold", "damage": 13, "telegraph": 1, "recover": 0.4, "arms": 3, "turn": 0.16, "duration": 3, "every": 0.17, "speed": 230, "range": 620, "radius": 12, "dizzy": 1.5, "flip": false},
+      "triple_axel": {"kind": "spin", "type": "cold", "damage": 13, "telegraph": 1, "recover": 0.4, "arms": 4, "turn": 0.15, "duration": 4, "every": 0.18, "speed": 235, "range": 620, "radius": 12, "dizzy": 1.7, "flip": true},
+      "projecteur": {"kind": "spotlight", "type": "cold", "damage": 17, "telegraph": 1.7, "recover": 0.5, "inner": 125, "outer": 900, "distance": 180, "hold": 3.5, "every": 0.7, "speed": 80},
+      "admirateurs": {"kind": "summon", "telegraph": 0.8, "recover": 0.6, "monsters": ["pingouin", "pingouin"], "limit": 4}
+    },
+    "phases": [
+      {"until": 0.66, "pause": 0.75, "pattern": ["arabesque", "figure", "plumes", "arabesque", "pirouette", "figure"]},
+      {"until": 0.33, "pause": 0.6, "pattern": ["projecteur", "figure", "plumes", "arabesque", "admirateurs", "pirouette", "figure", "arabesque"]},
+      {"until": 0, "pause": 0.45, "pattern": ["programme", "projecteur", "arabesque", "triple_axel", "plumes", "programme", "admirateurs", "arabesque"]}
+    ]
+  },
+  "bernard": {"radius": 44, "life": 4500, "armour": 45, "speed": 88, "weight": 30, "xp": 1000, "ruptureShare": 0.16, "transition": 2.4, "attacks": {"pince": {"kind": "slam", "type": "physical", "damage": 31, "telegraph": 0.85, "recover": 0.65, "radius": 126, "offset": 74}, "sable": {"kind": "fan", "type": "physical", "damage": 15, "telegraph": 0.9, "recover": 0.7, "count": 7, "spread": 1.5, "speed": 320, "range": 620, "radius": 12}, "roulade": {"kind": "ricochet", "type": "physical", "damage": 28, "telegraph": 1.15, "recover": 0.7, "legs": 3, "length": 1100, "width": 98, "speed": 700, "crashStagger": 2.6}, "billard": {"kind": "ricochet", "type": "physical", "damage": 28, "telegraph": 1.35, "recover": 0.8, "legs": 5, "length": 1900, "width": 98, "speed": 760, "crashStagger": 2.8}, "petanque": {"kind": "rain", "type": "physical", "damage": 22, "telegraph": 1.05, "recover": 0.8, "count": 8, "radius": 74, "interval": 0.24, "spread": 290}, "canicule": {"kind": "blaze", "type": "fire", "damage": 40, "telegraph": 2.5, "recover": 0.6, "radius": 900, "dazed": 1.6}, "vagues": {"kind": "rift", "type": "cold", "damage": 22, "telegraph": 1.0, "recover": 0.9, "arms": 5, "spread": 5.027, "length": 560, "step": 78, "radius": 52, "interval": 0.09}, "plat": {"kind": "crown", "type": "physical", "damage": 28, "telegraph": 1.1, "recover": 0.9, "inner": 160, "outer": 420, "gap": 0.95}, "famille": {"kind": "summon", "telegraph": 0.8, "recover": 0.6, "monsters": ["crabe", "crabe", "crabe"], "limit": 5}}, "phases": [{"until": 0.66, "pause": 0.75, "shell": 0.5, "pattern": ["pince", "roulade", "sable", "pince", "canicule", "petanque"]}, {"until": 0.33, "pause": 0.6, "shell": 0.6, "pattern": ["canicule", "billard", "pince", "famille", "petanque", "sable", "pince", "vagues"]}, {"until": 0, "pause": 0.4, "pattern": ["plat", "pince", "canicule", "sable", "vagues", "pince", "petanque", "canicule", "famille"]}]},
+  "maurice": {"radius": 44, "life": 4700, "armour": 40, "speed": 92, "weight": 30, "xp": 1100, "ruptureShare": 0.16, "transition": 2.4, "attacks": {"palme": {"kind": "slam", "type": "physical", "damage": 31, "telegraph": 0.85, "recover": 0.65, "radius": 128, "offset": 76}, "bouee": {"kind": "boomerang", "type": "physical", "damage": 26, "telegraph": 0.95, "recover": 0.6, "count": 1, "spread": 0, "length": 560, "width": 84, "speed": 520, "tangled": 0}, "trois_bouees": {"kind": "boomerang", "type": "physical", "damage": 26, "telegraph": 1.1, "recover": 0.6, "count": 3, "spread": 1.5, "length": 560, "width": 84, "speed": 500, "tangled": 1.7}, "soleil": {"kind": "statue", "type": "physical", "damage": 36, "telegraph": 2.4, "recover": 0.6, "radius": 900, "hold": 1.3, "grace": 0.3, "dazed": 1.8}, "soleil_presse": {"kind": "statue", "type": "physical", "damage": 36, "telegraph": 1.5, "recover": 0.5, "radius": 900, "hold": 1.5, "grace": 0.3, "dazed": 1.8}, "bombe": {"kind": "burrow", "type": "cold", "damage": 32, "telegraph": 0.8, "recover": 0.8, "speed": 330, "travel": 1.4, "rise": 0.85, "radius": 118, "repeat": 1, "crashStagger": 2.6}, "bombes": {"kind": "burrow", "type": "cold", "damage": 32, "telegraph": 0.8, "recover": 0.8, "speed": 350, "travel": 1.2, "rise": 0.8, "radius": 118, "repeat": 3, "crashStagger": 2.8, "splash": {"damage": 14, "count": 8, "speed": 250, "range": 420, "radius": 12}}, "tourbillon": {"kind": "whirl", "type": "cold", "damage": 32, "telegraph": 2.5, "recover": 0.5, "count": 1, "radius": 135, "reach": 520, "pull": 105, "distance": 150}, "tourbillons": {"kind": "whirl", "type": "cold", "damage": 32, "telegraph": 2.5, "recover": 0.5, "count": 2, "radius": 125, "reach": 480, "pull": 115, "distance": 190}, "renforts": {"kind": "summon", "telegraph": 0.8, "recover": 0.6, "monsters": ["bouee", "bouee"], "limit": 4}}, "phases": [{"until": 0.66, "pause": 0.75, "pattern": ["palme", "bouee", "soleil", "palme", "bombe", "bouee"]}, {"until": 0.33, "pause": 0.6, "pattern": ["tourbillon", "palme", "bouee", "soleil", "bombe", "renforts", "palme", "trois_bouees"]}, {"until": 0, "pause": 0.4, "pattern": ["trois_bouees", "palme", "tourbillons", "bombes", "soleil_presse", "palme", "renforts", "trois_bouees", "soleil"]}]}
+}

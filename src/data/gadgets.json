@@ -1,0 +1,8 @@
+{
+  "rooms": 0.5,
+  "kinds": {
+    "claque": {"from": 1, "count": 6, "reach": 22, "telegraph": 0.65, "radius": 54, "damage": 9, "share": 0.08, "stun": 1.2, "rest": 4},
+    "jets": {"from": 2, "count": 5, "every": 4.5, "telegraph": 0.95, "radius": 66, "damage": 12, "share": 0.12, "stun": 0.6},
+    "rouleau": {"from": 3, "every": 7.5, "telegraph": 1.3, "length": 9, "width": 92, "speed": 460, "damage": 18, "share": 0.28, "stun": 1.1}
+  }
+}

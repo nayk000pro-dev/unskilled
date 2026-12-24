@@ -1,0 +1,36 @@
+{
+  "from": 2,
+  "kinds": {"altar": 5, "golden": 3, "treasure": 3},
+  "regions": {"neiges": {"altar": 2, "golden": 2, "treasure": 2, "ball": 4, "camp": 4, "race": 4}, "plage": {"altar": 2, "golden": 2, "treasure": 2, "cart": 4, "volley": 4, "hunt": 4}},
+  "second": {"from": 6, "chance": 0.35},
+  "altar": {
+    "reach": 95,
+    "hold": 0.7,
+    "calm": 520,
+    "wagers": {
+      "horde": {"weight": 3, "waves": 3, "rest": 1, "items": 3, "rare": 1, "gem": 0.6, "materials": {"epluchure": 5, "seve": 2}},
+      "duel": {"weight": 3, "from": 3, "items": 1, "unique": 0.3, "set": 0.15, "gem": 0.3, "materials": {"seve": 3}},
+      "verre": {"weight": 2, "taken": 0.35, "dealt": 0.3, "find": 0.5, "luck": 1.5},
+      "epluchures": {"weight": 2, "price": {"epluchure": 6}, "tries": 3, "nothing": 0.5, "unique": 0.1, "set": 0.06}
+    }
+  },
+  "golden": {"life": 1.25, "pairFrom": 6, "bonus": 0.25, "unique": 0.03, "set": 0.01},
+  "treasure": {"seconds": 20, "run": 2.6, "breath": 0.7, "spills": 5, "spillItem": 0.4, "spill": {"epluchure": 2}, "items": 2, "seeds": 3},
+  "winter": {
+    "ball": {"radius": 46, "grown": 78, "growth": 0.022, "light": 330, "heavy": 520, "drag": 0.75, "roll": 90, "crash": 110, "cracks": 3, "damage": 90, "bonus": 3,
+      "blast": {"radius": 170, "damage": 110}, "prize": {"items": 2, "rare": 1, "gem": 0.4, "materials": {"epluchure": 4, "seve": 2}}},
+    "camp": {"seconds": 30, "burn": 12, "kill": 0.09, "small": 90, "large": 250, "regen": 0.015, "every": 7, "last": 3, "crowd": 9, "pack": 3, "more": 6, "kinds": ["boule", "boule", "pingouin", "renard"],
+      "prize": {"items": 3, "rare": 1, "gem": 0.6, "materials": {"epluchure": 5, "seve": 2}}},
+    "race": {"count": 3, "pen": 60, "pace": 1.13, "near": 1000, "far": 2400, "finish": 62, "dizzy": 0.9, "wary": 4, "tries": 3,
+      "prize": {"items": 2, "rare": 1, "gem": 0.3, "materials": {"epluchure": 4, "seve": 2}}}
+  },
+  "summer": {
+    "cart": {"speed": 95, "melt": 58, "greed": 2, "lick": 105, "escort": 200, "ambushes": [0.2, 0.5, 0.8], "pack": 3, "more": 6, "kinds": ["crabe", "crabe", "crabe", "noix", "mouette"], "near": 800, "far": 1900,
+      "prize": {"items": 1, "rare": 1, "gem": 0.4, "materials": {"epluchure": 5, "seve": 2}}},
+    "volley": {"length": 170, "width": 100, "count": 3, "points": 3, "tries": 3, "arm": 62, "window": 0.5, "perfect": 0.2, "late": 0.08, "miss": 0.3, "soft": 1.2, "smash": 0.62, "slow": 1.35, "quicken": 0.05, "fastest": 0.85, "rest": 1.1,
+      "seal": {"speed": 122, "keen": 10, "tire": 0.04, "react": 0.12, "reach": 30},
+      "prize": {"items": 2, "rare": 1, "gem": 0.3, "materials": {"epluchure": 4, "seve": 2}}},
+    "hunt": {"seconds": 40, "more": 15, "near": 300, "far": 1300, "range": 750, "reach": 72, "pack": 4, "crowd": 5, "guard": "crabe", "first": {"epluchure": 4, "seve": 1},
+      "prize": {"items": 2, "rare": 1, "gem": 0.5, "materials": {"epluchure": 4, "seve": 2}}}
+  }
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Unskilled</title>
+    <style>body { font: 18px/1.5 sans-serif; background: #2b1d3a; color: #fff8ee; text-align: center; padding: 15vh 20px; } a { color: #ffe27a; }</style>
+  </head>
+  <body>
+    <h1>Le jeu s'appelle maintenant Unskilled</h1>
+    <p><a id="go" href="unskilled.html">Continuer avec mes parties</a></p>
+    <script>
+      const found = {};
+      try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('orvale.')) found[k] = localStorage.getItem(k); } } catch {}
+      if (Object.keys(found).length) document.getElementById('go').href += '#reprise=' + encodeURIComponent(JSON.stringify(found));
+    </script>
+  </body>
+</html>

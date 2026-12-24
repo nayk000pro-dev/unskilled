@@ -1,0 +1,4 @@
+{
+  "start": [{"zone": "potager", "boss": "rhubarbe"}, {"zone": "potager", "boss": "taupin"}, {"zone": "neiges", "boss": "atchoum"}, {"zone": "neiges", "boss": "odile"}, {"zone": "plage", "boss": "bernard"}, {"zone": "plage", "boss": "maurice"}],
+  "loop": [{"zone": "potager", "boss": "rhubarbe"}, {"zone": "neiges", "boss": "atchoum"}, {"zone": "plage", "boss": "bernard"}, {"zone": "potager", "boss": "taupin"}, {"zone": "neiges", "boss": "odile"}, {"zone": "plage", "boss": "maurice"}]
+}
