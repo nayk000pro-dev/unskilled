@@ -60,7 +60,7 @@ import { makeSnowTextures } from './snow-art';
 import { FENCE, makeFences } from './fence-art';
 import { DangerLayer } from './danger-view';
 import { DIGIT, makeBlinks, makeDigits, makeFloor, makeTextures } from './textures';
-import { dressTextures, loadDragons, makeRoomFloor, wearDragons, type Hosts } from '../dragon';
+import { dressTextures, faceOf, gait, loadDragons, makeRoomFloor, wearDragons, type Hosts } from '../dragon';
 
 const DANGER = 0xff5a1f;
 /** Étincelles des Dons. */
@@ -653,10 +653,10 @@ export class ArenaScene extends Phaser.Scene {
       this.place('sable_sol', k.x + 48, k.y + 30).setDepth(FLOOR_DEPTH + 0.22);
       this.place('cabine', k.x, k.y).setOrigin(0.5, 0.8).setDepth(toScreen(k.x, k.y).y);
       this.prop('parasol0', k.x + 55, k.y + 3).setOrigin(0.5, 0.95).setScale(0.52);
-      if (adds.has('transat')) this.prop('transat', k.x + 71, k.y + 21).setScale(0.9);
-      if (adds.has('coquillages')) this.prop('coquillages', k.x + 84, k.y - 72).setScale(0.75);
-      if (adds.has('piscine')) this.prop('piscine', k.x + 103, k.y + 85).setScale(0.75);
-      if (adds.has('chateau')) this.prop('chateau_poli', k.x + 150, k.y + 8).setScale(0.8);
+      if (adds.has('transat')) this.prop('transat', k.x + 71, k.y + 21);
+      if (adds.has('coquillages')) this.prop('coquillages', k.x + 84, k.y - 72);
+      if (adds.has('piscine')) this.prop('piscine', k.x + 103, k.y + 85);
+      if (adds.has('chateau')) this.prop('chateau_poli', k.x + 150, k.y + 8);
     }
     // Mobilier présent dès la première visite.
     this.prop('banc', w.x - 60, w.y - 150); this.prop('banc', w.x + 185, w.y + 50);
@@ -666,7 +666,7 @@ export class ArenaScene extends Phaser.Scene {
     for (let i = 0; i < 6; i++) this.birds.push({ img: this.place('moineau', w.x, w.y).setOrigin(0.5, 0.92), x: w.x - 130 + (i % 3) * 34, y: w.y + 190 + (i % 2) * 40, up: 0, dx: i % 2 ? 110 : -130, dy: 0, wait: 0 });
     const lamps = adds.has('lampe') ? [[-150, 150], [150, -150], [230, 0], [0, 230]].map(([dx, dy]) => ({ x: w.x + dx!, y: w.y + dy! })) : [];
     for (const l of lamps) this.prop('lampe', l.x, l.y);
-    if (adds.has('etoile')) for (let i = 0; i < 3; i++) this.stars.push(this.place('etoile', w.x, w.y).setDepth(99500).setScale(0.8));
+    if (adds.has('etoile')) for (let i = 0; i < 3; i++) this.stars.push(this.place('etoile', w.x, w.y).setDepth(99500));
 
     // Matin, plein jour, soir, nuit : une heure par passage.
     const hour = HOURS[Math.max(0, this.character.village.visits - 1) % HOURS.length]!;
@@ -692,12 +692,7 @@ export class ArenaScene extends Phaser.Scene {
   }
 
   /** Visage d'un villageois pour son panneau. */
-  portrait(who: string): HTMLCanvasElement {
-    const from = this.textures.get(`folk_${who}`).getSourceImage() as HTMLCanvasElement, to = document.createElement('canvas');
-    to.width = from.width * 2; to.height = from.height * 2;
-    to.getContext('2d')!.drawImage(from, 0, 0, to.width, to.height);
-    return to;
-  }
+  portrait(who: string): HTMLElement { return faceOf(`folk_${who}`); }
 
   /** Une nouvelle monture arrive : bandeau, fête et sa voix. */
   tamed(id: string): void {
@@ -775,9 +770,8 @@ export class ArenaScene extends Phaser.Scene {
     const hero = this.world.hero, c = this.character;
     const near = neighbour(this.world.zone, hero.x, hero.y, this.world.life);
     for (const h of this.homes) {
-      const p = toScreen(h.x, h.y), breath = Math.sin(this.clock * 2.4 + h.x) * 0.02;
-      this.dress(h.npc, h.npc.texture.key.replace('_clin', ''), (this.clock + h.x) % 3.3 < 0.14);
-      h.npc.setScale(1 - breath, 1 + breath).setFlipX(toScreen(hero.x, hero.y).x < p.x - 4);
+      const p = toScreen(h.x, h.y);
+      h.npc.setFrame(gait(h.npc.texture.key, this.clock + h.x, false)!).setFlipX(toScreen(hero.x, hero.y).x < p.x - 4);
       const text = T.village.places[h.id];
       const words = near === h.id ? `${text.who}\n${fill(T.village.talk, { key: this.bindings.label('attack') })}` : text.who;
       if (h.label.text !== words) h.label.setText(words).setColor(near === h.id ? '#ffe27a' : '#fff8ee');
@@ -869,14 +863,15 @@ export class ArenaScene extends Phaser.Scene {
     for (const f of this.folk) {
       if (f.a.gone) { for (const o of [f.img, f.tool, f.shadow, f.label, f.say, f.bang]) o.setVisible(false); continue; }
       f.img.setVisible(true); f.shadow.setVisible(true);
-      const a = f.a, p = toScreen(a.px + (a.x - a.px) * k, a.py + (a.y - a.py) * k), folk = human(a), quest = a.kind === 'folk', size = a.kind === 'enfant' ? 0.76 : a.kind === 'voleur' ? 0.8 : 1, phase = a.x * 0.01 + a.y * 0.013;
-      const pace = this.clock * (folk ? 9 : 16) + phase, step = a.walking ? Math.abs(Math.sin(pace)) * (folk ? 5 : 4) : 0;
+      const a = f.a, p = toScreen(a.px + (a.x - a.px) * k, a.py + (a.y - a.py) * k), folk = human(a), quest = a.kind === 'folk', drawn = gait(f.img.texture.key, this.clock + a.x * 0.01, a.walking), size = a.kind === 'enfant' ? 0.76 : a.kind === 'voleur' ? 0.8 : 1, phase = a.x * 0.01 + a.y * 0.013;
+      const pace = this.clock * (folk ? 9 : 16) + phase, step = a.walking && drawn === null ? Math.abs(Math.sin(pace)) * (folk ? 5 : 4) : 0;
       const hop = a.hop > 0 ? Math.sin((a.hop / 0.45) * Math.PI) * 26 : a.act === 'danse' || a.act === 'saute' ? Math.abs(Math.sin(this.clock * 6 + phase * 5)) * 15 : a.kind === 'chien' && !a.walking ? Math.abs(Math.sin(this.clock * 9)) * 3 : 0;
-      // Une poule arrêtée picore ; un villageois respire.
+      // Une poule arrêtée picore ; un habitant dessiné respire et marche image par image, les autres se balancent.
       const peck = (a.kind === 'poule' || a.kind === 'poussin') && !a.walking ? Math.max(0, Math.sin(this.clock * 3 + phase * 9)) * 22 : 0;
-      const breath = a.walking ? 0 : Math.sin(this.clock * 2.6 + phase * 7) * 0.022;
+      const breath = a.walking || drawn !== null ? 0 : Math.sin(this.clock * 2.6 + phase * 7) * 0.022;
       f.shadow.setPosition(p.x, p.y);
-      f.img.setPosition(p.x + (a.act === 'grelotte' ? Math.sin(this.clock * 42) * 1.3 : 0), p.y - step - hop).setDepth(p.y).setFlipX(a.face < 0).setAngle(peck * a.face + (a.walking && (folk || a.kind === 'voleur' || a.kind === 'pingouin') ? Math.sin(pace) * (folk ? 4 : 12) : a.act === 'danse' ? Math.sin(this.clock * 6 + phase * 5) * 10 : a.act === 'dort' ? 7 * a.face : a.act === 'regarde' ? -8 * a.face : a.act === 'bronze' ? -11 * a.face : a.act === 'salue' ? Math.sin(this.clock * 14) * 5 : 0)).setScale(size * (1 - breath), size * (1 + breath));
+      f.img.setPosition(p.x + (a.act === 'grelotte' ? Math.sin(this.clock * 42) * 1.3 : 0), p.y - step - hop).setDepth(p.y).setFlipX(a.face < 0).setAngle(peck * a.face + (a.walking && drawn === null ? Math.sin(pace) * (folk ? 4 : 12) : a.act === 'danse' ? Math.sin(this.clock * 6 + phase * 5) * 10 : a.act === 'dort' ? 7 * a.face : a.act === 'regarde' ? -8 * a.face : a.act === 'bronze' ? -11 * a.face : a.act === 'salue' ? Math.sin(this.clock * 14) * 5 : 0)).setScale(drawn === null ? size * (1 - breath) : 1, drawn === null ? size * (1 + breath) : 1);
+      if (drawn !== null) f.img.setFrame(drawn);
       this.renderAct(f, p, hop, dt);
       const top = p.y - (folk ? 72 * size : a.kind === 'chien' || a.kind === 'voleur' ? 60 : a.kind === 'chat' ? 52 : a.kind === 'pingouin' ? 62 : a.kind === 'crabe' ? 56 : 44) - hop;
       const close = near === a.id;
@@ -948,7 +943,7 @@ export class ArenaScene extends Phaser.Scene {
       if (this.halos.length) f.img.setScale(0.14 + Math.sin(this.clock * 3 + f.phase) * 0.05);
       else f.img.setScale(0.35 + Math.abs(Math.sin(this.clock * 13 + f.phase)) * 0.65, 1);
     }
-    for (const h of this.halos) h.img.setVisible(h.of === null || levels[h.of] > 0).setAlpha(0.8 + Math.sin(this.clock * 5 + h.img.x) * 0.08);
+    for (const h of this.halos) h.img.setVisible(h.of === null || levels[h.of] > 0).setAlpha(0.6 + Math.sin(this.clock * 5 + h.img.x) * 0.06);
     this.sky?.setSize(this.scale.width, this.scale.height);
   }
 

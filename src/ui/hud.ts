@@ -19,7 +19,7 @@ import { Globe } from './globes';
 import { icon } from './icons';
 import { withKeys } from './keys';
 import { Minimap } from './minimap';
-import { TREMBLIN } from './portraits';
+import { faceOf } from '../dragon';
 import { skillText, uiScale, windowScale } from './panels';
 
 function el(html: string): HTMLElement {
@@ -123,7 +123,7 @@ export class Hud {
     this.overlay.querySelector('.open-looks')!.addEventListener('click', (e) => { (e.currentTarget as HTMLElement).blur(); this.onLooks(); });
     this.overlay.querySelector('.to-title')!.addEventListener('click', () => this.onTitle());
     this.overlay.querySelector('.tips')!.addEventListener('click', () => this.onTips());
-    this.nodes.get('guide')!.querySelector('.face')!.innerHTML = TREMBLIN;
+    this.nodes.get('guide')!.querySelector('.face')!.append(faceOf('npc_tour'));
     bindings.onChange(() => this.showKeys());
     this.showKeys();
     this.menu('start');

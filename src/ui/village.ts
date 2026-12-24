@@ -9,7 +9,7 @@ import { bossText, fill, T } from '../i18n';
 import { baseName, itemName, modText, pieceText, uniqueText } from '../i18n/items';
 import { icon } from './icons';
 import { compareLines, markCell, el, itemIcon } from './panels';
-import { PORTRAITS } from './portraits';
+import { faceOf } from '../dragon';
 
 const t = T.village;
 const PER_BOSS = DATA.zones.potager!.zonesPerBoss;
@@ -108,7 +108,7 @@ export class VillagePanel {
   private refresh(): void {
     const c = this.world.character, id = this.place, text = t.places[id];
     const face = el('div', 'face');
-    face.innerHTML = PORTRAITS[id];
+    face.append(faceOf(`npc_${id}`));
     const words = el('div');
     words.append(el('h3', '', `${text.who}, ${text.role}`), el('p', 'quip', `«\u00a0${this.quip}\u00a0»`));
     const purse = el('div', 'purse');

@@ -13,7 +13,7 @@ import { el } from './panels';
 const t = T.village.quests;
 
 export interface FolkHost {
-  /** Portrait d'un villageois, tiré de son dessin. */
+  /** Portrait d'un villageois. */
   face(who: string): HTMLElement;
   /** Une quête vient d'être payée. */
   paid(who: string, gem: string | null, mount: string | null, looks: string[]): void;
