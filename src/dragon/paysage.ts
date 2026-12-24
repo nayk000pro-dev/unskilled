@@ -1,8 +1,8 @@
 import VILLAGE from './village.json';
 import ART from './tableaux.json';
-import TABLEAUX from './images/tableaux.png';
-import REFUGE from './images/village.png';
-import NAVET from './images/navet.png';
+import TABLEAUX from './images/tableaux.png?url';
+import REFUGE from './images/village.png?url';
+import NAVET from './images/navet.png?url';
 
 /** Paysages peints pixel par pixel, pour l'écran titre et les récits. Une unité est un pixel dessiné. */
 export type C = CanvasRenderingContext2D;

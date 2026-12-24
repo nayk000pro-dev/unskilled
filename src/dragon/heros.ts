@@ -1,8 +1,8 @@
 import type * as Phaser from 'phaser';
 import type { MountRig } from '../game/mount-rig';
-import ARMES from './images/armes.png';
-import HEROS from './images/heros.png';
-import MONTURES from './images/montures.png';
+import ARMES from './images/armes.png?url';
+import HEROS from './images/heros.png?url';
+import MONTURES from './images/montures.png?url';
 import PLACES from './heros.json';
 
 /**
