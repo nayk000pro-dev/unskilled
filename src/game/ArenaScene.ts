@@ -58,7 +58,8 @@ import { PoolView } from './pool-view';
 import { makeSnowTextures } from './snow-art';
 import { FENCE, makeFences } from './fence-art';
 import { DangerLayer } from './danger-view';
-import { DIGIT, makeBlinks, makeDigits, makeFloor, makeRoomFloor, makeTextures } from './textures';
+import { DIGIT, makeBlinks, makeDigits, makeFloor, makeTextures } from './textures';
+import { dressTextures, loadDragons, makeRoomFloor, wearDragons, type Hosts } from '../dragon';
 
 const DANGER = 0xff5a1f;
 /** Étincelles des Dons. */
@@ -319,6 +320,8 @@ export class ArenaScene extends Phaser.Scene {
     super('arena');
   }
 
+  preload(): void { loadDragons(this); }
+
   create(): void {
     makeTextures(this);
     makeSnowTextures(this);
@@ -337,6 +340,7 @@ export class ArenaScene extends Phaser.Scene {
     this.night = new ShadowView(this, (key, x, y, o) => this.sprite(key, x, y, o));
     makeBossFx(this);
     makeBlinks(this);
+    dressTextures(this);
     this.controls = new Input(this.game.canvas, this.bindings);
     this.cameras.main.setBackgroundColor('#2a2348');
     this.marks = this.add.graphics().setDepth(FLOOR_DEPTH + 1);
@@ -362,6 +366,7 @@ export class ArenaScene extends Phaser.Scene {
     this.bossSay = this.add.text(0, 0, '', { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: '17px', color: '#2b1d3a', backgroundColor: '#fff8ee', padding: { x: 11, y: 6 }, align: 'center', wordWrap: { width: 260 } }).setOrigin(0.5, 1).setDepth(150001).setVisible(false);
     window.addEventListener('keydown', (e) => { if (this.intro && !e.repeat && (e.code === 'Space' || e.code === 'Enter')) this.intro.t = INTRO; });
     this.sword = this.add.image(0, 0, 'sword').setOrigin(0.05, 0.5);
+    wearDragons(this, this as unknown as Hosts);
     this.shell = this.add.image(0, 0, 'coquille_heros').setOrigin(0.5, 0.94).setVisible(false);
     for (let i = 0; i < 300; i++) { this.bolts.push(this.add.image(0, 0, 'bolt').setVisible(false)); this.tails.push([]); }
     for (let i = 0; i < 80; i++) this.planted.push(this.add.image(0, 0, 'fleche_plantee').setOrigin(1, 0.5).setVisible(false));
@@ -585,7 +590,7 @@ export class ArenaScene extends Phaser.Scene {
       return t;
     }, den && this.wallAt(den.door.tx, den.door.ty), floor, FLOOR_DEPTH);
     this.glow = this.place('lueur', zone.exit.x, zone.exit.y).setDepth(FLOOR_DEPTH + 0.2);
-    this.place('portail', zone.exit.x, zone.exit.y).setDepth(FLOOR_DEPTH + 0.3);
+    const arch = this.place('portail', zone.exit.x, zone.exit.y); arch.setDepth(arch.y);
   }
 
   private sign(size: number, color: string): Phaser.GameObjects.Text {

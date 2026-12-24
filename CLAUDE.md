@@ -527,3 +527,10 @@ Reporté : brûlure infligée par le héros (le feu reste aux ennemis).
 - « Quitter » sauvegarde et tente de fermer la fenêtre ; un navigateur le refuse souvent, l'écran d'adieu le dit.
 - Scripts de vérification : `unskilledSon.title.close()` passe l'écran titre.
 - Provisoire : musique, sons du menu et logo sont faits par code.
+
+## Habillage « dragons » (24/12, demandé par Nayko)
+- Tout est dans `src/dragon/` : images, `decor.json` et `index.ts`. Purement visuel. Cinq branchements dans `ArenaScene.ts` : import, `preload`, `dressTextures`, `wearDragons`, profondeur du portail.
+- Les pantins calculent toujours leurs gestes ; `wearDragons` les cache et pose l'image de la feuille à leur place. Une créature sans feuille garde son ancien dessin.
+- Nouveau monstre : ajouter sa feuille dans `images/` et sa clé dans `SHEETS`. Feuille : 6 colonnes × 12 rangées, rangée = direction × 3 + geste.
+- `pixelate` convertit au chargement les images dessinées par code. Ne pas relire les images une par une ni poser de `filter` par case de sol : le démarrage passait de 4 à 30 s.
+- Provisoire : interface, menus et titre gardent leur ancien style ; l'arme équipée ne se voit plus sur le héros ; en selle, il se tient debout ; `gardienne` attend son boss.
