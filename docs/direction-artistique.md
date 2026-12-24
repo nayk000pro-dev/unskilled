@@ -1,0 +1,31 @@
+# Direction artistique : dragons et dark fantasy
+
+Demandée par Nayko le 24/12 (« cette nouvelle DA que j'adore ») : tout le jeu doit y être cohérent. À faire après le lien, le défi et le ladder.
+
+## Règles
+- Pixel art isométrique, un pixel dessiné = deux pixels à l'écran, contours francs, peu de teintes.
+- Régions : Jardins des Ronces Mortes, Ossuaire de Givre, Côte d'Obsidienne. Fonds sombres et désaturés, lumière sur les créatures.
+- Lisibilité d'abord : danger rouge-orangé hachuré, vie rose framboise, feu du héros jaune et blanc ne changent pas de sens.
+- Une image par chose dessinée exprès. Le passage automatique (`pixelate`) n'est qu'un dépannage.
+
+## État
+| Élément | État |
+| --- | --- |
+| Héros (5 tenues de style), 26 monstres, 6 boss | dessinés |
+| Sols des trois régions, rochers, haies, coffres, portail | dessinés |
+| Autres décors, énigmes, pièges, clôtures, eau | conversion automatique, à dessiner |
+| Sorts des quatre styles, pouvoirs, tirs, signaux, statuts | conversion automatique, à dessiner |
+| PNJ, visiteurs, village-refuge, portraits | conversion automatique ou ancien style, à dessiner |
+| Montures (et le héros en selle) | à dessiner |
+| Armes en main et 24 cosmétiques | invisibles sur le nouveau héros, à dessiner |
+| Objets, butin, gemmes, icônes de compétences | ancien style |
+| Barres, globes, menus, inventaire, arbre, carte, établi | ancien style ; maquettes faites |
+| Écran titre, récits illustrés, ciels | ancien style ; maquette du titre faite |
+
+## Jalons (retour de Nayko entre chaque)
+1. Sorts, tirs et signaux des quatre styles
+2. PNJ, portraits, village-refuge
+3. Interface, icônes, objets
+4. Écran titre et récits illustrés
+5. Armes, cosmétiques, montures
+6. Derniers décors, énigmes, ciels, puis revue complète de chaque écran

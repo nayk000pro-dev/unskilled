@@ -1,6 +1,6 @@
 # Unskilled
 
-Hack & slash isométrique en TypeScript strict, Phaser 4, Vite. Solo, sans serveur.
+Hack & slash isométrique en TypeScript strict, Phaser 4, Vite. Solo. Un classement en ligne est prévu (Nayko, 24/12) : le jeu doit rester jouable sans lui.
 Répondre en français. L'utilisateur est un habitué des ARPG et teste sous Windows.
 
 Cahier des charges complet : @docs/cahier-des-charges.md
@@ -534,3 +534,8 @@ Reporté : brûlure infligée par le héros (le feu reste aux ennemis).
 - Nouveau monstre : ajouter sa feuille dans `images/` et sa clé dans `SHEETS`. Feuille : 6 colonnes × 12 rangées, rangée = direction × 3 + geste.
 - `pixelate` convertit au chargement les images dessinées par code. Ne pas relire les images une par une ni poser de `filter` par case de sol : le démarrage passait de 4 à 30 s.
 - Provisoire : interface, menus et titre gardent leur ancien style ; l'arme équipée ne se voit plus sur le héros ; en selle, il se tient debout ; `gardienne` attend son boss.
+
+## Suite décidée (24/12)
+1. Lien public : `.github/workflows/jouer.yml` met `main` en ligne sur GitHub Pages après les tests. Travailler sur une branche ; `main` = version validée.
+2. Défi commun : même graine, héros prêté, score. 3. Classement : pseudo seul, scores vérifiés en rejouant la partie. Donc `src/core` reste déterministe.
+4. Toute la direction artistique : @docs/direction-artistique.md
