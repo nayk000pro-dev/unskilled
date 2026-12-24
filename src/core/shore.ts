@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import { call, prize, type Stand } from './events';
 import { TILE, type TileMap } from './map';
 import type { Rng } from './rng';
@@ -17,7 +18,7 @@ export interface Volley extends Stand { court: Court; seal: Point & { px: number
 export interface Hunt extends Stand { left: number; spots: Stand[]; found: number }
 
 const stand = (at: Point): Stand => ({ x: at.x, y: at.y, state: 'open', held: 0, armed: false, swallow: false });
-const far = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+const far = (a: Point, b: Point) => exact.hypot(a.x - b.x, a.y - b.y);
 
 export const wakeCart = (track: Point[]): Cart => {
   const at = track[0]!, length = track.reduce((n, p, i) => n + (i ? far(p, track[i - 1]!) : 0), 0);
@@ -139,7 +140,7 @@ export function swing(w: World, cmd: Commands): void {
   v.down = cmd.attack;
   const b = v.ball;
   if (!pressed || v.lock > 0 || b?.by !== 'seal') return;
-  const left = b.time - b.t, there = Math.hypot(h.x - b.toX, h.y - b.toY) <= def.arm;
+  const left = b.time - b.t, there = exact.hypot(h.x - b.toX, h.y - b.toY) <= def.arm;
   if (!there || left > def.window) {
     v.lock = def.miss;
     if (there) w.events.push({ type: 'volley', what: 'early', x: h.x, y: h.y });
@@ -188,7 +189,7 @@ function stepVolley(w: World, dt: number): void {
   // Plus l'échange dure, plus elle fatigue.
   if (b.t > def.seal.react) walk({ x: b.toX, y: b.toY }, (def.seal.speed + def.seal.keen * v.mine) * Math.max(0.5, 1 - v.rally * def.seal.tire));
   if (b.t < b.time) return;
-  if (Math.hypot(s.x - b.toX, s.y - b.toY) <= def.seal.reach) { s.hop = 1; send(w, v, b.toX, b.toY); }
+  if (exact.hypot(s.x - b.toX, s.y - b.toY) <= def.seal.reach) { s.hop = 1; send(w, v, b.toX, b.toY); }
   else point(w, v, true);
 }
 

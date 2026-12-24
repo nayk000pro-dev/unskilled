@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { DamageType } from '../data/schemas';
 import type { Enemy, Hero } from './types';
 import { SNOW, type World } from './world';
@@ -107,7 +108,7 @@ export function wound(e: Enemy, amount: number): void {
 
 /** Voisins réveillés les plus proches, dans l'ordre. */
 function neighbours(w: World, e: Enemy, reach: number, count: number): Enemy[] {
-  const far = (o: Enemy) => Math.hypot(o.x - e.x, o.y - e.y);
+  const far = (o: Enemy) => exact.hypot(o.x - e.x, o.y - e.y);
   return w.enemies.filter((o) => o !== e && o.alive && o.state !== 'sleep' && far(o) < reach + o.def.radius && (!w.zone || w.zone.map.sees(e.x, e.y, o.x, o.y)))
     .sort((p, q) => far(p) - far(q)).slice(0, count);
 }

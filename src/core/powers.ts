@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { SkillDef } from '../data/schemas';
 import type { Action, Enemy } from './types';
 import { ADDS, untouchable } from './boss';
@@ -29,10 +30,10 @@ export function stepPowers(w: World, dt: number): void {
     g.parry -= dt;
     let back = 0;
     for (const p of w.projectiles) {
-      if (!p.active || p.owner !== 'enemy' || Math.hypot(p.x - h.x, p.y - h.y) > t.renvoi.reach) continue;
+      if (!p.active || p.owner !== 'enemy' || exact.hypot(p.x - h.x, p.y - h.y) > t.renvoi.reach) continue;
       const s = t.renvoi.speed;
       p.seen.clear();
-      Object.assign(p, { owner: 'hero', skill: 'renvoi', vx: Math.cos(h.aim) * s, vy: Math.sin(h.aim) * s, ttl: 1, radius: Math.max(p.radius, 14), pierce: 1, hit: { damage: t.renvoi.damage, knockback: 180, stagger: 0.6, fury: 0, hitstopMs: 30 } });
+      Object.assign(p, { owner: 'hero', skill: 'renvoi', vx: exact.cos(h.aim) * s, vy: exact.sin(h.aim) * s, ttl: 1, radius: Math.max(p.radius, 14), pierce: 1, hit: { damage: t.renvoi.damage, knockback: 180, stagger: 0.6, fury: 0, hitstopMs: 30 } });
       back++;
     }
     if (back > 0) { g.parry = 0; g.parryRest = t.renvoi.rest; w.events.push({ type: 'minor', id: 'renvoi', x: h.x, y: h.y }); }
@@ -41,10 +42,10 @@ export function stepPowers(w: World, dt: number): void {
     const e = w.enemies.find((q) => q.id === id);
     if (left <= dt || !e?.alive) { g.flung.delete(id); continue; }
     g.flung.set(id, left - dt);
-    const o = w.enemies.find((q) => q !== e && q.alive && !untouchable(q) && q.state !== 'sleep' && Math.hypot(q.x - e.x, q.y - e.y) < q.def.radius + e.def.radius + 8);
+    const o = w.enemies.find((q) => q !== e && q.alive && !untouchable(q) && q.state !== 'sleep' && exact.hypot(q.x - e.x, q.y - e.y) < q.def.radius + e.def.radius + 8);
     if (!o) continue;
     g.flung.delete(id);
-    const d = Math.hypot(o.x - e.x, o.y - e.y) || 1, nx = (o.x - e.x) / d, ny = (o.y - e.y) / d, { damage, knockback, stagger } = t.quilles;
+    const d = exact.hypot(o.x - e.x, o.y - e.y) || 1, nx = (o.x - e.x) / d, ny = (o.y - e.y) / d, { damage, knockback, stagger } = t.quilles;
     const hit = { damage, knockback, stagger, fury: 0, hitstopMs: 0 };
     w.as('quilles', () => { w.hitEnemy(o, hit, nx, ny); if (e.alive) w.hitEnemy(e, hit, -nx, -ny); });
     w.events.push({ type: 'minor', id: 'quilles', x: (o.x + e.x) / 2, y: (o.y + e.y) / 2 });
@@ -130,7 +131,7 @@ export function stepShell(w: World, a: Action, skill: Skill<'shell'>, dt: number
 /** Tout le monde s'arrête, tirs compris. Un boss continue, mais encaisse un peu plus. */
 export function blowWhistle(w: World, a: Action, skill: Skill<'whistle'>): void {
   const h = w.hero;
-  for (const p of w.projectiles) if (p.active && p.owner === 'enemy' && Math.hypot(p.x - h.x, p.y - h.y) < skill.radius) p.ttl = 0;
+  for (const p of w.projectiles) if (p.active && p.owner === 'enemy' && exact.hypot(p.x - h.x, p.y - h.y) < skill.radius) p.ttl = 0;
   w.strike(h.x, h.y, skill.radius, skill.hit, a.hit);
   for (const e of w.enemies) {
     if (!e.alive || !a.hit.has(e.id)) continue;

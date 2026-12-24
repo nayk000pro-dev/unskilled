@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { GameData } from '../data';
 import { type Cost, type Material, type StatId } from '../data/schemas';
 import { canPay } from './crafting';
@@ -143,12 +144,12 @@ const REACH = 105;
 export function neighbour(zone: Zone | null, x: number, y: number, life: Life | null = null): string | null {
   let best: string | null = null, d = REACH;
   for (const p of zone?.village?.places ?? []) {
-    const far = Math.hypot(p.npc.x - x, p.npc.y - y);
+    const far = exact.hypot(p.npc.x - x, p.npc.y - y);
     // L'artisan devant sa porte passe avant les promeneurs.
     if (far < REACH && far - 45 < d) { d = far - 45; best = p.id; }
   }
   for (const a of life?.actors ?? []) {
-    const far = Math.hypot(a.x - x, a.y - y) + (a.kind === 'chien' ? 50 : 12); // Le chien suit partout : il passe après les autres.
+    const far = exact.hypot(a.x - x, a.y - y) + (a.kind === 'chien' ? 50 : 12); // Le chien suit partout : il passe après les autres.
     if ((a.kind === 'folk' || a.kind === 'chat' || a.kind === 'chien' || a.kind === 'pingouin' || a.kind === 'crabe') && far < d) { d = far; best = a.id; }
   }
   return best;

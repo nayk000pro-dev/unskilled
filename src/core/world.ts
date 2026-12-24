@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { GameData } from '../data';
 import type { AttackDef, Cost, DamageType, HitDef, MonsterDef, SkillDef, SwingDef } from '../data/schemas';
 import { Life } from './life';
@@ -257,7 +258,7 @@ export class World {
       for (let i = 0; i < 7; i++) {
         const a = (i / 7) * Math.PI * 2 + layoutRng.range(-0.3, 0.3);
         const d = layoutRng.range(230, 480);
-        this.obstacles.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, r: layoutRng.range(22, 40) });
+        this.obstacles.push({ x: exact.cos(a) * d, y: exact.sin(a) * d, r: layoutRng.range(22, 40) });
       }
     }
     for (let i = 0; i < MAX_PROJECTILES; i++) {
@@ -389,13 +390,13 @@ export class World {
     for (let tries = 0; tries < 40; tries++) {
       if (this.zone) {
         const a = this.rng.range(0, Math.PI * 2), d = this.rng.range(150, 320);
-        const px = h.x + Math.cos(a) * d, py = h.y + Math.sin(a) * d;
+        const px = h.x + exact.cos(a) * d, py = h.y + exact.sin(a) * d;
         if (!this.zone.map.clear(h.x, h.y, px, py, 20)) continue;
         return { x: px, y: py };
       }
       x = this.rng.range(-ARENA + 40, ARENA - 40);
       y = this.rng.range(-ARENA + 40, ARENA - 40);
-      if (Math.hypot(x - h.x, y - h.y) >= 320) break;
+      if (exact.hypot(x - h.x, y - h.y) >= 320) break;
     }
     return { x, y };
   }
@@ -405,7 +406,7 @@ export class World {
     if (!p) return false;
     p.seen.clear();
     Object.assign(p, {
-      active: true, owner: 'decor', x, y, px: x, py: y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, ttl,
+      active: true, owner: 'decor', x, y, px: x, py: y, vx: exact.cos(angle) * speed, vy: exact.sin(angle) * speed, ttl,
       radius: 5, damage: 0, type: 'physical', hit: null, skill: '', back: false, bounces: 0, skips: 0, pierce: 99, chain: 0, rolled: false, charged: false, combo: undefined,
     }, extra);
     return true;
@@ -573,8 +574,8 @@ export class World {
     const def = this.character.hero;
     const s = this.stats;
     h.px = h.x; h.py = h.y;
-    const len = Math.hypot(cmd.moveX, cmd.moveY);
-    h.aim = Math.atan2(cmd.aimY - h.y, cmd.aimX - h.x);
+    const len = exact.hypot(cmd.moveX, cmd.moveY);
+    h.aim = exact.atan2(cmd.aimY - h.y, cmd.aimX - h.x);
     h.rollCooldown = Math.max(0, h.rollCooldown - dt);
     h.invulnerable = Math.max(0, h.invulnerable - dt);
     stepAfflictions(h, dt);
@@ -618,8 +619,8 @@ export class World {
 
     // La roulade est prioritaire : elle annule l'attaque en cours.
     if (h.rollBuffer > 0 && !h.roll && !h.jump && h.rollCooldown <= 0) {
-      const dx = len > 0 ? mx : Math.cos(h.aim);
-      const dy = len > 0 ? my : Math.sin(h.aim);
+      const dx = len > 0 ? mx : exact.cos(h.aim);
+      const dy = len > 0 ? my : exact.sin(h.aim);
       dismount(this, 'roll');
       h.roll = { t: 0, dx, dy };
       h.attack = null;
@@ -660,7 +661,7 @@ export class World {
       this.stepAction(cmd, dt);
       const slow = (h.attack && !(this.skill(h.attack.skill).kind === 'shot' && this.character.has('windrun')) ? this.skill(h.attack.skill).moveFactor : 1) * (h.chilled > 0 ? 1 - AFFLICTION.slow : 1);
       if (h.sled > 0) this.sledge(dt);
-      const pace = def.speed * s.moveSpeed * ridingPace(this) * slow * (h.sled > 0 ? SNOW.sled.speed : 1), icy = this.slippery(h.x, h.y), k = 1 - Math.exp(-dt / SLIDE.grip);
+      const pace = def.speed * s.moveSpeed * ridingPace(this) * slow * (h.sled > 0 ? SNOW.sled.speed : 1), icy = this.slippery(h.x, h.y), k = 1 - exact.exp(-dt / SLIDE.grip);
       h.slideX = icy ? h.slideX + (mx * pace * SLIDE.speed - h.slideX) * k : mx * pace;
       h.slideY = icy ? h.slideY + (my * pace * SLIDE.speed - h.slideY) * k : my * pace;
       h.x += h.slideX * dt;
@@ -669,7 +670,7 @@ export class World {
     if (h.buffer && (h.buffer.t -= dt) <= 0) h.buffer = null;
     if (!aloft) this.collide(h, def.radius);
     stepTrip(this, dt);
-    stepScribe(this, Math.hypot(h.x - h.px, h.y - h.py), dt);
+    stepScribe(this, exact.hypot(h.x - h.px, h.y - h.py), dt);
   }
 
   /** Luge de Poche : lancé, le héros bouscule une fois chaque ennemi qu'il croise. */
@@ -684,7 +685,7 @@ export class World {
   }
 
   slippery(x: number, y: number): boolean {
-    return this.zone?.ice?.some((p) => Math.hypot(p.x - x, p.y - y) < p.r) ?? false;
+    return this.zone?.ice?.some((p) => exact.hypot(p.x - x, p.y - y) < p.r) ?? false;
   }
 
   /** Ouragan : la Fureur pleine se libère. Tout ce qui en coûte devient gratuit, puis elle retombe à zéro. */
@@ -728,17 +729,17 @@ export class World {
     const night = this.storms.length > 0 && veiled(this, e.x, e.y) && this.skill('voile');
     if (night && night.kind === 'storm') return night.slow ?? 1;
     if (this.fissures.length === 0 || !this.character.has('fissureGrip')) return 1;
-    return this.fissures.some((f) => Math.hypot(f.x - e.x, f.y - e.y) < FISSURE.radius) ? FISSURE.slow : 1;
+    return this.fissures.some((f) => exact.hypot(f.x - e.x, f.y - e.y) < FISSURE.radius) ? FISSURE.slow : 1;
   }
 
   onIce(e: Enemy): boolean {
-    return this.ices.some((p) => Math.hypot(e.x - p.x, e.y - p.y) < ICE.radius + e.def.radius);
+    return this.ices.some((p) => exact.hypot(e.x - p.x, e.y - p.y) < ICE.radius + e.def.radius);
   }
 
   private dropFlower(x: number, y: number, spread: number): void {
     if (!this.character.has('bloom')) return;
     const a = this.rng.range(0, Math.PI * 2);
-    const p = { x: x + Math.cos(a) * spread, y: y + Math.sin(a) * spread };
+    const p = { x: x + exact.cos(a) * spread, y: y + exact.sin(a) * spread };
     this.collide(p, 14);
     this.flowers.push({ ...p, t: FLOWER.seconds });
     if (this.flowers.length > FLOWER.max) this.flowers.shift();
@@ -751,7 +752,7 @@ export class World {
     if (this.ices.length > 0 && this.iceBite <= 0) {
       this.iceBite = ICE.every;
       const seen = new Set<Enemy>();
-      for (const p of this.ices) this.grid.query(p.x, p.y, ICE.radius + this.maxRadius, (e) => { if (e.alive && !untouchable(e) && e.state !== 'sleep' && Math.hypot(e.x - p.x, e.y - p.y) < ICE.radius + e.def.radius) seen.add(e); });
+      for (const p of this.ices) this.grid.query(p.x, p.y, ICE.radius + this.maxRadius, (e) => { if (e.alive && !untouchable(e) && e.state !== 'sleep' && exact.hypot(e.x - p.x, e.y - p.y) < ICE.radius + e.def.radius) seen.add(e); });
       for (const e of seen) {
         chill(this, e, e.def.life * AILMENT.cold.frost * (e.elite ? ICE.elite : ICE.cold) * (1 + this.stats.ailment));
         this.harm(e, ICE.damage * (1 + this.stats.increasedDamage) * this.stats.more, 'cold');
@@ -759,7 +760,7 @@ export class World {
     }
     this.ices = this.ices.filter((p) => (p.t -= dt) > 0);
     this.flowers = this.flowers.filter((f) => {
-      if (h.dead || Math.hypot(f.x - h.x, f.y - h.y) > FLOWER.pickup) return (f.t -= dt) > 0;
+      if (h.dead || exact.hypot(f.x - h.x, f.y - h.y) > FLOWER.pickup) return (f.t -= dt) > 0;
       h.life = Math.min(this.stats.life, h.life + this.stats.life * FLOWER.life);
       this.hasten(FLOWER.haste);
       this.events.push({ type: 'flower', x: f.x, y: f.y });
@@ -913,23 +914,23 @@ export class World {
       if (this.character.has('pageCreature')) addMinion(this, h.x, h.y);
       if (this.character.has('vaultTrap')) this.setTrap(h.x, h.y, 'piege');
       // Dans le sens de la course ; à l'arrêt, en arrière.
-      const len = Math.hypot(cmd.moveX, cmd.moveY);
-      this.reach(a, len > 0 ? Math.atan2(cmd.moveY, cmd.moveX) : h.aim + Math.PI, skill.distance);
+      const len = exact.hypot(cmd.moveX, cmd.moveY);
+      this.reach(a, len > 0 ? exact.atan2(cmd.moveY, cmd.moveX) : h.aim + Math.PI, skill.distance);
       h.invulnerable = Math.max(h.invulnerable, skill.duration);
       h.fury = Math.min(this.character.hero.furyMax, h.fury + skill.furyGain * this.stats.furyGain);
       this.fan(id, skill, h.aim, skill.count, skill.spread);
     }
     if (skill.kind === 'fade') {
       leaveDouble(this, h.x, h.y, skill);
-      const len = Math.hypot(cmd.moveX, cmd.moveY);
-      this.reach(a, len > 0 ? Math.atan2(cmd.moveY, cmd.moveX) : h.aim + Math.PI, skill.distance);
+      const len = exact.hypot(cmd.moveX, cmd.moveY);
+      this.reach(a, len > 0 ? exact.atan2(cmd.moveY, cmd.moveX) : h.aim + Math.PI, skill.distance);
       h.invulnerable = Math.max(h.invulnerable, skill.duration);
       h.fury = Math.min(this.character.hero.furyMax, h.fury + skill.furyGain * this.stats.furyGain);
     }
-    if (skill.kind === 'trap' || skill.kind === 'storm' || skill.kind === 'rune' || skill.kind === 'summon' || skill.kind === 'blot') this.reach(a, h.aim, skill.kind === 'storm' && !skill.aimed ? skill.distance : Math.min(skill.distance, Math.hypot(cmd.aimX - h.x, cmd.aimY - h.y)));
+    if (skill.kind === 'trap' || skill.kind === 'storm' || skill.kind === 'rune' || skill.kind === 'summon' || skill.kind === 'blot') this.reach(a, h.aim, skill.kind === 'storm' && !skill.aimed ? skill.distance : Math.min(skill.distance, exact.hypot(cmd.aimX - h.x, cmd.aimY - h.y)));
     if (skill.kind === 'leap') {
       // Le bond s'arrête devant un mur : il ne fait pas sauter une porte ou un coffre.
-      this.reach(a, h.aim, Math.min(skill.distance, Math.hypot(cmd.aimX - h.x, cmd.aimY - h.y)), true);
+      this.reach(a, h.aim, Math.min(skill.distance, exact.hypot(cmd.aimX - h.x, cmd.aimY - h.y)), true);
     }
     if (skill.kind === 'dash' || skill.kind === 'leap' || skill.kind === 'spin' || skill.kind === 'vault' || skill.kind === 'fade' || skill.kind === 'shell') this.events.push({ type: 'cast', skill: id, x: h.x, y: h.y });
     h.attack = a;
@@ -940,7 +941,7 @@ export class World {
   private reach(a: Action, angle: number, distance: number, over = false): void {
     const h = this.hero;
     for (let k = 8; k <= distance; k += 8) {
-      const x = h.x + Math.cos(angle) * k, y = h.y + Math.sin(angle) * k;
+      const x = h.x + exact.cos(angle) * k, y = h.y + exact.sin(angle) * k;
       if (this.zone && !this.zone.map.clear(h.x, h.y, x, y, this.character.hero.radius, over)) break;
       // Un bond passe au-dessus des murets, mais ne s'y pose pas.
       if (over && !this.isFree(x, y, this.character.hero.radius)) continue;
@@ -980,13 +981,13 @@ export class World {
       let next: Enemy | null = null;
       let best = CHAIN_REACH;
       this.grid.query(p.x, p.y, CHAIN_REACH, (e) => {
-        const d = Math.hypot(e.x - p.x, e.y - p.y);
+        const d = exact.hypot(e.x - p.x, e.y - p.y);
         if (!e.alive || untouchable(e) || p.seen.has(e.id) || d >= best || (this.zone && !this.zone.map.sees(p.x, p.y, e.x, e.y))) return;
         best = d; next = e;
       });
       if (next) {
-        const { x, y } = next as Enemy, speed = Math.hypot(p.vx, p.vy), a = Math.atan2(y - p.y, x - p.x);
-        Object.assign(p, { chain: p.chain - 1, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, ttl: best / speed + 0.1 });
+        const { x, y } = next as Enemy, speed = exact.hypot(p.vx, p.vy), a = exact.atan2(y - p.y, x - p.x);
+        Object.assign(p, { chain: p.chain - 1, vx: exact.cos(a) * speed, vy: exact.sin(a) * speed, ttl: best / speed + 0.1 });
         if (this.character.has('chainMore')) p.hit = { ...p.hit!, damage: p.hit!.damage * 1.2 };
         return;
       }
@@ -1024,8 +1025,8 @@ export class World {
       t.t -= dt; t.arm -= dt;
       if (t.fuse !== undefined) t.fuse -= dt;
       if (skill.kind !== 'trap' || t.t <= 0) continue;
-      const shot = byArrow && t.arm <= 0 && this.projectiles.some((p) => p.active && p.owner === 'hero' && Math.hypot(p.x - t.x, p.y - t.y) < p.radius + 26);
-      const stepped = t.arm <= 0 && this.enemies.some((e) => e.alive && !untouchable(e) && e.state !== 'sleep' && Math.hypot(e.x - t.x, e.y - t.y) < skill.trigger + e.def.radius);
+      const shot = byArrow && t.arm <= 0 && this.projectiles.some((p) => p.active && p.owner === 'hero' && exact.hypot(p.x - t.x, p.y - t.y) < p.radius + 26);
+      const stepped = t.arm <= 0 && this.enemies.some((e) => e.alive && !untouchable(e) && e.state !== 'sleep' && exact.hypot(e.x - t.x, e.y - t.y) < skill.trigger + e.def.radius);
       if (!shot && !stepped && !(t.fuse !== undefined && t.fuse <= 0)) { live.push(t); continue; }
       if (byArrow) chain.push(t);
       this.source = t.skill;
@@ -1035,14 +1036,14 @@ export class World {
     }
     // Un ennemi mort pendant la boucle a pu laisser un piège : il compte dans la limite.
     this.traps.unshift(...live);
-    for (const from of chain) for (const t of this.traps) if (t.arm <= 0 && Math.hypot(t.x - from.x, t.y - from.y) < SNARE.link) t.fuse ??= SNARE.fuse;
+    for (const from of chain) for (const t of this.traps) if (t.arm <= 0 && exact.hypot(t.x - from.x, t.y - from.y) < SNARE.link) t.fuse ??= SNARE.fuse;
     if (this.traps.length > SNARE.max) this.traps.length = SNARE.max;
   }
 
   private raiseStorm(a: Action, skill: Skill<'storm'>): void {
     const { toX: x, toY: y } = a;
     this.storms.push({
-      x, y, px: x, py: y, vx: Math.cos(a.angle) * skill.speed, vy: Math.sin(a.angle) * skill.speed, t: skill.ttl + a.spent * skill.ttlPerFury, next: 0, skill: a.skill, radius: skill.radius, since: this.time,
+      x, y, px: x, py: y, vx: exact.cos(a.angle) * skill.speed, vy: exact.sin(a.angle) * skill.speed, t: skill.ttl + a.spent * skill.ttlPerFury, next: 0, skill: a.skill, radius: skill.radius, since: this.time,
     });
     this.events.push({ type: 'cast', skill: a.skill, x, y });
   }
@@ -1055,12 +1056,12 @@ export class World {
       s.px = s.x; s.py = s.y;
       if (skill.kind !== 'storm') { s.t = 0; continue; }
       if (skill.aimed && this.character.has('rainAim')) {
-        const dx = this.aimX - s.x, dy = this.aimY - s.y, d = Math.hypot(dx, dy);
+        const dx = this.aimX - s.x, dy = this.aimY - s.y, d = exact.hypot(dx, dy);
         const go = Math.min(d, 300 * dt);
         if (d > 1) { s.x += (dx / d) * go; s.y += (dy / d) * go; }
       } else if (skill.speed > 0 && this.character.has('stormFollow')) {
         // Il traîne un peu derrière elle.
-        const k = 1 - Math.exp(-4 * dt);
+        const k = 1 - exact.exp(-4 * dt);
         s.x += (h.x - s.x) * k; s.y += (h.y - s.y) * k;
       } else {
         const next = { x: s.x + s.vx * dt, y: s.y + s.vy * dt };
@@ -1069,7 +1070,7 @@ export class World {
       if (s.skill === 'siphon') stepSiphon(this, s, dt);
       if (skill.pull > 0) {
         this.grid.query(s.x, s.y, s.radius * 1.4 + this.maxRadius, (e) => {
-          const dx = s.x - e.x, dy = s.y - e.y, d = Math.hypot(dx, dy);
+          const dx = s.x - e.x, dy = s.y - e.y, d = exact.hypot(dx, dy);
           if (!e.alive || e.boss || e.state === 'sleep' || d < 14 || d > s.radius * 1.4) return;
           const pull = (skill.pull * dt) / Math.sqrt(e.def.weight);
           e.x += (dx / d) * pull; e.y += (dy / d) * pull;
@@ -1092,16 +1093,16 @@ export class World {
     a.t += dt;
     if (a.phase === 'windup' && a.t >= s.windup) {
       a.phase = 'active'; a.t = 0;
-      h.x += Math.cos(a.angle) * s.lunge;
-      h.y += Math.sin(a.angle) * s.lunge;
+      h.x += exact.cos(a.angle) * s.lunge;
+      h.y += exact.sin(a.angle) * s.lunge;
       this.events.push({ type: 'swing', skill: a.skill, power: a.spent / this.character.hero.furyMax, range: s.range, arcDeg: s.arcDeg, heavy: s.hitstopMs > 0, x: h.x, y: h.y, angle: a.angle });
       const skill = this.skill(a.skill);
       if (skill.kind === 'combo' && a.step === skill.steps.length - 1 && this.character.has('finisherBlast')) {
-        this.burst(h.x + Math.cos(a.angle) * 70, h.y + Math.sin(a.angle) * 70, 95, 24);
+        this.burst(h.x + exact.cos(a.angle) * 70, h.y + exact.sin(a.angle) * 70, 95, 24);
       }
       const finisher = skill.kind === 'combo' && a.step === skill.steps.length - 1;
       if (skill.kind === 'strike' && skill.consumeAll) this.detonate();
-      else if (skill.kind === 'strike' || finisher) this.addFissure(h.x + Math.cos(a.angle) * s.range * 0.65, h.y + Math.sin(a.angle) * s.range * 0.65);
+      else if (skill.kind === 'strike' || finisher) this.addFissure(h.x + exact.cos(a.angle) * s.range * 0.65, h.y + exact.sin(a.angle) * s.range * 0.65);
       twinSwing(this, a, s.range, s.arcDeg, { ...s, damage });
       const { x, y } = h;
       this.echo(a.skill, (power) => {
@@ -1123,11 +1124,11 @@ export class World {
     const h = this.hero;
     a.phase = 'active';
     a.t += dt;
-    h.x += Math.cos(a.angle) * skill.speed * dt;
-    h.y += Math.sin(a.angle) * skill.speed * dt;
+    h.x += exact.cos(a.angle) * skill.speed * dt;
+    h.y += exact.sin(a.angle) * skill.speed * dt;
     if (this.character.has('dashGuard')) {
       h.invulnerable = Math.max(h.invulnerable, 0.05);
-      for (const p of this.projectiles) if (p.active && p.owner === 'enemy' && Math.hypot(p.x - h.x, p.y - h.y) < skill.width) this.freeProjectile(p);
+      for (const p of this.projectiles) if (p.active && p.owner === 'enemy' && exact.hypot(p.x - h.x, p.y - h.y) < skill.width) this.freeProjectile(p);
     }
     this.strike(h.x, h.y, skill.width / 2 + this.character.hero.radius, skill.hit, a.hit);
     if (a.t * skill.speed >= skill.distance) h.attack = null;
@@ -1206,7 +1207,7 @@ export class World {
   /** Assez au calme pour changer de style. */
   get settled(): boolean {
     const h = this.hero;
-    return !h.dead && !h.roll && !this.enemies.some((e) => e.alive && e.state !== 'sleep' && !e.hidden && Math.hypot(e.x - h.x, e.y - h.y) < 900);
+    return !h.dead && !h.roll && !this.enemies.some((e) => e.alive && e.state !== 'sleep' && !e.hidden && exact.hypot(e.x - h.x, e.y - h.y) < 900);
   }
 
   /** Change de style, hors combat. La vie garde sa proportion, la ressource repart de zéro. */
@@ -1249,16 +1250,16 @@ export class World {
     this.grid.query(x, y, range + this.maxRadius, (e) => {
       if (limit <= 0 || !e.alive || seen.has(e.id) || untouchable(e)) return;
       const dx = e.x - x, dy = e.y - y;
-      const d = Math.hypot(dx, dy);
+      const d = exact.hypot(dx, dy);
       if (d > range + e.def.radius) return;
-      const turn = Math.atan2(dy, dx) - angle;
-      if (half < Math.PI && d > e.def.radius && Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))) > half) return;
+      const turn = exact.atan2(dy, dx) - angle;
+      if (half < Math.PI && d > e.def.radius && Math.abs(exact.atan2(exact.sin(turn), exact.cos(turn))) > half) return;
       if (this.zone && !this.zone.map.sees(x, y, e.x, e.y)) return;
       seen.add(e.id);
       landed = true;
       limit--;
       // Le recul part du centre du coup, sauf s'il vient d'ailleurs.
-      const px = from ? e.x - from.x : dx, py = from ? e.y - from.y : dy, l = Math.hypot(px, py) || 1;
+      const px = from ? e.x - from.x : dx, py = from ? e.y - from.y : dy, l = exact.hypot(px, py) || 1;
       const tip = atTip(this.source, d, range, half);
       this.tip = tip;
       this.hitEnemy(e, tip ? { ...hit, damage: hit.damage * (1 + SHADE.tip.damage) } : hit, px / l, py / l);
@@ -1387,12 +1388,12 @@ export class World {
 
   /** Haut-de-forme du Bonhomme : un ennemi vaincu se défait en boules de neige qui filent vers ses voisins. */
   private snowballs(e: Enemy): void {
-    const b = SNOW.balls, far = (o: Enemy) => Math.hypot(o.x - e.x, o.y - e.y);
+    const b = SNOW.balls, far = (o: Enemy) => exact.hypot(o.x - e.x, o.y - e.y);
     const near = this.enemies.filter((o) => o.alive && o.state !== 'sleep' && !untouchable(o) && far(o) < b.reach && (!this.zone || this.zone.map.sees(e.x, e.y, o.x, o.y))).sort((p, q) => far(p) - far(q));
     if (near.length === 0) return;
     for (let i = 0; i < b.count; i++) {
       const o = near[i % near.length]!;
-      this.fireProjectile(e.x, e.y, Math.atan2(o.y - e.y, o.x - e.x) + (near.length < 2 ? (i - 0.5) * 0.16 : 0), b.speed, b.reach / b.speed + 0.1, { owner: 'hero', skill: 'boule_neige', radius: 14, pierce: 0, hit: { damage: b.damage, knockback: 90, stagger: 0.3, fury: 0, hitstopMs: 0 } });
+      this.fireProjectile(e.x, e.y, exact.atan2(o.y - e.y, o.x - e.x) + (near.length < 2 ? (i - 0.5) * 0.16 : 0), b.speed, b.reach / b.speed + 0.1, { owner: 'hero', skill: 'boule_neige', radius: 14, pierce: 0, hit: { damage: b.damage, knockback: 90, stagger: 0.3, fury: 0, hitstopMs: 0 } });
     }
   }
 
@@ -1528,10 +1529,10 @@ export class World {
   private split(e: Enemy): void {
     const { kind, count } = e.def.splits!;
     for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2 + 0.6, p = { x: e.x + Math.cos(a) * 34, y: e.y + Math.sin(a) * 34 };
+      const a = (i / count) * Math.PI * 2 + 0.6, p = { x: e.x + exact.cos(a) * 34, y: e.y + exact.sin(a) * 34 };
       this.collide(p, 18);
       const o = this.spawn(kind, p.x, p.y);
-      Object.assign(o, { pack: e.pack, homeX: e.homeX, homeY: e.homeY, vx: Math.cos(a) * 260, vy: Math.sin(a) * 260, cooldown: 0.9 });
+      Object.assign(o, { pack: e.pack, homeX: e.homeX, homeY: e.homeY, vx: exact.cos(a) * 260, vy: exact.sin(a) * 260, cooldown: 0.9 });
     }
     this.events.push({ type: 'split', x: e.x, y: e.y });
   }
@@ -1555,11 +1556,11 @@ export class World {
     const atk = e.def.attack;
     if (atk.kind !== 'summon') return;
     for (let i = 0; i < atk.count; i++) {
-      const a = e.angle + (i - (atk.count - 1) / 2) * 1.1, p = { x: e.x + Math.cos(a) * (e.def.radius + 22), y: e.y + Math.sin(a) * (e.def.radius + 22) };
+      const a = e.angle + (i - (atk.count - 1) / 2) * 1.1, p = { x: e.x + exact.cos(a) * (e.def.radius + 22), y: e.y + exact.sin(a) * (e.def.radius + 22) };
       this.collide(p, 18);
       const o = this.spawn(atk.monster, p.x, p.y);
       o.def = { ...o.def, xp: 0, loot: 0 };
-      Object.assign(o, { mother: e.id, pack: e.pack, homeX: e.homeX, homeY: e.homeY, vx: Math.cos(a) * 200, vy: Math.sin(a) * 200, cooldown: 0.9 });
+      Object.assign(o, { mother: e.id, pack: e.pack, homeX: e.homeX, homeY: e.homeY, vx: exact.cos(a) * 200, vy: exact.sin(a) * 200, cooldown: 0.9 });
       e.brood = (e.brood ?? 0) + 1;
       this.events.push({ type: 'hatch', x: p.x, y: p.y });
     }
@@ -1611,7 +1612,7 @@ export class World {
   /** Pose un objet au sol, un peu écarté pour ne pas empiler les étiquettes. */
   drop(item: Item, x: number, y: number, held = false): void {
     const a = this.lootRng.range(0, Math.PI * 2), d = held ? 0 : this.lootRng.range(10, 46);
-    const p = { x: x + Math.cos(a) * d, y: y + Math.sin(a) * d };
+    const p = { x: x + exact.cos(a) * d, y: y + exact.sin(a) * d };
     this.collide(p, 12);
     this.items.push({ id: this.nextId++, ...p, item, held });
     this.events.push({ type: 'drop', rarity: item.rarity, ...p });
@@ -1634,7 +1635,7 @@ export class World {
     const h = this.hero;
     this.bagWarning -= dt;
     this.items = this.items.filter((g) => {
-      const d = Math.hypot(g.x - h.x, g.y - h.y);
+      const d = exact.hypot(g.x - h.x, g.y - h.y);
       if (g.held) { if (d > PICKUP * 1.3) g.held = false; return true; }
       if (d > PICKUP || !this.shown(g)) return true;
       if (recycledOnPickup(this.data, this.character, g.item)) {
@@ -1652,7 +1653,7 @@ export class World {
     const room = zone.rooms.findIndex((r) => r.gx === Math.floor(h.x / zone.roomSize) && r.gy === Math.floor(h.y / zone.roomSize));
     if (room >= 0) this.visited.add(room);
     zone.chests.forEach((c, i) => {
-      if (this.openedChests.has(i) || Math.hypot(c.x - h.x, c.y - h.y) > 70 || !this.packDefeated(c.pack)) return;
+      if (this.openedChests.has(i) || exact.hypot(c.x - h.x, c.y - h.y) > 70 || !this.packDefeated(c.pack)) return;
       this.openedChests.add(i);
       this.events.push({ type: 'chest', x: c.x, y: c.y });
       this.quest('chest');
@@ -1665,12 +1666,12 @@ export class World {
     });
     for (let i = this.finds.length - 1; i >= 0; i--) {
       const f = this.finds[i]!;
-      if (Math.hypot(f.x - h.x, f.y - h.y) > 52) continue;
+      if (exact.hypot(f.x - h.x, f.y - h.y) > 52) continue;
       this.finds.splice(i, 1);
       this.events.push({ type: 'found', what: f.what, x: f.x, y: f.y });
       this.quest('find', f.what);
     }
-    if (!this.finished && this.exitOpen && Math.hypot(zone.exit.x - h.x, zone.exit.y - h.y) < 40) {
+    if (!this.finished && this.exitOpen && exact.hypot(zone.exit.x - h.x, zone.exit.y - h.y) < 40) {
       this.finished = true;
       if (!this.peaceful && this.falls === 0) this.quest('clean');
       this.events.push({ type: 'exit' });
@@ -1705,7 +1706,7 @@ export class World {
     const atk = e.def.attack;
     e.px = e.x; e.py = e.y;
     const dx = h.x - e.x, dy = h.y - e.y;
-    const d = Math.hypot(dx, dy) || 1;
+    const d = exact.hypot(dx, dy) || 1;
     if (e.state === 'sleep') {
       if (h.dead || !notices(this, e, d, e.boss ? BOSS_AGGRO : AGGRO)) return;
       this.wake(e);
@@ -1716,7 +1717,7 @@ export class World {
     if (e.cheered && (e.cheered -= dt) <= 0) delete e.cheered;
     // Recul amorti.
     e.x += e.vx * dt; e.y += e.vy * dt;
-    const damp = Math.exp(-12 * dt);
+    const damp = exact.exp(-12 * dt);
     e.vx *= damp; e.vy *= damp;
     const pace = dt * tempo(e);
     e.cooldown = Math.max(0, e.cooldown - pace);
@@ -1807,7 +1808,7 @@ export class World {
       let worst = 0.85;
       this.grid.query(e.x, e.y, atk.triggerRange, (o) => {
         const share = o.life / o.def.life;
-        if (o === e || !o.alive || share >= worst || Math.hypot(o.x - e.x, o.y - e.y) > atk.triggerRange) return;
+        if (o === e || !o.alive || share >= worst || exact.hypot(o.x - e.x, o.y - e.y) > atk.triggerRange) return;
         worst = share; healing = o;
       });
     }
@@ -1824,7 +1825,7 @@ export class World {
       if (over === 'jump') return;
       const next = over ? null : map!.next(e.x, e.y);
       if (next) {
-        const l = Math.hypot(next.x - e.x, next.y - e.y) || 1;
+        const l = exact.hypot(next.x - e.x, next.y - e.y) || 1;
         mx = (next.x - e.x) / l; my = (next.y - e.y) / l;
       }
     } else if (atk.kind === 'shoot' || atk.kind === 'lob' || atk.kind === 'heal' || atk.kind === 'summon') {
@@ -1843,7 +1844,7 @@ export class World {
     const atk = e.def.attack, h = this.hero;
     e.state = 'windup';
     e.t = atk.telegraph;
-    e.angle = Math.atan2(ny, nx);
+    e.angle = exact.atan2(ny, nx);
     e.healTarget = healing;
     const reach = atk.kind === 'slam' ? atk.offset : 0;
     e.targetX = atk.kind === 'lob' || atk.kind === 'leap' ? h.x : e.x + nx * reach;
@@ -1860,7 +1861,7 @@ export class World {
       case 'slam':
       case 'lob':
         this.events.push({ type: 'slam', x: e.targetX, y: e.targetY, radius: atk.radius, element: atk.type });
-        if (Math.hypot(this.hero.x - e.targetX, this.hero.y - e.targetY) <= atk.radius) this.hurt(atk.damage, atk.type);
+        if (exact.hypot(this.hero.x - e.targetX, this.hero.y - e.targetY) <= atk.radius) this.hurt(atk.damage, atk.type);
         if (atk.kind === 'lob') this.pepper(e, atk);
         break;
       case 'leap':
@@ -1869,7 +1870,7 @@ export class World {
         this.events.push({ type: 'pounce', x: e.x, y: e.y, under: atk.under === true, id: e.id });
         break;
       case 'timber': {
-        const x = this.hero.x - e.x, y = this.hero.y - e.y, along = Math.cos(e.angle) * x + Math.sin(e.angle) * y, side = Math.abs(-Math.sin(e.angle) * x + Math.cos(e.angle) * y);
+        const x = this.hero.x - e.x, y = this.hero.y - e.y, along = exact.cos(e.angle) * x + exact.sin(e.angle) * y, side = Math.abs(-exact.sin(e.angle) * x + exact.cos(e.angle) * y);
         if (along > -20 && along <= atk.length && side <= atk.width / 2) this.hurt(atk.damage, atk.type);
         topple(this, e, true);
         break;
@@ -1904,10 +1905,10 @@ export class World {
     if (atk.kind !== 'charge') return;
     const h = this.hero;
     e.t -= dt;
-    e.x += Math.cos(e.angle) * atk.speed * dt;
-    e.y += Math.sin(e.angle) * atk.speed * dt;
+    e.x += exact.cos(e.angle) * atk.speed * dt;
+    e.y += exact.sin(e.angle) * atk.speed * dt;
     // Le même couloir que celui dessiné à l'annonce.
-    if (!e.struck && Math.hypot(h.x - e.x, h.y - e.y) <= atk.width / 2) {
+    if (!e.struck && exact.hypot(h.x - e.x, h.y - e.y) <= atk.width / 2) {
       e.struck = true;
       this.hurt(atk.damage, atk.type);
     }
@@ -1915,7 +1916,7 @@ export class World {
     const before = { x: e.x, y: e.y };
     this.collide(e, e.def.radius);
     // Un vrai choc de face, pas un frôlement.
-    if ((before.x - e.x) * Math.cos(e.angle) + (before.y - e.y) * Math.sin(e.angle) > atk.speed * dt * 0.6) {
+    if ((before.x - e.x) * exact.cos(e.angle) + (before.y - e.y) * exact.sin(e.angle) > atk.speed * dt * 0.6) {
       e.state = 'stagger';
       e.t = atk.crashStagger;
       this.events.push({ type: 'crash', x: e.x, y: e.y });
@@ -1932,10 +1933,10 @@ export class World {
     const h = this.hero, atk = e.def.attack;
     if (!e.again || h.dead) return false;
     e.again--;
-    if (Math.hypot(h.x - e.x, h.y - e.y) > atk.triggerRange || (this.zone && !this.zone.map.clear(e.x, e.y, h.x, h.y, e.def.radius * 0.7))) return false;
+    if (exact.hypot(h.x - e.x, h.y - e.y) > atk.triggerRange || (this.zone && !this.zone.map.clear(e.x, e.y, h.x, h.y, e.def.radius * 0.7))) return false;
     e.state = 'windup';
     e.t = atk.telegraph;
-    e.angle = Math.atan2(h.y - e.y, h.x - e.x);
+    e.angle = exact.atan2(h.y - e.y, h.x - e.x);
     e.targetX = h.x; e.targetY = h.y;
     this.events.push({ type: 'telegraph', x: h.x, y: h.y });
     return true;
@@ -1950,7 +1951,7 @@ export class World {
     e.t -= dt;
     if (e.t > 0) return;
     this.events.push({ type: 'slam', x: e.targetX, y: e.targetY, radius: atk.radius, element: atk.type });
-    if (Math.hypot(h.x - e.targetX, h.y - e.targetY) <= atk.radius) this.hurt(atk.damage, atk.type);
+    if (exact.hypot(h.x - e.targetX, h.y - e.targetY) <= atk.radius) this.hurt(atk.damage, atk.type);
     if (this.encore(e)) return;
     e.state = 'recover';
     e.t = atk.recover;
@@ -1960,7 +1961,7 @@ export class World {
   private pepper(e: Enemy, atk: Extract<AttackDef, { kind: 'lob' }>): void {
     const turn = this.rng.range(0, Math.PI * 2), n = (atk.count ?? 1) - 1;
     for (let i = 0; i < n; i++) {
-      const a = turn + (i / n) * Math.PI * 2, x = e.targetX + Math.cos(a) * (atk.spread ?? 0), y = e.targetY + Math.sin(a) * (atk.spread ?? 0);
+      const a = turn + (i / n) * Math.PI * 2, x = e.targetX + exact.cos(a) * (atk.spread ?? 0), y = e.targetY + exact.sin(a) * (atk.spread ?? 0);
       if (this.isFree(x, y, 10)) this.hazards.push({ x, y, t: atk.telegraph + i * 0.15, telegraph: atk.telegraph, radius: atk.radius * 0.8, inner: 0, damage: atk.damage, type: atk.type });
     }
   }
@@ -2041,13 +2042,13 @@ export class World {
         z.x = a.from.x; z.y = a.from.y; a.x = a.to.x; a.y = a.to.y;
         if (z.t > 0) return true;
         const dx = a.x - z.x, dy = a.y - z.y, l2 = dx * dx + dy * dy || 1, k = Math.max(0, Math.min(1, ((this.hero.x - z.x) * dx + (this.hero.y - z.y) * dy) / l2));
-        if (!a.bitten && Math.hypot(this.hero.x - z.x - dx * k, this.hero.y - z.y - dy * k) < a.width / 2 + this.character.hero.radius * 0.5) { a.bitten = true; this.hurt(z.damage, z.type); }
+        if (!a.bitten && exact.hypot(this.hero.x - z.x - dx * k, this.hero.y - z.y - dy * k) < a.width / 2 + this.character.hero.radius * 0.5) { a.bitten = true; this.hurt(z.damage, z.type); }
         return z.t > -a.left;
       }
       if (z.t > 0) return true;
       if (z.light) {
         this.events.push({ type: 'chillwave', x: z.x, y: z.y });
-        if (Math.hypot(this.hero.x - z.x, this.hero.y - z.y) > z.inner) this.hurt(z.damage, z.type);
+        if (exact.hypot(this.hero.x - z.x, this.hero.y - z.y) > z.inner) this.hurt(z.damage, z.type);
         z.t += z.telegraph = z.light.every;
         return z.light.left > z.light.every * 0.5;
       }
@@ -2059,7 +2060,7 @@ export class World {
       }
       if (z.gadget) { spring(this, z); return false; }
       if (!z.screened) this.events.push({ type: 'slam', x: z.x, y: z.y, radius: z.radius, element: z.type });
-      const d = Math.hypot(this.hero.x - z.x, this.hero.y - z.y);
+      const d = exact.hypot(this.hero.x - z.x, this.hero.y - z.y);
       if (z.screened && (sheltered(this.obstacles, z.x, z.y, this.hero) || (this.zone && !this.zone.map.sees(z.x, z.y, this.hero.x, this.hero.y)))) return false;
       if (d <= z.radius && d >= z.inner) this.hurt(z.damage, z.type);
       return false;
@@ -2094,7 +2095,7 @@ export class World {
       if (solid && e.state !== 'active') {
         const dx = e.x - h.x, dy = e.y - h.y;
         const min = e.def.radius + this.character.hero.radius;
-        const d = Math.hypot(dx, dy) || 0.01;
+        const d = exact.hypot(dx, dy) || 0.01;
         // C'est le héros qui cède devant un boss.
         if (d < min && (e.boss || e.def.rooted)) { h.x -= (dx / d) * (min - d); h.y -= (dy / d) * (min - d); this.collide(h, this.character.hero.radius); }
         else if (d < min) { e.x += (dx / d) * (min - d); e.y += (dy / d) * (min - d); }
@@ -2107,13 +2108,13 @@ export class World {
     for (const o of this.obstacles) {
       const dx = body.x - o.x, dy = body.y - o.y;
       const min = o.r + radius;
-      const d = Math.hypot(dx, dy) || 0.01;
+      const d = exact.hypot(dx, dy) || 0.01;
       if (d >= min) continue;
       // Un rocher contre une haie : on ressort du côté libre le plus proche, jamais dans la haie.
-      const angle = Math.atan2(dy, dx);
+      const angle = exact.atan2(dy, dx);
       for (let i = 0; i < 16; i++) {
         const a = angle + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 8);
-        body.x = o.x + Math.cos(a) * min; body.y = o.y + Math.sin(a) * min;
+        body.x = o.x + exact.cos(a) * min; body.y = o.y + exact.sin(a) * min;
         if (!this.zone?.map.solidAt(body.x, body.y)) break;
       }
     }
@@ -2141,11 +2142,11 @@ export class World {
         if (!this.zone && Math.abs(p.x) > ARENA) p.vx = -p.vx;
         if (!this.zone && Math.abs(p.y) > ARENA) p.vy = -p.vy;
         this.grid.query(p.x, p.y, 20, (e) => {
-          if (Math.hypot(e.x - p.x, e.y - p.y) < e.def.radius) p.ttl -= dt;
+          if (exact.hypot(e.x - p.x, e.y - p.y) < e.def.radius) p.ttl -= dt;
         });
       } else if (this.blocked(p)) {
         // Une flèche fend la haie comme un coup d'épée.
-        if (p.owner === 'hero' && this.hideout && Math.hypot(this.hideout.door.x - p.x, this.hideout.door.y - p.y) < 50) knockHedge(this, this.hideout);
+        if (p.owner === 'hero' && this.hideout && exact.hypot(this.hideout.door.x - p.x, this.hideout.door.y - p.y) < 50) knockHedge(this, this.hideout);
         if (!this.bounce(p) && !skim(this, p)) {
           p.ttl = 0;
           if (p.owner === 'hero' && p.skill !== 'sillon' && p.skill !== 'rature' && p.skill !== 'boule_neige' && p.skill !== 'poulpe') this.events.push({ type: 'thud', x: p.px, y: p.py });
@@ -2175,14 +2176,14 @@ export class World {
         // Une flèche reste plantée dans la boule géante.
         if (arrow && p.seen.has(BALL)) p.ttl = 0;
       }
-      else if (!h.dead && Math.hypot(h.x - p.x, h.y - p.y) < p.radius + this.character.hero.radius * 0.8) {
+      else if (!h.dead && exact.hypot(h.x - p.x, h.y - p.y) < p.radius + this.character.hero.radius * 0.8) {
         // Un tir esquivé traverse le héros.
         if (h.invulnerable <= 0) p.ttl = 0;
         this.hurt(p.damage, p.type);
       }
       if (p.ttl <= 0 && p.skips > 0) skim(this, p);
       if (p.ttl <= 0 && p.owner === 'hero' && !p.back && this.character.has('waveReturn')) {
-        const d = Math.hypot(h.x - p.x, h.y - p.y) || 1, speed = Math.hypot(p.vx, p.vy);
+        const d = exact.hypot(h.x - p.x, h.y - p.y) || 1, speed = exact.hypot(p.vx, p.vy);
         Object.assign(p, { back: true, x: p.px, y: p.py, vx: ((h.x - p.x) / d) * speed, vy: ((h.y - p.y) / d) * speed, ttl: d / speed });
         p.seen.clear();
       }
@@ -2206,6 +2207,6 @@ export class World {
 
   private blocked(p: Projectile): boolean {
     if (this.zone ? this.zone.map.tallAt(p.x, p.y) : Math.abs(p.x) > ARENA || Math.abs(p.y) > ARENA) return true;
-    return p.owner === 'enemy' && this.obstacles.some((o) => Math.hypot(o.x - p.x, o.y - p.y) < o.r);
+    return p.owner === 'enemy' && this.obstacles.some((o) => exact.hypot(o.x - p.x, o.y - p.y) < o.r);
   }
 }

@@ -1,3 +1,4 @@
+import * as exact from './exact';
 export const TILE = 62;
 
 const NEIGHBOURS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]] as const;
@@ -62,7 +63,7 @@ export class TileMap {
 
   /** Vrai si seuls des murets coupent la ligne droite entre deux points. */
   hurdles(x0: number, y0: number, x1: number, y1: number): boolean {
-    const n = Math.ceil((Math.hypot(x1 - x0, y1 - y0) || 1) / 16);
+    const n = Math.ceil((exact.hypot(x1 - x0, y1 - y0) || 1) / 16);
     let found = false;
     for (let i = 0; i <= n; i++) {
       const x = x0 + ((x1 - x0) * i) / n, y = y0 + ((y1 - y0) * i) / n;
@@ -93,7 +94,7 @@ export class TileMap {
         const left = tx * TILE, top = ty * TILE;
         const dx = body.x - Math.max(left, Math.min(left + TILE, body.x));
         const dy = body.y - Math.max(top, Math.min(top + TILE, body.y));
-        const d = Math.hypot(dx, dy);
+        const d = exact.hypot(dx, dy);
         if (d >= r) continue;
         touched = true;
         if (d > 0) {
@@ -122,7 +123,7 @@ export class TileMap {
       for (let j = -ring; j <= ring; j++) for (let i = -ring; i <= ring; i++) {
         if (this.isSolid(tx + i, ty + j)) continue;
         const px = Math.max((tx + i) * TILE + inset, Math.min((tx + i + 1) * TILE - inset, body.x)), py = Math.max((ty + j) * TILE + inset, Math.min((ty + j + 1) * TILE - inset, body.y));
-        const d = Math.hypot(px - body.x, py - body.y);
+        const d = exact.hypot(px - body.x, py - body.y);
         if (d < best) { best = d; x = px; y = py; }
       }
     }
@@ -132,7 +133,7 @@ export class TileMap {
   /** Vrai si un corps de rayon `r` peut aller en ligne droite d'un point à l'autre. `over` : en l'air, les murets ne comptent pas. */
   clear(x0: number, y0: number, x1: number, y1: number, r = 0, over = false): boolean {
     const shut = (x: number, y: number) => (over ? this.wallAt(x, y) : this.solidAt(x, y));
-    const d = Math.hypot(x1 - x0, y1 - y0) || 1;
+    const d = exact.hypot(x1 - x0, y1 - y0) || 1;
     const nx = (-(y1 - y0) / d) * r, ny = ((x1 - x0) / d) * r;
     const n = Math.ceil(d / 16);
     for (let i = 0; i <= n; i++) {
@@ -144,7 +145,7 @@ export class TileMap {
 
   /** Vrai si rien n'arrête le regard ni un tir entre deux points. L'eau ne compte pas. */
   sees(x0: number, y0: number, x1: number, y1: number): boolean {
-    const n = Math.ceil((Math.hypot(x1 - x0, y1 - y0) || 1) / 16);
+    const n = Math.ceil((exact.hypot(x1 - x0, y1 - y0) || 1) / 16);
     for (let i = 0; i <= n; i++) if (this.tallAt(x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n)) return false;
     return true;
   }
@@ -188,7 +189,7 @@ export class TileMap {
       const d = this.dist[(ty + dy) * this.width + tx + dx]!;
       if (d === UNREACHED) continue;
       const p = { x: (tx + dx + 0.5) * TILE, y: (ty + dy + 0.5) * TILE };
-      const score = d + Math.min(0.9, Math.hypot(p.x - from.x, p.y - from.y) / 2000);
+      const score = d + Math.min(0.9, exact.hypot(p.x - from.x, p.y - from.y) / 2000);
       if (d > this.distanceAt(x, y) && score > best) { best = score; found = p; }
     }
     return found;

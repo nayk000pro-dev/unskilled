@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { GameData } from '../data';
 import type { Cost } from '../data/schemas';
 import { TILE } from './map';
@@ -57,7 +58,7 @@ export function placeEvents(data: GameData, zone: Zone, rng: Rng, level: number)
         for (let x = (r.gx * zone.roomSize) + TILE * 2.5; x < (r.gx + 1) * zone.roomSize - TILE * 2; x += TILE) {
           let open = true;
           for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) open &&= !zone.map.solidAt(x + i * TILE, y + j * TILE);
-          if (open && zone.obstacles.every((o) => Math.hypot(o.x - x, o.y - y) > o.r + 80) && zone.spawns.every((s) => Math.hypot(s.x - x, s.y - y) > 110)) spots.push({ x, y });
+          if (open && zone.obstacles.every((o) => exact.hypot(o.x - x, o.y - y) > o.r + 80) && zone.spawns.every((s) => exact.hypot(s.x - x, s.y - y) > 110)) spots.push({ x, y });
         }
       }
     }
@@ -85,9 +86,9 @@ export function placeEvents(data: GameData, zone: Zone, rng: Rng, level: number)
       continue;
     }
     // La boule géante attend près d'une meute à écraser.
-    const crowded = id === 'ball' ? spots.filter((p) => zone.spawns.some((s) => Math.hypot(s.x - p.x, s.y - p.y) < 420 && zone.map.clear(p.x, p.y, s.x, s.y, 30))) : [];
+    const crowded = id === 'ball' ? spots.filter((p) => zone.spawns.some((s) => exact.hypot(s.x - p.x, s.y - p.y) < 420 && zone.map.clear(p.x, p.y, s.x, s.y, 30))) : [];
     // Le feu, lui, veut de la place tout autour.
-    const wide = id === 'camp' ? spots.filter((p) => Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4).every((a) => zone.map.clear(p.x, p.y, p.x + Math.cos(a) * 200, p.y + Math.sin(a) * 200))) : [];
+    const wide = id === 'camp' ? spots.filter((p) => Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4).every((a) => zone.map.clear(p.x, p.y, p.x + exact.cos(a) * 200, p.y + exact.sin(a) * 200))) : [];
     const best = crowded.length > 0 ? crowded : wide;
     const spot = rng.pick(best.length > 0 ? best : spots);
     if (id === 'treasure') { zone.treasure = spot; continue; }
@@ -106,10 +107,10 @@ export const stands = (w: World): Stand[] => [w.altar, w.camp, w.race, w.cart, w
 /** Ce que l'autel répond à un héros proche. */
 export function altarMood(w: World, a: Stand | null = w.altar): 'far' | 'busy' | 'poor' | 'ready' {
   const def = w.data.events.altar, h = w.hero;
-  if (!a || a.state !== 'open' || h.dead || Math.hypot(a.x - h.x, a.y - h.y) > def.reach) return 'far';
+  if (!a || a.state !== 'open' || h.dead || exact.hypot(a.x - h.x, a.y - h.y) > def.reach) return 'far';
   const size = w.zone!.roomSize, cell = (v: number) => Math.floor(v / size);
   // Les monstres de sa salle, et ceux qui poursuivent le héros. Une meute endormie derrière la haie ne gêne pas.
-  if (w.enemies.some((e) => e.alive && !e.treasure && (e.state === 'sleep' ? cell(e.x) === cell(a.x) && cell(e.y) === cell(a.y) : Math.hypot(e.x - a.x, e.y - a.y) < def.calm))) return 'busy';
+  if (w.enemies.some((e) => e.alive && !e.treasure && (e.state === 'sleep' ? cell(e.x) === cell(a.x) && cell(e.y) === cell(a.y) : exact.hypot(e.x - a.x, e.y - a.y) < def.calm))) return 'busy';
   return a === w.altar && w.altar.wager === 'epluchures' && !affordable(w, def.wagers.epluchures.price) ? 'poor' : 'ready';
 }
 
@@ -172,8 +173,8 @@ export function call(w: World, a: { x: number; y: number }, kinds: readonly stri
     let x = a.x, y = a.y;
     for (let t = 0; t < 60; t++) {
       const angle = w.rng.range(0, Math.PI * 2), d = w.rng.range(130, 300);
-      x = a.x + Math.cos(angle) * d; y = a.y + Math.sin(angle) * d;
-      if (w.zone!.map.clear(a.x, a.y, x, y, 24) && Math.hypot(x - h.x, y - h.y) > 170) break;
+      x = a.x + exact.cos(angle) * d; y = a.y + exact.sin(angle) * d;
+      if (w.zone!.map.clear(a.x, a.y, x, y, 24) && exact.hypot(x - h.x, y - h.y) > 170) break;
       x = a.x; y = a.y;
     }
     const chosen: string[] = [];
@@ -256,10 +257,10 @@ export function stepTreasure(w: World, e: Enemy, dt: number): void {
   if (t.breath < -def.breath) t.breath = def.run;
   if (e.state === 'stagger') { e.t -= dt; if (e.t <= 0) e.state = 'approach'; return; }
   if (t.breath < 0) return;
-  if (t.to && Math.hypot(t.to.x - e.x, t.to.y - e.y) < 8) t.to = null;
+  if (t.to && exact.hypot(t.to.x - e.x, t.to.y - e.y) < 8) t.to = null;
   if (!t.to || (map && map.distanceAt(t.to.x, t.to.y) < map.distanceAt(e.x, e.y))) t.to = map ? map.away(e.x, e.y, h) : { x: e.x * 2 - h.x, y: e.y * 2 - h.y };
   if (!t.to) return;
-  const dx = t.to.x - e.x, dy = t.to.y - e.y, d = Math.hypot(dx, dy) || 1, go = Math.min(d, e.def.speed * w.grip(e) * dt);
+  const dx = t.to.x - e.x, dy = t.to.y - e.y, d = exact.hypot(dx, dy) || 1, go = Math.min(d, e.def.speed * w.grip(e) * dt);
   e.x += (dx / d) * go; e.y += (dy / d) * go;
 }
 

@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { BossAttack } from '../data/schemas';
 import { type BossArena, untouchable } from './boss';
 import type { Buoy, Enemy, Hazard, Hero } from './types';
@@ -11,7 +12,7 @@ const MERCY = 0.45;
 type Of<K extends BossAttack['kind']> = Extract<BossAttack, { kind: K }>;
 
 /** Vrai si le héros se déplace de lui-même. Le petit pas d'un coup et le courant ne comptent pas. */
-const restless = (w: BossArena, h: Hero): boolean => h.roll !== null || h.jump !== null || w.darting() || (h.moving && Math.hypot(h.x - h.px, h.y - h.py) > 0.5);
+const restless = (w: BossArena, h: Hero): boolean => h.roll !== null || h.jump !== null || w.darting() || (h.moving && exact.hypot(h.x - h.px, h.y - h.py) > 0.5);
 
 /** « Soleil ! » : il se retourne et sanctionne le premier qui bouge. Si personne ne bouge, il en reste tout bête. */
 export function watch(w: BossArena, e: Enemy, a: Of<'statue'>, damage: number, dt: number): void {
@@ -39,13 +40,13 @@ export function stepBuoys(w: BossArena, e: Enemy, a: Of<'boomerang'>, damage: nu
   b.tick -= dt;
   b.buoys = b.buoys.filter((o) => {
     o.d += a.speed * dt * (o.home ? -1 : 1);
-    o.x = o.fromX + Math.cos(o.angle) * o.d;
-    o.y = o.fromY + Math.sin(o.angle) * o.d;
+    o.x = o.fromX + exact.cos(o.angle) * o.d;
+    o.y = o.fromY + exact.sin(o.angle) * o.d;
     if (!o.home && (o.d >= a.length || (o.d > e.def.radius && !w.isFree(o.x, o.y, 14)))) {
       o.home = true;
       w.events.push({ type: 'buoy_turn', x: o.x, y: o.y });
     }
-    if (b.tick <= 0 && Math.hypot(h.x - o.x, h.y - o.y) <= a.width / 2) { b.tick = MERCY; w.hurt(a.damage * damage, a.type); }
+    if (b.tick <= 0 && exact.hypot(h.x - o.x, h.y - o.y) <= a.width / 2) { b.tick = MERCY; w.hurt(a.damage * damage, a.type); }
     return !o.home || o.d > 0;
   });
   if (b.buoys.length > 0) return;
@@ -61,7 +62,7 @@ export function whirls(w: BossArena, a: Of<'whirl'>, damage: number): void {
   for (let i = 0; i < a.count; i++) {
     let at = { x: h.x, y: h.y };
     for (let tries = 0; tries < 24; tries++) {
-      const turn = first + (i / a.count) * Math.PI * 2 + tries * 0.26, x = h.x + Math.cos(turn) * a.distance, y = h.y + Math.sin(turn) * a.distance;
+      const turn = first + (i / a.count) * Math.PI * 2 + tries * 0.26, x = h.x + exact.cos(turn) * a.distance, y = h.y + exact.sin(turn) * a.distance;
       if (w.isFree(x, y, 50)) { at = { x, y }; break; }
     }
     w.hazards.push({ ...at, t: a.telegraph, telegraph: a.telegraph, radius: a.radius, inner: 0, damage: a.damage * damage, type: a.type, pull: { reach: a.reach, speed: a.pull } });
@@ -70,7 +71,7 @@ export function whirls(w: BossArena, a: Of<'whirl'>, damage: number): void {
 
 /** Le courant entraîne le héros vers le centre. Une roulade s'en arrache. */
 export function drag(w: Pick<BossArena, 'hero' | 'collide'>, z: Hazard, radius: number, dt: number): void {
-  const h = w.hero, dx = z.x - h.x, dy = z.y - h.y, d = Math.hypot(dx, dy);
+  const h = w.hero, dx = z.x - h.x, dy = z.y - h.y, d = exact.hypot(dx, dy);
   if (!z.pull || h.dead || h.roll || d > z.pull.reach || d < 4) return;
   const step = Math.min(d, z.pull.speed * dt);
   h.x += (dx / d) * step;
@@ -84,7 +85,7 @@ export function whistle(w: World, dt: number): void {
   for (const [id, left] of t.stunned) { if (left - dt > 0) t.stunned.set(id, left - dt); else t.stunned.delete(id); }
   t.whistle = Math.max(0, t.whistle - dt);
   if (t.whistle > 0 || h.dead || !w.character.has('whistle')) return;
-  const near = w.enemies.filter((e) => e.alive && e.state !== 'sleep' && !untouchable(e) && !e.treasure && Math.hypot(e.x - h.x, e.y - h.y) < WHISTLE.reach);
+  const near = w.enemies.filter((e) => e.alive && e.state !== 'sleep' && !untouchable(e) && !e.treasure && exact.hypot(e.x - h.x, e.y - h.y) < WHISTLE.reach);
   if (!near.some((e) => e.state === 'windup')) return;
   t.whistle = WHISTLE.every;
   for (const e of near) {

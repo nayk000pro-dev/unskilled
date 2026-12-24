@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import { squirt } from './holiday';
 import type { HitDef, SkillDef } from '../data/schemas';
 import type { Action, Combo, Minion, Rune, Storm } from './types';
@@ -54,7 +55,7 @@ const chained = (hit: HitDef, k: number, combo: Combo): HitDef => {
 };
 
 /** Vrai si le point est dans une flaque d'encre. */
-export const inPuddle = (w: World, x: number, y: number): boolean => w.storms.some((s) => puddle(s) && Math.hypot(s.x - x, s.y - y) < s.radius);
+export const inPuddle = (w: World, x: number, y: number): boolean => w.storms.some((s) => puddle(s) && exact.hypot(s.x - x, s.y - y) < s.radius);
 
 // --- Pose ------------------------------------------------------------------------------------
 
@@ -123,7 +124,7 @@ export function trigger(w: World, touches: (x: number, y: number, r: number) => 
 }
 
 const spread = (w: World, x: number, y: number, radius: number, combo: Combo, keep: boolean): void =>
-  trigger(w, (zx, zy, r) => Math.hypot(zx - x, zy - y) < radius + r * 0.9, combo, keep);
+  trigger(w, (zx, zy, r) => exact.hypot(zx - x, zy - y) < radius + r * 0.9, combo, keep);
 
 function erupt(w: World, s: Storm, combo: Combo, keep: boolean): void {
   const skill = w.skill('flaque');
@@ -155,7 +156,7 @@ export function stepRunes(w: World, dt: number): void {
     r.t -= dt; r.arm -= dt; r.age += dt;
     if (r.fuse !== undefined) r.fuse -= dt;
     const lit = r.fuse !== undefined && r.fuse <= 0;
-    const stepped = r.fuse === undefined && r.arm <= 0 && w.enemies.some((e) => e.alive && !untouchable(e) && e.state !== 'sleep' && Math.hypot(e.x - r.x, e.y - r.y) < skill.trigger + e.def.radius);
+    const stepped = r.fuse === undefined && r.arm <= 0 && w.enemies.some((e) => e.alive && !untouchable(e) && e.state !== 'sleep' && exact.hypot(e.x - r.x, e.y - r.y) < skill.trigger + e.def.radius);
     if (r.t <= 0 && r.fuse === undefined) r.done = true;
     if (!lit && !stepped) continue;
     const combo = (lit && r.combo) || { n: 0 };
@@ -169,9 +170,9 @@ export function stepRunes(w: World, dt: number): void {
 
 /** Rature : la vague fait éclater les zones qu'elle raye, et grandir les créatures. */
 export function crossOut(w: World, x: number, y: number, radius: number, combo: Combo): void {
-  trigger(w, (zx, zy, r) => Math.hypot(zx - x, zy - y) < radius + r * 0.6, combo);
+  trigger(w, (zx, zy, r) => exact.hypot(zx - x, zy - y) < radius + r * 0.6, combo);
   for (const m of w.minions) {
-    if (m.giant > INK.giant.seconds - 0.5 || Math.hypot(m.x - x, m.y - y) > radius + 16) continue;
+    if (m.giant > INK.giant.seconds - 0.5 || exact.hypot(m.x - x, m.y - y) > radius + 16) continue;
     if (m.giant <= 0) w.events.push({ type: 'grow', x: m.x, y: m.y });
     m.giant = INK.giant.seconds;
     m.next = Math.min(m.next, 0.1);
@@ -181,7 +182,7 @@ export function crossOut(w: World, x: number, y: number, radius: number, combo: 
 /** Siphon : il traîne les autres zones vers son centre, puis les fait éclater en se refermant. */
 export function stepSiphon(w: World, s: Storm, dt: number): void {
   const pull = (z: { x: number; y: number }): void => {
-    const dx = s.x - z.x, dy = s.y - z.y, d = Math.hypot(dx, dy);
+    const dx = s.x - z.x, dy = s.y - z.y, d = exact.hypot(dx, dy);
     if (d < 30 || d > s.radius * 1.7) return;
     const go = Math.min(d - 30, INK.drag * dt);
     z.x += (dx / d) * go; z.y += (dy / d) * go;
@@ -232,11 +233,11 @@ export function stepMinions(w: World, dt: number): void {
     m.next -= dt * (inPuddle(w, m.x, m.y) ? 2 : 1);
     let best: { x: number; y: number; r: number } | null = null, near = SIGHT;
     for (const e of w.enemies) {
-      const d = Math.hypot(e.x - m.x, e.y - m.y);
+      const d = exact.hypot(e.x - m.x, e.y - m.y);
       if (!e.alive || untouchable(e) || e.state === 'sleep' || d >= near || (w.zone && !w.zone.map.clear(m.x, m.y, e.x, e.y, 10))) continue;
       near = d; best = { x: e.x, y: e.y, r: e.def.radius };
     }
-    const far = Math.hypot(h.x - m.x, h.y - m.y);
+    const far = exact.hypot(h.x - m.x, h.y - m.y);
     if (far > LEASH || (!best && far > 90 && w.zone && !w.zone.map.clear(m.x, m.y, h.x, h.y, 10))) {
       // Perdue en route, elle reparaît aux pieds de l'Encrière.
       Object.assign(m, { x: h.x, y: h.y, px: h.x, py: h.y });
@@ -244,11 +245,11 @@ export function stepMinions(w: World, dt: number): void {
     }
     // Sans proie, chacune garde sa place autour d'elle.
     const turn = (i / Math.max(1, w.minions.length)) * Math.PI * 2 + 0.6;
-    const goal = best ?? { x: h.x + Math.cos(turn) * 55, y: h.y + Math.sin(turn) * 55, r: 0 };
-    const dx = goal.x - m.x, dy = goal.y - m.y, d = Math.hypot(dx, dy) || 1;
+    const goal = best ?? { x: h.x + exact.cos(turn) * 55, y: h.y + exact.sin(turn) * 55, r: 0 };
+    const dx = goal.x - m.x, dy = goal.y - m.y, d = exact.hypot(dx, dy) || 1;
     const stop = best ? goal.r + 14 : 8;
     if (d > stop) {
-      m.angle = Math.atan2(dy, dx);
+      m.angle = exact.atan2(dy, dx);
       const go = Math.min(d - stop, skill.speed * dt);
       m.x += (dx / d) * go; m.y += (dy / d) * go;
       w.collide(m, 10);
@@ -257,7 +258,7 @@ export function stepMinions(w: World, dt: number): void {
     if (!best || m.next > 0 || d > goal.r + reach) return;
     m.next = skill.tick;
     m.lunge = 0.18;
-    m.angle = Math.atan2(dy, dx);
+    m.angle = exact.atan2(dy, dx);
     w.source = 'gribouillis';
     const power = (w.character.has('inkPack') ? INK.pack.power : 1) * (big ? INK.giant.damage : 1);
     // Une géante balaie tout ce qu'elle atteint.

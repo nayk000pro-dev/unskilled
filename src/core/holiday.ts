@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { HitDef } from '../data/schemas';
 import { untouchable } from './boss';
 import { whistle } from './lifeguard';
@@ -25,7 +26,7 @@ export interface Trip { brolly: (Point & { t: number }) | null; brollyRest: numb
 export const pack = (): Trip => ({ brolly: null, brollyRest: 0, walked: 0, ballRest: 0, hops: [], skills: 0, skillRest: 0, tides: [], whistle: 0, stunned: new Map() });
 
 /** Sous le parasol planté par le Bob. */
-export const covered = (w: Pick<World, 'trip'>, at: Point): boolean => w.trip.brolly !== null && Math.hypot(w.trip.brolly.x - at.x, w.trip.brolly.y - at.y) < TRIP.brolly.radius;
+export const covered = (w: Pick<World, 'trip'>, at: Point): boolean => w.trip.brolly !== null && exact.hypot(w.trip.brolly.x - at.x, w.trip.brolly.y - at.y) < TRIP.brolly.radius;
 
 export function rollEnds(w: World): void {
   const t = w.trip;
@@ -51,7 +52,7 @@ export function tripHit(w: World, e: Enemy, crit: boolean): void {
 
 /** Le ballon part vers l'ennemi le plus proche, un autre si possible. */
 function hop(w: World, from: Point, last: number | null, left: number): void {
-  const far = (o: Enemy) => Math.hypot(o.x - from.x, o.y - from.y);
+  const far = (o: Enemy) => exact.hypot(o.x - from.x, o.y - from.y);
   const near = w.enemies.filter((o) => o.alive && o.state !== 'sleep' && !untouchable(o) && far(o) < TRIP.ball.reach && (!w.zone || w.zone.map.sees(from.x, from.y, o.x, o.y))).sort((a, b) => far(a) - far(b));
   const to = near.find((o) => o.id !== last) ?? near[0];
   if (to) w.trip.hops.push({ from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, id: to.id, t: 0, left });
@@ -80,12 +81,12 @@ export function squirt(w: World, at: Point): void {
 /** L'Arc-en-Palmier : une flèche perdue ricoche une fois vers l'ennemi le plus proche. */
 export function skim(w: World, p: Projectile): boolean {
   if (p.skips <= 0 || p.pierce < 0) return false;
-  const far = (o: Enemy) => Math.hypot(o.x - p.px, o.y - p.py);
+  const far = (o: Enemy) => exact.hypot(o.x - p.px, o.y - p.py);
   const to = w.enemies.filter((o) => o.alive && o.state !== 'sleep' && !untouchable(o) && far(o) < TRIP.palm.reach && (!w.zone || w.zone.map.sees(p.px, p.py, o.x, o.y))).sort((a, b) => far(a) - far(b))[0];
   if (!to) return false;
   p.skips--;
-  const speed = Math.hypot(p.vx, p.vy), a = Math.atan2(to.y - p.py, to.x - p.px);
-  Object.assign(p, { x: p.px, y: p.py, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, ttl: far(to) / speed + 0.12, hit: { ...p.hit!, damage: p.hit!.damage * (1 + TRIP.palm.more) } });
+  const speed = exact.hypot(p.vx, p.vy), a = exact.atan2(to.y - p.py, to.x - p.px);
+  Object.assign(p, { x: p.px, y: p.py, vx: exact.cos(a) * speed, vy: exact.sin(a) * speed, ttl: far(to) / speed + 0.12, hit: { ...p.hit!, damage: p.hit!.damage * (1 + TRIP.palm.more) } });
   p.seen.clear();
   w.events.push({ type: 'trip', what: 'skim', x: p.x, y: p.y });
   return true;
@@ -100,7 +101,7 @@ export function stepTrip(w: World, dt: number): void {
   if (t.brolly && (t.brolly.t -= dt) <= 0) t.brolly = null;
   if (w.character.has('clap')) {
     const before = t.walked;
-    t.walked = Math.min(TRIP.clap.walk, t.walked + Math.hypot(h.x - h.px, h.y - h.py));
+    t.walked = Math.min(TRIP.clap.walk, t.walked + exact.hypot(h.x - h.px, h.y - h.py));
     if (before < TRIP.clap.walk && t.walked >= TRIP.clap.walk) w.events.push({ type: 'trip', what: 'ready', x: h.x, y: h.y });
   }
   for (const b of t.hops.splice(0)) {
@@ -117,7 +118,7 @@ export function stepTrip(w: World, dt: number): void {
 
 /** La vague pousse à l'aller, puis ramène les ennemis en se retirant. */
 function roll(w: World, s: Tide, dt: number): void {
-  const def = TRIP.tide, cos = Math.cos(s.angle), sin = Math.sin(s.angle);
+  const def = TRIP.tide, cos = exact.cos(s.angle), sin = exact.sin(s.angle);
   s.d += def.speed * dt * (s.home ? -1 : 1);
   const blocked = w.zone?.map.solidAt(s.x + cos * (s.d + TILE / 2), s.y + sin * (s.d + TILE / 2)) ?? false;
   const hit: HitDef = { damage: def.damage * (s.home ? def.back : 1), knockback: s.home ? 120 : 230, stagger: 0.8, fury: 0, hitstopMs: 0 };

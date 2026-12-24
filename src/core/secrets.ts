@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { GameData } from '../data';
 import { call, prize, type Stand, TREASURE } from './events';
 import type { Item } from './items';
@@ -59,7 +60,7 @@ export interface Riddle extends RiddlePlan {
   up: boolean[]; paired: boolean[]; misses: number;
 }
 
-const far = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+const far = (a: Point, b: Point) => exact.hypot(a.x - b.x, a.y - b.y);
 const DIRS = [[-1, 0], [0, -1], [1, 0], [0, 1]] as const;
 /** Repères des coups déjà comptés, à côté des identifiants des monstres. */
 const HEDGE = -100, SPOT = -101, PINATA = -102;
@@ -120,7 +121,7 @@ function puzzle(data: GameData, zone: Zone, rng: Rng, level: number): RiddlePlan
     // Carillon : une cloche de chaque côté. Seaux : deux rangs de trois. Les autres : en rang, face au joueur.
     const deep = (k: number) => (kind === 'paires' ? (Math.floor(k / wide) - 0.5) * gap * Math.SQRT1_2 : 0);
     const spots = Array.from({ length: count }, (_, k) => (kind === 'carillon'
-      ? { x: c.x + Math.cos((k * Math.PI) / 2) * gap, y: c.y + Math.sin((k * Math.PI) / 2) * gap }
+      ? { x: c.x + exact.cos((k * Math.PI) / 2) * gap, y: c.y + exact.sin((k * Math.PI) / 2) * gap }
       : { x: c.x + ((k % wide) - (wide - 1) / 2) * gap * Math.SQRT1_2 + deep(k), y: c.y - ((k % wide) - (wide - 1) / 2) * gap * Math.SQRT1_2 + deep(k) }));
     // Une haie devant une cloche ou un nain le cacherait.
     const veiled = (s: Point) => [[1, 0], [0, 1], [1, 1], [-0.5, 1], [1, -0.5]].some(([a, b]) => zone.map.tallAt(s.x + a! * TILE, s.y + b! * TILE));
@@ -166,8 +167,8 @@ export function quiet(w: World, r: Riddle): boolean {
 /** Un coup du héros peut fendre la haie, sonner une cloche ou casser un nain. */
 export function tap(w: World, x: number, y: number, range: number, seen: Set<number>, angle = 0, half = Math.PI): void {
   const within = (p: Point, r: number) => {
-    const d = far(p, { x, y }), turn = Math.atan2(p.y - y, p.x - x) - angle;
-    return d <= range + r && (half >= Math.PI || d <= r || Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))) <= half + 0.2);
+    const d = far(p, { x, y }), turn = exact.atan2(p.y - y, p.x - x) - angle;
+    return d <= range + r && (half >= Math.PI || d <= r || Math.abs(exact.atan2(exact.sin(turn), exact.cos(turn))) <= half + 0.2);
   };
   const h = w.hideout, r = w.riddle;
   if (h && !h.open && !seen.has(HEDGE) && within(h.door, 36)) { seen.add(HEDGE); knockHedge(w, h); }
@@ -210,7 +211,7 @@ function seat(w: World, h: Hideout): void {
   const zone = w.data.zones[w.zone!.id]!, ok = (k: string) => { const m = w.data.monsters[k]!; return !m.rooted && m.attack.kind !== 'heal' && m.attack.kind !== 'cheer' && m.attack.kind !== 'summon'; };
   const kinds = [...new Set(zone.packs.filter((p) => (p.level ?? 1) <= w.level).flatMap((p) => p.monsters))].filter(ok), n = w.data.secrets.kinds.gouter.guests;
   for (let i = 0; i < n; i++) {
-    const a = ((i + 0.5) / n) * Math.PI * 2, e = w.spawn(kinds[(i + w.rng.int(0, 1)) % kinds.length]!, h.x + Math.cos(a) * 84, h.y + Math.sin(a) * 84);
+    const a = ((i + 0.5) / n) * Math.PI * 2, e = w.spawn(kinds[(i + w.rng.int(0, 1)) % kinds.length]!, h.x + exact.cos(a) * 84, h.y + exact.sin(a) * 84);
     e.state = 'sleep'; e.guest = true; e.pack = TABLE; e.angle = a + Math.PI;
   }
 }

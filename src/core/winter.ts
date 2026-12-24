@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { HitDef } from '../data/schemas';
 import { call, prize, type Stand, WAGERED } from './events';
 import { SLIDE, type World } from './world';
@@ -32,7 +33,7 @@ export function trackFrom(zone: Zone, from: Point, near: number, far: number): P
   for (const r of zone.rooms) {
     if (r.kind !== 'normal') continue;
     const end = { x: r.gx * zone.roomSize + half, y: r.gy * zone.roomSize + half };
-    if (map.solidAt(end.x, end.y) || zone.obstacles.some((o) => Math.hypot(o.x - end.x, o.y - end.y) < o.r + 40)) continue;
+    if (map.solidAt(end.x, end.y) || zone.obstacles.some((o) => exact.hypot(o.x - end.x, o.y - end.y) < o.r + 40)) continue;
     map.flowTo(end.x, end.y);
     if (!map.reachable(from.x, from.y)) continue;
     const steps: Point[] = [from];
@@ -43,7 +44,7 @@ export function trackFrom(zone: Zone, from: Point, near: number, far: number): P
     for (let i = 0; i < steps.length - 1;) {
       let j = i + 1;
       while (j + 1 < steps.length && map.clear(steps[i]!.x, steps[i]!.y, steps[j + 1]!.x, steps[j + 1]!.y, 26)) j++;
-      total += Math.hypot(steps[j]!.x - steps[i]!.x, steps[j]!.y - steps[i]!.y);
+      total += exact.hypot(steps[j]!.x - steps[i]!.x, steps[j]!.y - steps[i]!.y);
       track.push(steps[j]!);
       i = j;
     }
@@ -57,8 +58,8 @@ export function trackFrom(zone: Zone, from: Point, near: number, far: number): P
 /** Un coup touche aussi la boule, qui part à l'opposé du héros, et le coureur, qui fait un tour sur lui-même. Rend vrai si la boule l'arrête. */
 export function shove(w: World, x: number, y: number, range: number, hit: HitDef, seen: Set<number>, angle: number, half: number): boolean {
   const inside = (p: Point, r: number) => {
-    const d = Math.hypot(p.x - x, p.y - y), turn = Math.atan2(p.y - y, p.x - x) - angle;
-    return d <= range + r && (half >= Math.PI || d <= r || Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))) <= half) && w.zone!.map.clear(x, y, p.x, p.y);
+    const d = exact.hypot(p.x - x, p.y - y), turn = exact.atan2(p.y - y, p.x - x) - angle;
+    return d <= range + r && (half >= Math.PI || d <= r || Math.abs(exact.atan2(exact.sin(turn), exact.cos(turn))) <= half) && w.zone!.map.clear(x, y, p.x, p.y);
   };
   const run = w.race, def = w.data.events.winter;
   if (run?.state === 'running' && run.count <= 0 && run.wary <= 0 && !seen.has(RUNNER) && inside(run.runner, 20)) {
@@ -69,9 +70,9 @@ export function shove(w: World, x: number, y: number, range: number, hit: HitDef
   const b = w.ball, h = w.hero;
   if (!b || seen.has(BALL) || !inside(b, b.r)) return false;
   seen.add(BALL);
-  const heavy = hit.hitstopMs > 0, a = Math.atan2(b.y - h.y, b.x - h.x), speed = heavy ? def.ball.heavy : def.ball.light;
+  const heavy = hit.hitstopMs > 0, a = exact.atan2(b.y - h.y, b.x - h.x), speed = heavy ? def.ball.heavy : def.ball.light;
   // Un petit coup ne freine pas une boule lancée.
-  if (Math.hypot(b.vx, b.vy) < speed + 60 || Math.cos(a) * b.vx + Math.sin(a) * b.vy < 0) { b.vx = Math.cos(a) * speed; b.vy = Math.sin(a) * speed; b.seen = new Set([BALL]); }
+  if (exact.hypot(b.vx, b.vy) < speed + 60 || exact.cos(a) * b.vx + exact.sin(a) * b.vy < 0) { b.vx = exact.cos(a) * speed; b.vy = exact.sin(a) * speed; b.seen = new Set([BALL]); }
   if (b.knocked <= 0) w.events.push({ type: 'ball', what: 'push', x: b.x, y: b.y });
   b.knocked = 0.12;
   return true;
@@ -87,12 +88,12 @@ function stepBall(w: World, dt: number): void {
   if (!b) return;
   b.px = b.x; b.py = b.y;
   b.knocked -= dt;
-  const speed = Math.hypot(b.vx, b.vy);
+  const speed = exact.hypot(b.vx, b.vy);
   if (speed > 12) {
     b.x += b.vx * dt; b.y += b.vy * dt;
     b.turn += (speed * dt) / b.r;
     b.r = Math.min(def.grown, b.r + def.growth * speed * dt);
-    const drag = Math.exp(-(w.slippery(b.x, b.y) ? 0.15 : def.drag) * dt);
+    const drag = exact.exp(-(w.slippery(b.x, b.y) ? 0.15 : def.drag) * dt);
     b.vx *= drag; b.vy *= drag;
     if (speed > def.roll) {
       const source = w.source, size = (b.r - def.radius) / (def.grown - def.radius);
@@ -106,7 +107,7 @@ function stepBall(w: World, dt: number): void {
   // Murs et rochers : elle rebondit, et se fend si le choc est franc.
   const at = { x: b.x, y: b.y };
   w.collide(b, Math.min(b.r, 58));
-  const nx = b.x - at.x, ny = b.y - at.y, n = Math.hypot(nx, ny);
+  const nx = b.x - at.x, ny = b.y - at.y, n = exact.hypot(nx, ny);
   if (n > 0.01) {
     const into = -(b.vx * nx + b.vy * ny) / n;
     if (into > 0) {
@@ -121,7 +122,7 @@ function stepBall(w: World, dt: number): void {
   }
   // À l'arrêt, on ne la traverse pas, mais on la pousse de l'épaule : elle ne bouche jamais un passage.
   if (h.dead || h.roll || speed > def.roll) return;
-  const dx = h.x - b.x, dy = h.y - b.y, d = Math.hypot(dx, dy) || 1, min = b.r * 0.8 + 16;
+  const dx = h.x - b.x, dy = h.y - b.y, d = exact.hypot(dx, dy) || 1, min = b.r * 0.8 + 16;
   if (d >= min) return;
   if (h.moving && speed < NUDGE) { b.vx = (-dx / d) * NUDGE; b.vy = (-dy / d) * NUDGE; }
   h.x = b.x + (dx / d) * min; h.y = b.y + (dy / d) * min;
@@ -150,7 +151,7 @@ export function light(w: World, c: Camp): void {
 function stepCamp(w: World, dt: number): void {
   const c = w.camp, def = w.data.events.winter.camp, h = w.hero;
   if (!c) return;
-  const inside = Math.hypot(h.x - c.x, h.y - c.y) < warmth(w, c);
+  const inside = exact.hypot(h.x - c.x, h.y - c.y) < warmth(w, c);
   if (c.state === 'won' && inside) h.chilled = 0;
   if (c.state !== 'running') return;
   c.left -= dt;
@@ -211,7 +212,7 @@ function stepRace(w: World, dt: number): void {
   if (r.state !== 'running') return;
   if (r.count > 0) {
     // Pas de faux départ : le héros reste derrière la ligne.
-    const dx = h.x - r.x, dy = h.y - r.y, d = Math.hypot(dx, dy) || 1;
+    const dx = h.x - r.x, dy = h.y - r.y, d = exact.hypot(dx, dy) || 1;
     if (d > def.pen) { h.x = r.x + (dx / d) * def.pen; h.y = r.y + (dy / d) * def.pen; w.collide(h, 16); }
     const before = Math.ceil(r.count);
     r.count -= dt;
@@ -219,7 +220,7 @@ function stepRace(w: World, dt: number): void {
     else if (Math.ceil(r.count) < before) w.events.push({ type: 'race', what: 'ready', x: r.x, y: r.y });
     return;
   }
-  if (Math.hypot(h.x - r.end.x, h.y - r.end.y) < def.finish) {
+  if (exact.hypot(h.x - r.end.x, h.y - r.end.y) < def.finish) {
     r.state = 'won';
     w.events.push({ type: 'race', what: 'won', x: r.end.x, y: r.end.y });
     prize(w, r.end, { ...def.prize, gem: r.tries === 1 ? 1 : def.prize.gem });
@@ -230,13 +231,13 @@ function stepRace(w: World, dt: number): void {
   let go = w.character.hero.speed * w.stats.moveSpeed * def.pace * (w.slippery(p.x, p.y) ? SLIDE.speed : 1) * dt;
   r.left += dt;
   while (go > 0 && r.leg < r.track.length) {
-    const to = r.track[r.leg]!, dx = to.x - p.x, dy = to.y - p.y, d = Math.hypot(dx, dy);
+    const to = r.track[r.leg]!, dx = to.x - p.x, dy = to.y - p.y, d = exact.hypot(dx, dy);
     if (Math.abs(dx - dy) > 4) p.face = dx - dy >= 0 ? 1 : -1;
     if (d <= go) { p.x = to.x; p.y = to.y; go -= d; r.leg++; continue; }
     p.x += (dx / d) * go; p.y += (dy / d) * go; go = 0;
   }
   // Il saute par-dessus les rochers.
-  p.hop = Math.max(0, ...w.obstacles.map((o) => 1 - Math.hypot(o.x - p.x, o.y - p.y) / (o.r + 34)));
+  p.hop = Math.max(0, ...w.obstacles.map((o) => 1 - exact.hypot(o.x - p.x, o.y - p.y) / (o.r + 34)));
   if (r.leg >= r.track.length) beaten(w, r);
 }
 

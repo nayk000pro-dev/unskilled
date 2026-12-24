@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { World } from './world';
 
 /** Ce que la musique doit raconter. */
@@ -11,7 +12,7 @@ export function moodOf(w: World): Mood {
   for (const e of w.enemies) {
     if (!e.alive || e.state === 'sleep') continue;
     if (e.boss) return e.boss.phase >= e.boss.def.phases.length - 1 ? 'rage' : 'boss';
-    if (Math.hypot(e.x - w.hero.x, e.y - w.hero.y) < NEAR) mood = 'fight';
+    if (exact.hypot(e.x - w.hero.x, e.y - w.hero.y) < NEAR) mood = 'fight';
   }
   return mood;
 }

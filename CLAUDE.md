@@ -548,4 +548,5 @@ Reporté : brûlure infligée par le héros (le feu reste aux ennemis).
 - `World.trial` : ni butin, ni expérience, ni quête. `generateZone(..., trial)` : trois salles d'affilée, sans événement ni secret.
 - Écrans : `ui/challenge.ts` et `challenge.css`, premiers écrans dans la nouvelle DA (cadres dans `dragon/interface`). Records : `game/records.ts`, clé `unskilled.defi`.
 - Mesuré avec le joueur automatique, 35 % des annonces ignorées, 24 semaines : salles de 22 à 80 s, boss de 44 à 211 s, une seule mort. À confirmer par un vrai joueur.
-- Non vérifié : même résultat du rejeu d'un navigateur à l'autre (calculs trigonométriques), à tester avant le classement.
+- Rejeu identique d'un navigateur à l'autre : `src/core` calcule avec `core/exact.ts` (sinus, distances, angles, exponentielle), jamais avec `Math.sin`, `Math.hypot`, etc. Gardé par `exact.test.ts`, qui fausse exprès les calculs du navigateur. Pas encore essayé dans un vrai Firefox ni Safari.
+- Coût mesuré d'un rejeu : 90 à 190 ms sur le PC de Nayko.

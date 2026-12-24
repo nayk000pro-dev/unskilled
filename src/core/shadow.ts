@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { HitDef, SkillDef } from '../data/schemas';
 import { untouchable } from './boss';
 import { AILMENT, chill } from './elements';
@@ -70,7 +71,7 @@ export function dread(source: string, e: Enemy): number {
 
 /** Ennemis à portée qui portent une ombre. */
 const marked = (w: World, radius: number): Enemy[] =>
-  w.enemies.filter((e) => e.shade && reachable(e) && Math.hypot(e.x - w.hero.x, e.y - w.hero.y) < radius + e.def.radius && seesIt(w, w.hero.x, w.hero.y, e));
+  w.enemies.filter((e) => e.shade && reachable(e) && exact.hypot(e.x - w.hero.x, e.y - w.hero.y) < radius + e.def.radius && seesIt(w, w.hero.x, w.hero.y, e));
 
 /** Vrai s'il y a quelque chose à récolter. */
 export const ripe = (w: World, radius: number): boolean => marked(w, radius).length > 0;
@@ -87,7 +88,7 @@ function pluck(w: World, list: readonly Enemy[], hit: HitDef, skill: string): nu
     let landed = false;
     for (const { e, n } of taken) {
       if (!reachable(e)) continue;
-      const dx = e.x - h.x, dy = e.y - h.y, d = Math.hypot(dx, dy) || 1;
+      const dx = e.x - h.x, dy = e.y - h.y, d = exact.hypot(dx, dy) || 1;
       w.events.push({ type: 'reap', id: e.id, n, x: e.x, y: e.y });
       w.hitEnemy(e, weak(hit, n * k), dx / d, dy / d);
       if (e.alive && n >= SHADE.frost && c.has('reapFrost')) chill(w, e, e.def.life * AILMENT.cold.frost * 1.2 * (1 + w.stats.ailment));
@@ -154,17 +155,17 @@ export function twinSwing(w: World, a: Action, range: number, arcDeg: number, hi
 
 export function grasp(w: World, a: Action, skill: Skill<'grasp'>): void {
   const h = w.hero, all = w.character.has('graspAll');
-  const cos = Math.cos(a.angle), sin = Math.sin(a.angle);
+  const cos = exact.cos(a.angle), sin = exact.sin(a.angle);
   const caught = w.enemies.filter((e) => {
     if (!reachable(e)) return false;
     const dx = e.x - h.x, dy = e.y - h.y, along = dx * cos + dy * sin;
-    const within = all ? Math.hypot(dx, dy) < skill.distance + e.def.radius : along > 0 && along < skill.distance + e.def.radius && Math.abs(dy * cos - dx * sin) < skill.width / 2 + e.def.radius;
+    const within = all ? exact.hypot(dx, dy) < skill.distance + e.def.radius : along > 0 && along < skill.distance + e.def.radius && Math.abs(dy * cos - dx * sin) < skill.width / 2 + e.def.radius;
     return within && seesIt(w, h.x, h.y, e);
-  }).sort((p, q) => Math.hypot(p.x - h.x, p.y - h.y) - Math.hypot(q.x - h.x, q.y - h.y)).slice(0, all ? skill.max * 2 : skill.max);
+  }).sort((p, q) => exact.hypot(p.x - h.x, p.y - h.y) - exact.hypot(q.x - h.x, q.y - h.y)).slice(0, all ? skill.max * 2 : skill.max);
   w.events.push({ type: 'cast', skill: a.skill, x: h.x, y: h.y });
   if (caught.length === 0) { w.events.push({ type: 'grasp', id: 0, x: h.x + cos * skill.distance, y: h.y + sin * skill.distance }); return; }
   for (const e of caught) {
-    const dx = e.x - h.x, dy = e.y - h.y, d = Math.hypot(dx, dy) || 1;
+    const dx = e.x - h.x, dy = e.y - h.y, d = exact.hypot(dx, dy) || 1;
     w.events.push({ type: 'grasp', id: e.id, x: e.x, y: e.y });
     w.hitEnemy(e, skill.hit, -dx / d, -dy / d);
     if (!e.alive) continue;
@@ -188,11 +189,11 @@ function addVeil(w: World, x: number, y: number): void {
   w.storms.push({ x, y, px: x, py: y, vx: 0, vy: 0, t: seconds, next: 0.2, skill: 'voile', radius, since: w.time });
 }
 
-export const veiled = (w: World, x: number, y: number): boolean => w.storms.some((s) => s.skill === 'voile' && s.t > 0 && Math.hypot(s.x - x, s.y - y) < s.radius);
+export const veiled = (w: World, x: number, y: number): boolean => w.storms.some((s) => s.skill === 'voile' && s.t > 0 && exact.hypot(s.x - x, s.y - y) < s.radius);
 
 /** Le voile marque ceux qui y restent. */
 export function stepVeil(w: World, s: Storm): void {
-  for (const e of w.enemies) if (reachable(e) && e.state !== 'sleep' && Math.hypot(e.x - s.x, e.y - s.y) < s.radius + e.def.radius * 0.5) shade(w, e);
+  for (const e of w.enemies) if (reachable(e) && e.state !== 'sleep' && exact.hypot(e.x - s.x, e.y - s.y) < s.radius + e.def.radius * 0.5) shade(w, e);
 }
 
 export function startDance(w: World, a: Action, skill: Skill<'orbit'>): void {
@@ -209,7 +210,7 @@ export function mourn(w: World, e: Enemy): void {
   if (!e.shade || !c.has('soulBurst') || w.shadow.souls.length >= SHADE.soul.max) return;
   let next: Enemy | null = null, best = SHADE.soul.reach;
   for (const o of w.enemies) {
-    const d = Math.hypot(o.x - e.x, o.y - e.y);
+    const d = exact.hypot(o.x - e.x, o.y - e.y);
     if (o === e || !reachable(o) || o.state === 'sleep' || d >= best || !seesIt(w, e.x, e.y, o)) continue;
     best = d; next = o;
   }
@@ -220,7 +221,7 @@ export function mourn(w: World, e: Enemy): void {
 export function sidestep(w: World): void {
   if (!w.character.has('dodgeShade')) return;
   const h = w.hero;
-  for (const e of w.enemies) if (reachable(e) && e.state !== 'sleep' && Math.hypot(e.x - h.x, e.y - h.y) < SHADE.dodge) shade(w, e);
+  for (const e of w.enemies) if (reachable(e) && e.state !== 'sleep' && exact.hypot(e.x - h.x, e.y - h.y) < SHADE.dodge) shade(w, e);
 }
 
 function stepScythes(w: World, dt: number): void {
@@ -231,13 +232,13 @@ function stepScythes(w: World, dt: number): void {
     s.px = s.x; s.py = s.y;
     let go = skill.speed * dt;
     if (!s.home && s.d < skill.distance) {
-      const x = s.x + Math.cos(s.angle) * go, y = s.y + Math.sin(s.angle) * go;
+      const x = s.x + exact.cos(s.angle) * go, y = s.y + exact.sin(s.angle) * go;
       // Un mur la renvoie plus tôt.
       if (w.isFree(x, y, 10)) { s.x = x; s.y = y; s.d += go; } else s.d = skill.distance;
     } else if (!s.home) {
       if ((s.hang -= dt) <= 0) { s.home = true; s.seen.clear(); }
     } else {
-      const dx = h.x - s.x, dy = h.y - s.y, d = Math.hypot(dx, dy);
+      const dx = h.x - s.x, dy = h.y - s.y, d = exact.hypot(dx, dy);
       go = Math.min(d, go * 1.15);
       if (d > 0.1) { s.x += (dx / d) * go; s.y += (dy / d) * go; }
       if (d - go < 22) {
@@ -285,7 +286,7 @@ function stepDance(w: World, dt: number): void {
   o.next += skill.tick;
   w.source = 'ronde';
   // Les lames tournent à distance : tout contre elle, on est à l'abri.
-  const near = new Set(w.enemies.filter((e) => Math.hypot(e.x - h.x, e.y - h.y) < skill.inner).map((e) => e.id));
+  const near = new Set(w.enemies.filter((e) => exact.hypot(e.x - h.x, e.y - h.y) < skill.inner).map((e) => e.id));
   w.strike(h.x, h.y, skill.radius, skill.hit, near);
 }
 
@@ -294,7 +295,7 @@ function stepSouls(w: World, dt: number): void {
   for (const s of w.shadow.souls) {
     s.px = s.x; s.py = s.y;
     s.t -= dt;
-    const { target: e } = s, dx = e.x - s.x, dy = e.y - s.y, d = Math.hypot(dx, dy) || 1, go = SHADE.soul.speed * dt;
+    const { target: e } = s, dx = e.x - s.x, dy = e.y - s.y, d = exact.hypot(dx, dy) || 1, go = SHADE.soul.speed * dt;
     if (!reachable(e)) { s.t = 0; continue; }
     if (d > go + e.def.radius) { s.x += (dx / d) * go; s.y += (dy / d) * go; continue; }
     s.t = 0;

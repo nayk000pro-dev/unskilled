@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { AttackDef } from '../data/schemas';
 import type { Enemy } from './types';
 import type { World } from './world';
@@ -74,7 +75,7 @@ export function topple(w: World, e: Enemy, forward = false): void {
     if (!o.alive || !o.way) continue;
     const a = forward ? e.angle : e.angle + (i % 2 ? 2.2 : -2.2), far = forward ? m.floor * (i + 1) : 26 + i * 8;
     o.way.on = o.way.tier = undefined;
-    o.x = e.x + Math.cos(a) * far; o.y = e.y + Math.sin(a) * far;
+    o.x = e.x + exact.cos(a) * far; o.y = e.y + exact.sin(a) * far;
     w.collide(o, o.def.radius);
     o.px = o.x; o.py = o.y;
     o.way.rest = m.every;
@@ -97,10 +98,10 @@ export function carried(w: World, e: Enemy, dt: number): boolean {
     for (const q of way.queue) {
       q.at -= dt;
       if (q.at > 0 || !q.who.alive || q.who.state !== 'approach' || h.dead) continue;
-      const m = q.who.def.manner, a = q.angle ?? Math.atan2(h.y - q.who.y, h.x - q.who.x);
+      const m = q.who.def.manner, a = q.angle ?? exact.atan2(h.y - q.who.y, h.x - q.who.x);
       q.who.def.attack = m?.kind === 'ring' ? m.attack : q.who.way!.main;
       q.who.way!.back = 2;
-      w.announce(q.who, Math.cos(a), Math.sin(a));
+      w.announce(q.who, exact.cos(a), exact.sin(a));
     }
     way.queue = way.queue.filter((q) => q.at > 0);
     if (way.queue.length === 0) way.queue = undefined;
@@ -108,7 +109,7 @@ export function carried(w: World, e: Enemy, dt: number): boolean {
   if (way.fake !== undefined && (way.fake -= dt) <= 0) { e.alive = false; say(w, 'puff', e); return true; }
   if (way.under !== undefined) return burrowed(w, e, dt);
   if (e.def.manner?.kind === 'wall' && !way.cracked) {
-    const to = Math.atan2(w.hero.y - e.y, w.hero.x - e.x), off = Math.atan2(Math.sin(to - (way.face ??= to)), Math.cos(to - way.face));
+    const to = exact.atan2(w.hero.y - e.y, w.hero.x - e.x), off = exact.atan2(exact.sin(to - (way.face ??= to)), exact.cos(to - way.face));
     way.face += Math.max(-1, Math.min(1, off * 6)) * e.def.manner.turn * dt;
   }
   if (way.on) {
@@ -134,7 +135,7 @@ export function carried(w: World, e: Enemy, dt: number): boolean {
   // Rebondit contre les murs.
   if (Math.abs(e.x - x) > 1) k.vx = Math.abs(k.vx) * Math.sign(e.x - x);
   if (Math.abs(e.y - y) > 1) k.vy = Math.abs(k.vy) * Math.sign(e.y - y);
-  bowl(w, e, k.hit, e.def.radius, Math.atan2(k.vy, k.vx), 0.25, 1.1);
+  bowl(w, e, k.hit, e.def.radius, exact.atan2(k.vy, k.vx), 0.25, 1.1);
   if (k.t <= 0) { way.kick = undefined; daze(e, 1.3); }
   return true;
 }
@@ -154,13 +155,13 @@ function burrowed(w: World, e: Enemy, dt: number): boolean {
 /** Renverse les monstres ordinaires sur son passage. */
 function bowl(w: World, e: Enemy, hit: Set<number>, radius: number, angle: number, share: number, stun: number): void {
   for (const o of w.enemies) {
-    if (o === e || !o.alive || o.boss || o.elite || o.treasure || o.def.rooted || o.hidden || o.state === 'sleep' || hit.has(o.id) || Math.hypot(o.x - e.x, o.y - e.y) > radius + o.def.radius) continue;
+    if (o === e || !o.alive || o.boss || o.elite || o.treasure || o.def.rooted || o.hidden || o.state === 'sleep' || hit.has(o.id) || exact.hypot(o.x - e.x, o.y - e.y) > radius + o.def.radius) continue;
     hit.add(o.id);
     if (o.way?.on) continue;
     if (o.way?.stack) topple(w, o);
-    const side = Math.sin(Math.atan2(o.y - e.y, o.x - e.x) - angle) >= 0 ? 1 : -1;
-    o.vx += (Math.cos(angle) * 0.6 - Math.sin(angle) * side) * 620;
-    o.vy += (Math.sin(angle) * 0.6 + Math.cos(angle) * side) * 620;
+    const side = exact.sin(exact.atan2(o.y - e.y, o.x - e.x) - angle) >= 0 ? 1 : -1;
+    o.vx += (exact.cos(angle) * 0.6 - exact.sin(angle) * side) * 620;
+    o.vy += (exact.sin(angle) * 0.6 + exact.cos(angle) * side) * 620;
     if (o.way?.shell) o.way.shell = undefined;
     daze(o, stun);
     say(w, 'bowl', o);
@@ -191,8 +192,8 @@ export function manage(w: World, e: Enemy, nx: number, ny: number, d: number, di
     case 'totem': {
       if (way.stack) { e.def.attack = tall(m, way.stack.length + 1); return 'own'; }
       if (way.rest > 0 || !direct || d < m.near || d > m.far || e.state !== 'approach') return 'free';
-      const pals = w.enemies.filter((o) => o !== e && o.alive && o.kind === e.kind && o.pack === e.pack && o.state === 'approach' && !o.elite && !o.hidden && o.way && !o.way.on && !o.way.stack && Math.hypot(o.x - e.x, o.y - e.y) < m.gather)
-        .sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y)).slice(0, m.size - 1);
+      const pals = w.enemies.filter((o) => o !== e && o.alive && o.kind === e.kind && o.pack === e.pack && o.state === 'approach' && !o.elite && !o.hidden && o.way && !o.way.on && !o.way.stack && exact.hypot(o.x - e.x, o.y - e.y) < m.gather)
+        .sort((a, b) => exact.hypot(a.x - e.x, a.y - e.y) - exact.hypot(b.x - e.x, b.y - e.y)).slice(0, m.size - 1);
       if (pals.length < 2) { way.rest = 0.5; return 'free'; }
       way.stack = pals;
       pals.forEach((o, i) => { o.way!.on = e; o.way!.tier = i + 1; o.way!.climb = -i * 0.45; o.def.attack = o.way!.main; });
@@ -204,14 +205,14 @@ export function manage(w: World, e: Enemy, nx: number, ny: number, d: number, di
     }
     case 'roll': {
       if (!direct) { way.heading = undefined; way.pace = 1; return 'free'; }
-      const to = Math.atan2(ny, nx);
+      const to = exact.atan2(ny, nx);
       way.heading ??= to;
       // Lancée, elle ne tourne presque plus quand elle passe près du héros.
-      const off = Math.atan2(Math.sin(to - way.heading), Math.cos(to - way.heading)), grip = e.cooldown > 0.35 && d < 170 ? 0.15 : 1;
+      const off = exact.atan2(exact.sin(to - way.heading), exact.cos(to - way.heading)), grip = e.cooldown > 0.35 && d < 170 ? 0.15 : 1;
       way.heading += Math.max(-1, Math.min(1, off * 4)) * m.turn * grip * dt;
       way.pace = Math.min(m.speed, way.pace + dt * 1.6);
       swell(e, m, way.grown + dt / m.ripe);
-      way.steer = { x: Math.cos(way.heading), y: Math.sin(way.heading), speed: way.pace };
+      way.steer = { x: exact.cos(way.heading), y: exact.sin(way.heading), speed: way.pace };
       const a = way.main, s = e.moves && e.def.second!;
       if (a.kind !== 'charge' || (s && e.moves!.wait <= 0 && d >= s.near && d <= s.far)) return 'free';
       // Plus elle est grosse, plus le couloir est large.
@@ -236,7 +237,7 @@ export function manage(w: World, e: Enemy, nx: number, ny: number, d: number, di
       return 'held';
     }
     case 'statue': {
-      const h = w.hero, seen = direct && d < 520 && Math.cos(h.aim) * -nx + Math.sin(h.aim) * -ny > m.cone;
+      const h = w.hero, seen = direct && d < 520 && exact.cos(h.aim) * -nx + exact.sin(h.aim) * -ny > m.cone;
       way.stared = seen ? way.stared + dt : Math.max(0, way.stared - dt * 2);
       way.still = seen && way.stared < m.patience;
       if (way.still) {
@@ -248,21 +249,21 @@ export function manage(w: World, e: Enemy, nx: number, ny: number, d: number, di
       return 'free';
     }
     case 'convoy': {
-      const file = w.enemies.filter((o) => o.alive && o.kind === e.kind && o.pack === e.pack && !o.elite && !o.hidden && o.state !== 'sleep' && Math.hypot(o.x - e.x, o.y - e.y) < 420), i = file.indexOf(e);
+      const file = w.enemies.filter((o) => o.alive && o.kind === e.kind && o.pack === e.pack && !o.elite && !o.hidden && o.state !== 'sleep' && exact.hypot(o.x - e.x, o.y - e.y) < 420), i = file.indexOf(e);
       if (file.length < 2 || !direct) return 'free';
       if (i > 0) {
         // Dans les pas de celui de devant.
-        const o = file[i - 1]!, a = o.way!.heading ?? o.angle, x = o.x - Math.cos(a) * m.gap - e.x, y = o.y - Math.sin(a) * m.gap - e.y, l = Math.hypot(x, y) || 1;
-        way.heading = l > 6 ? Math.atan2(y, x) : a;
+        const o = file[i - 1]!, a = o.way!.heading ?? o.angle, x = o.x - exact.cos(a) * m.gap - e.x, y = o.y - exact.sin(a) * m.gap - e.y, l = exact.hypot(x, y) || 1;
+        way.heading = l > 6 ? exact.atan2(y, x) : a;
         way.steer = { x: x / l, y: y / l, speed: Math.min(m.speed * 1.35, l / 14) };
         e.cooldown = Math.max(e.cooldown, 0.3);
         return 'own';
       }
       // Le premier glisse en grands virages autour du héros.
-      const to = Math.atan2(ny, nx) + (d < 230 ? (e.id % 2 ? 1.5 : -1.5) : (e.id % 2 ? 0.5 : -0.5));
+      const to = exact.atan2(ny, nx) + (d < 230 ? (e.id % 2 ? 1.5 : -1.5) : (e.id % 2 ? 0.5 : -0.5));
       way.heading ??= to;
-      way.heading += Math.max(-1, Math.min(1, Math.atan2(Math.sin(to - way.heading), Math.cos(to - way.heading)) * 4)) * m.turn * dt;
-      way.steer = { x: Math.cos(way.heading), y: Math.sin(way.heading), speed: m.speed };
+      way.heading += Math.max(-1, Math.min(1, exact.atan2(exact.sin(to - way.heading), exact.cos(to - way.heading)) * 4)) * m.turn * dt;
+      way.steer = { x: exact.cos(way.heading), y: exact.sin(way.heading), speed: m.speed };
       const a = way.main;
       if (e.cooldown <= 0 && d <= a.triggerRange && !way.queue) {
         // Chacun chargera à son tour, sur le héros tel qu'il sera à ce moment-là.
@@ -281,7 +282,7 @@ export function manage(w: World, e: Enemy, nx: number, ny: number, d: number, di
       }
       if (way.rest > 0 || d > m.within || !direct) return 'free';
       way.rest = m.every;
-      const turn = Math.atan2(-ny, -nx), spots = Array.from({ length: m.count + 1 }, (_, i) => { const a = turn + (i - m.count / 2) * 0.75; return { x: w.hero.x + Math.cos(a) * Math.max(d, 130), y: w.hero.y + Math.sin(a) * Math.max(d, 130) }; }).filter((p) => w.isFree(p.x, p.y, e.def.radius) && (!w.zone || w.zone.map.clear(e.x, e.y, p.x, p.y)));
+      const turn = exact.atan2(-ny, -nx), spots = Array.from({ length: m.count + 1 }, (_, i) => { const a = turn + (i - m.count / 2) * 0.75; return { x: w.hero.x + exact.cos(a) * Math.max(d, 130), y: w.hero.y + exact.sin(a) * Math.max(d, 130) }; }).filter((p) => w.isFree(p.x, p.y, e.def.radius) && (!w.zone || w.zone.map.clear(e.x, e.y, p.x, p.y)));
       if (spots.length < 2) return 'free';
       say(w, 'puff', e);
       const mine = w.rng.int(0, spots.length - 1);
@@ -302,7 +303,7 @@ export function manage(w: World, e: Enemy, nx: number, ny: number, d: number, di
       if (way.rest > 0) { way.steer = undefined; return 'free'; }
       // Un trou en vue du héros, pas trop près de lui.
       for (let i = 0; i < 12; i++) {
-        const a = w.rng.range(0, Math.PI * 2), far = w.rng.range(m.near, m.far), x = w.hero.x + Math.cos(a) * far, y = w.hero.y + Math.sin(a) * far;
+        const a = w.rng.range(0, Math.PI * 2), far = w.rng.range(m.near, m.far), x = w.hero.x + exact.cos(a) * far, y = w.hero.y + exact.sin(a) * far;
         if (!w.isFree(x, y, e.def.radius + 6) || (w.zone && !w.zone.map.clear(x, y, w.hero.x, w.hero.y, 20))) continue;
         say(w, 'dig', e);
         e.x = e.px = x; e.y = e.py = y;
@@ -320,7 +321,7 @@ export function manage(w: World, e: Enemy, nx: number, ny: number, d: number, di
       }
       if (way.rest <= 0) { way.tired = m.land; e.dazed = m.land; say(w, 'land', e); return 'held'; }
       if (!direct || d > m.radius * 1.8) return 'free';
-      const side = e.id % 2 ? 1 : -1, close = Math.max(-1, Math.min(1, (d - m.radius) / 60)), x = -ny * side + nx * close, y = nx * side + ny * close, l = Math.hypot(x, y) || 1;
+      const side = e.id % 2 ? 1 : -1, close = Math.max(-1, Math.min(1, (d - m.radius) / 60)), x = -ny * side + nx * close, y = nx * side + ny * close, l = exact.hypot(x, y) || 1;
       way.steer = { x: x / l, y: y / l, speed: m.speed };
       return 'free';
     }
@@ -330,7 +331,7 @@ export function manage(w: World, e: Enemy, nx: number, ny: number, d: number, di
         way.tired = undefined;
       }
       if (way.rest > 0 || !direct || d > m.reach * 1.3) return 'free';
-      const pal = w.enemies.find((o) => o !== e && o.alive && o.kind === e.kind && !o.elite && !o.hidden && o.state === 'approach' && o.way && o.way.rest <= 0 && Math.hypot(o.x - e.x, o.y - e.y) < m.reach && Math.hypot(o.x - e.x, o.y - e.y) > 90 && (!w.zone || w.zone.map.clear(e.x, e.y, o.x, o.y)));
+      const pal = w.enemies.find((o) => o !== e && o.alive && o.kind === e.kind && !o.elite && !o.hidden && o.state === 'approach' && o.way && o.way.rest <= 0 && exact.hypot(o.x - e.x, o.y - e.y) < m.reach && exact.hypot(o.x - e.x, o.y - e.y) > 90 && (!w.zone || w.zone.map.clear(e.x, e.y, o.x, o.y)));
       if (!pal) return 'free';
       for (const o of [e, pal]) { o.way!.rest = m.every; o.way!.tired = m.attack.telegraph + m.live; o.cooldown = Math.max(o.cooldown, m.attack.telegraph + m.live + 0.4); }
       const t = m.attack.telegraph;
@@ -345,9 +346,9 @@ export function manage(w: World, e: Enemy, nx: number, ny: number, d: number, di
     case 'cover': {
       const h = w.hero;
       let best: Enemy | null = null;
-      for (const o of w.enemies) if (o !== e && o.alive && o.kind !== e.kind && !o.way?.on && !o.hidden && o.state !== 'sleep' && Math.hypot(o.x - e.x, o.y - e.y) < 420 && (!best || o.def.radius > best.def.radius)) best = o;
+      for (const o of w.enemies) if (o !== e && o.alive && o.kind !== e.kind && !o.way?.on && !o.hidden && o.state !== 'sleep' && exact.hypot(o.x - e.x, o.y - e.y) < 420 && (!best || o.def.radius > best.def.radius)) best = o;
       if (!best || !direct) return 'free';
-      const x = best.x - h.x, y = best.y - h.y, l = Math.hypot(x, y) || 1, far = best.def.radius + 48, gx = best.x + (x / l) * far - e.x, gy = best.y + (y / l) * far - e.y, g = Math.hypot(gx, gy) || 1;
+      const x = best.x - h.x, y = best.y - h.y, l = exact.hypot(x, y) || 1, far = best.def.radius + 48, gx = best.x + (x / l) * far - e.x, gy = best.y + (y / l) * far - e.y, g = exact.hypot(gx, gy) || 1;
       way.steer = { x: gx / g, y: gy / g, speed: Math.min(m.speed, g / 25) };
       return 'free';
     }
@@ -375,12 +376,12 @@ function ring(w: World, e: Enemy, way: Way, m: Extract<NonNullable<Enemy['def'][
   }
   const h = w.hero;
   if (!direct || d > m.radius * 2.2) return 'free';
-  const pals = w.enemies.filter((o) => o.alive && o.kind === e.kind && o.pack === e.pack && !o.elite && !o.hidden && o.state !== 'sleep' && Math.hypot(o.x - h.x, o.y - h.y) < m.radius * 2.2);
+  const pals = w.enemies.filter((o) => o.alive && o.kind === e.kind && o.pack === e.pack && !o.elite && !o.hidden && o.state !== 'sleep' && exact.hypot(o.x - h.x, o.y - h.y) < m.radius * 2.2);
   if (pals.length < 3) return 'free';
-  const at = (o: Enemy) => Math.atan2(o.y - h.y, o.x - h.x), mine = at(e), full = Math.PI * 2;
+  const at = (o: Enemy) => exact.atan2(o.y - h.y, o.x - h.x), mine = at(e), full = Math.PI * 2;
   if (!pals.some((o) => o.way!.queue) && pals[0] === e && way.rest <= 0) {
     // Le premier donne le signal.
-    const ready = pals.filter((o) => o.state === 'approach' && Math.hypot(o.x - h.x, o.y - h.y) < m.radius * 1.4).sort((a, b) => at(a) - at(b)), half = Math.floor(ready.length / 2);
+    const ready = pals.filter((o) => o.state === 'approach' && exact.hypot(o.x - h.x, o.y - h.y) < m.radius * 1.4).sort((a, b) => at(a) - at(b)), half = Math.floor(ready.length / 2);
     // Il attend que le cercle soit bien fermé, mais pas indéfiniment.
     const open = ready.some((o, i) => (at(ready[(i + 1) % ready.length]!) - at(o) + full) % full > 2.2);
     if (ready.length < 3 || (open && way.rest > -2.5)) { if (ready.length < 3) way.rest = 0.3; }
@@ -399,7 +400,7 @@ function ring(w: World, e: Enemy, way: Way, m: Extract<NonNullable<Enemy['def'][
   const spin = (e.pack % 2 ? 0.35 : -0.35) + Math.max(-1, Math.min(1, (ahead - behind) * 1.5));
   // Il ne recule que pour regagner sa place après avoir pincé : il ne faut pas avoir à lui courir après.
   const close = Math.max(way.back ? -0.8 : -0.12, Math.min(1, (d - m.radius) / 40));
-  const x = ny * spin + nx * close, y = -nx * spin + ny * close, l = Math.hypot(x, y);
+  const x = ny * spin + nx * close, y = -nx * spin + ny * close, l = exact.hypot(x, y);
   way.steer = l > 0.08 ? { x: x / l, y: y / l, speed: m.speed * Math.min(1, l) } : { x: 0, y: 0, speed: 0 };
   return 'own';
 }
@@ -409,7 +410,7 @@ export function guarded(e: Enemy, nx: number, ny: number): number {
   const m = e.def.manner, way = e.way;
   if (!way || e.elite) return 0;
   if (m?.kind === 'shell') return way.shell ? m.guard : 0;
-  return m?.kind === 'wall' && !way.cracked && way.face !== undefined && e.state !== 'stagger' && -nx * Math.cos(way.face) - ny * Math.sin(way.face) > 0.35 ? m.guard : 0;
+  return m?.kind === 'wall' && !way.cracked && way.face !== undefined && e.state !== 'stagger' && -nx * exact.cos(way.face) - ny * exact.sin(way.face) > 0.35 ? m.guard : 0;
 }
 
 /** Sa charge est finie : il se retourne tout seul s'il a manqué son coup, et une boule repart sur sa lancée. */
@@ -432,7 +433,7 @@ export function fallen(w: World, e: Enemy): void {
   w.events.push({ type: 'telegraph', x, y });
   w.delay(a.telegraph, 'gaz', () => {
     say(w, 'gas', e);
-    for (const o of [...w.enemies]) if (o.alive && !o.boss && !o.elite && !o.treasure && o.state !== 'sleep' && Math.hypot(o.x - x, o.y - y) < a.radius + o.def.radius) w.harm(o, o.def.life * m.share, 'poison');
+    for (const o of [...w.enemies]) if (o.alive && !o.boss && !o.elite && !o.treasure && o.state !== 'sleep' && exact.hypot(o.x - x, o.y - y) < a.radius + o.def.radius) w.harm(o, o.def.life * m.share, 'poison');
   });
 }
 
@@ -453,14 +454,14 @@ export function jostled(w: World, e: Enemy, heavy: boolean, nx: number, ny: numb
     if (way.stack.length === 0) { way.stack = undefined; way.rest = 5; if (e.state === 'windup') { e.state = 'stagger'; e.t = 0.4; } e.def.attack = way.main; }
     return;
   }
-  if (m.kind === 'roll') { swell(e, m, way.grown - (heavy ? 1 : 0.4)); if (e.state === 'stagger') way.heading = Math.atan2(ny, nx); }
+  if (m.kind === 'roll') { swell(e, m, way.grown - (heavy ? 1 : 0.4)); if (e.state === 'stagger') way.heading = exact.atan2(ny, nx); }
   if (m.kind === 'soar' && heavy && way.tired === undefined) way.rest = 0;
   if (m.kind === 'wall' && heavy && !way.cracked) { way.cracked = true; daze(e, 1); say(w, 'crack', e); }
   if (m.kind === 'seeds' && way.rest <= 0) {
     way.rest = m.every;
     const turn = w.rng.range(0, Math.PI * 2);
     for (let i = 0; i < m.count; i++) {
-      const a = turn + (i / m.count) * Math.PI * 2, x = e.x + Math.cos(a) * m.spread, y = e.y + Math.sin(a) * m.spread;
+      const a = turn + (i / m.count) * Math.PI * 2, x = e.x + exact.cos(a) * m.spread, y = e.y + exact.sin(a) * m.spread;
       if (w.isFree(x, y, 10)) w.hazards.push({ x, y, t: m.attack.telegraph + i * 0.12, telegraph: m.attack.telegraph, radius: m.attack.radius, inner: 0, damage: m.attack.damage, type: m.attack.type });
     }
     w.events.push({ type: 'telegraph', x: e.x, y: e.y });

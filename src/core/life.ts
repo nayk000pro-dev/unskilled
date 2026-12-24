@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { GameData } from '../data';
 import type { Character } from './items';
 import { additions, settled } from './quests';
@@ -120,7 +121,7 @@ export class Life {
     const dx = x1 - x0, dy = y1 - y0, l = dx * dx + dy * dy || 1;
     return this.obstacles.every((o) => {
       const k = Math.max(0, Math.min(1, ((o.x - x0) * dx + (o.y - y0) * dy) / l));
-      return Math.hypot(o.x - x0 - dx * k, o.y - y0 - dy * k) > o.r + 14;
+      return exact.hypot(o.x - x0 - dx * k, o.y - y0 - dy * k) > o.r + 14;
     });
   }
 
@@ -146,7 +147,7 @@ export class Life {
       const around = small ? a : region && this.rng.next() < 0.6 && Object.assign(a, { then: CAMPING[region].act }) ? camp! : this.rng.pick([...v.spots, v.well, ...v.places.map((p) => p.npc), a]), d = a.kind === 'voleur' ? 340 : small ? 110 : 130;
       const x = around.x + this.rng.range(-d, d), y = around.y + this.rng.range(-d, d);
       // Personne ne stationne sur le portail.
-      if (Math.hypot(x - this.zone.exit.x, y - this.zone.exit.y) < 110 || !this.open(a.x, a.y, x, y)) continue;
+      if (exact.hypot(x - this.zone.exit.x, y - this.zone.exit.y) < 110 || !this.open(a.x, a.y, x, y)) continue;
       a.toX = x; a.toY = y; a.walking = true;
       return;
     }
@@ -164,7 +165,7 @@ export class Life {
       if (a.gone) continue;
       a.hop = Math.max(0, a.hop - dt);
       if (a.sayT > 0 && (a.sayT -= dt) <= 0) a.say = '';
-      const dx = hero.x - a.x, dy = hero.y - a.y, d = Math.hypot(dx, dy) || 1;
+      const dx = hero.x - a.x, dy = hero.y - a.y, d = exact.hypot(dx, dy) || 1;
       if (hero.roll && d < 85 && a.hop <= 0 && a.kind !== 'voleur') {
         // Une roulade dans les pieds : on sursaute, les animaux filent.
         a.hop = 0.45;
@@ -194,8 +195,8 @@ export class Life {
       }
       if (a.kind === 'chien' && d > 115 && d < 620 && !a.walking && (a.wait -= dt) <= 0) {
         // Le chien ne quitte pas le héros, et tourne un peu autour.
-        const turn = Math.atan2(-dy, -dx) + this.rng.range(-0.9, 0.9);
-        if (this.go(a, hero.x + Math.cos(turn) * 85, hero.y + Math.sin(turn) * 85) && this.rng.next() < 0.3) this.speak(a, `chien.${this.rng.int(0, 3)}`, 1.4);
+        const turn = exact.atan2(-dy, -dx) + this.rng.range(-0.9, 0.9);
+        if (this.go(a, hero.x + exact.cos(turn) * 85, hero.y + exact.sin(turn) * 85) && this.rng.next() < 0.3) this.speak(a, `chien.${this.rng.int(0, 3)}`, 1.4);
       }
       if (a.kind === 'chat' && d < 220 && d > 60 && !a.walking && a.wait < 1 && this.open(a.x, a.y, hero.x - (dx / d) * 45, hero.y - (dy / d) * 45)) {
         // Le chat suit le héros, quand il en a envie.
@@ -210,7 +211,7 @@ export class Life {
         if ((a.wait -= dt) <= 0) this.wander(a);
         continue;
       }
-      const gx = a.toX - a.x, gy = a.toY - a.y, g = Math.hypot(gx, gy);
+      const gx = a.toX - a.x, gy = a.toY - a.y, g = exact.hypot(gx, gy);
       const move = SPEED[a.kind] * (a.hop > 0 || (!human(a) && a.kind !== 'chien' && a.kind !== 'voleur' && a.sayT > 0) ? 2.6 : this.fete && a.kind === 'folk' ? 1.6 : 1) * dt;
       if (g <= move) { a.x = a.toX; a.y = a.toY; a.walking = false; a.act = a.then; a.wait = a.kind === 'voleur' ? 0 : a.kind === 'chien' ? 0.3 : a.act === '' ? this.rng.range(1.5, 4) : this.rng.range(3.5, 7); continue; }
       a.x += (gx / g) * move; a.y += (gy / g) * move;
@@ -228,7 +229,7 @@ export class Life {
     if (g.rest) return;
     const it = kids[g.it]!, run = kids[1 - g.it]!;
     for (const a of kids) if (a.act !== 'salue') a.wait = Math.min(a.wait, a === it ? 0.5 : 0.1);
-    if (Math.hypot(it.x - run.x, it.y - run.y) < 34 && it.hop <= 0 && run.hop <= 0) {
+    if (exact.hypot(it.x - run.x, it.y - run.y) < 34 && it.hop <= 0 && run.hop <= 0) {
       run.hop = 0.45; g.it = 1 - g.it;
       this.speak(it, `touche.${this.rng.int(0, 3)}`, 1.3);
       run.walking = false; run.wait = 1.1; run.act = '';
@@ -246,7 +247,7 @@ export class Life {
       Object.assign(a, { gone: false, x: from.x, y: from.y, px: from.x, py: from.y, walking: false, wait: 0, hop: 0.45 });
       this.robbed = true;
       this.speak(a, `voleur.${this.rng.int(0, 2)}`, 2);
-      const near = folk.sort((p, q) => Math.hypot(p.x - a.x, p.y - a.y) - Math.hypot(q.x - a.x, q.y - a.y))[0];
+      const near = folk.sort((p, q) => exact.hypot(p.x - a.x, p.y - a.y) - exact.hypot(q.x - a.x, q.y - a.y))[0];
       if (near) this.speak(near, `alerte.${this.rng.int(0, 2)}`, 3);
       return;
     }
@@ -259,7 +260,7 @@ export class Life {
       // Chacun sa place dans le cercle. Si le chemin est barré, la suivante ; sinon on fait la fête sur place.
       for (let k = 0; k < 8; k++) {
         const turn = ((i + k * 0.5) / all.length) * Math.PI * 2;
-        if (this.go(a, v.well.x + Math.cos(turn) * 125, v.well.y + Math.sin(turn) * 125, own)) return;
+        if (this.go(a, v.well.x + exact.cos(turn) * 125, v.well.y + exact.sin(turn) * 125, own)) return;
       }
       a.act = own;
     });
@@ -287,7 +288,7 @@ export class Life {
       if (f.t <= 0) { over(); this.ball = null; }
       return null;
     }
-    const thief = this.get('voleur')!, d = Math.hypot(hero.x - thief.x, hero.y - thief.y);
+    const thief = this.get('voleur')!, d = exact.hypot(hero.x - thief.x, hero.y - thief.y);
     // Il file dès que le héros approche ; les villageois lui courent après.
     if (d < 150 && thief.walking && (thief.toX - thief.x) * (hero.x - thief.x) + (thief.toY - thief.y) * (hero.y - thief.y) > 0) thief.walking = false;
     for (const a of this.actors) if (a.kind === 'folk' && !(a.sayT > 0 && a.say.startsWith('alerte')) && (a.id === 'barnabe' || a === this.actors[0])) this.go(a, thief.x + 1, thief.y + 1);
@@ -305,7 +306,7 @@ export class Life {
       if (b.to) b.to.hop = 0.45;
     }
     const ready: (Actor | null)[] = this.actors.filter((a) => human(a) && !a.walking && a.act === 'ballon');
-    if (Math.hypot(hero.x - well.x, hero.y - well.y) < 260) ready.push(null);
+    if (exact.hypot(hero.x - well.x, hero.y - well.y) < 260) ready.push(null);
     const from = b ? b.to : ready.find((a) => a !== null), next = ready.filter((a) => a !== from);
     if (from === undefined || next.length === 0) { this.ball = null; return; }
     const at = from ?? hero, to = this.rng.pick(next), goal = to ?? hero;
@@ -335,7 +336,7 @@ export class Life {
     this.gossip = 1;
     const folk = this.actors.filter((a) => a.kind === 'folk' && !a.walking && a.sayT <= 0 && a.act !== 'dort' && !this.stranger(a.id));
     for (const a of folk) for (const b of folk) {
-      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const d = exact.hypot(a.x - b.x, a.y - b.y);
       if (a === b || d > 190 || d < 40) continue;
       // Les dernières conversations parlent des Neiges et de la Plage, une fois leurs visiteurs arrivés.
       const { neiges, plage } = this.zone.village!.camps, list = [...Array(TALKS + SNOW_TALKS + BEACH_TALKS).keys()].filter((i) => i !== this.last && (i < TALKS || (i < TALKS + SNOW_TALKS ? neiges : plage)));

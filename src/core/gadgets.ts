@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { GameData } from '../data';
 import type { DamageType } from '../data/schemas';
 import { TILE } from './map';
@@ -21,7 +22,7 @@ export interface Gadget extends GadgetPlan {
 }
 
 const DIRS = Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4);
-const far = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+const far = (a: { x: number; y: number }, b: { x: number; y: number }) => exact.hypot(a.x - b.x, a.y - b.y);
 
 export function placeGadgets(data: GameData, zone: Zone, rng: Rng, level: number): void {
   const def = data.gadgets, kinds = (Object.keys(def.kinds) as GadgetKind[]).filter((k) => def.kinds[k].from <= level);
@@ -48,7 +49,7 @@ function spotsIn(zone: Zone, r: Room, rng: Rng, count: number, gap: number): Pic
   const spots: { x: number; y: number }[] = [], props = [...zone.obstacles, ...(zone.heaps ?? []), ...(zone.shade ?? []), ...zone.chests];
   for (let t = 0; t < 90 && spots.length < count; t++) {
     const p = { x: (r.gx + rng.range(0.13, 0.87)) * zone.roomSize, y: (r.gy + rng.range(0.13, 0.87)) * zone.roomSize };
-    if (zone.map.solidAt(p.x, p.y) || DIRS.some((a) => zone.map.solidAt(p.x + Math.cos(a) * 34, p.y + Math.sin(a) * 34)) || props.some((o) => far(o, p) < 70) || spots.some((o) => far(o, p) < gap)) continue;
+    if (zone.map.solidAt(p.x, p.y) || DIRS.some((a) => zone.map.solidAt(p.x + exact.cos(a) * 34, p.y + exact.sin(a) * 34)) || props.some((o) => far(o, p) < 70) || spots.some((o) => far(o, p) < gap)) continue;
     spots.push(p);
   }
   // De gauche à droite : les jets partent en vague.
@@ -133,13 +134,13 @@ function stepRoll(w: World, g: Gadget, here: boolean, dt: number): void {
     knock(w, e, def.share, def.stun);
     w.events.push({ type: 'gadget', what: 'bowled', x: e.x, y: e.y });
   }
-  if (r.d < Math.hypot(l.toX - l.x, l.toY - l.y)) return;
+  if (r.d < exact.hypot(l.toX - l.x, l.toY - l.y)) return;
   w.events.push({ type: 'gadget', what: 'rouleau', ...p });
   g.roll = null;
 }
 
 /** Où en est le rouleau. */
 export function rollAt(g: Gadget): { x: number; y: number } {
-  const l = g.lane!, total = Math.hypot(l.toX - l.x, l.toY - l.y), k = Math.min(1, g.roll!.d / total), t = g.roll!.back ? 1 - k : k;
+  const l = g.lane!, total = exact.hypot(l.toX - l.x, l.toY - l.y), k = Math.min(1, g.roll!.d / total), t = g.roll!.back ? 1 - k : k;
   return { x: l.x + (l.toX - l.x) * t, y: l.y + (l.toY - l.y) * t };
 }

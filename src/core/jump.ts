@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { GameData } from '../data';
 import type { JumpDef } from '../data/schemas';
 import { TILE, type TileMap } from './map';
@@ -21,9 +22,9 @@ const TURNS = [0, 0.4, -0.4, 0.7, -0.7, 1, -1];
 /** Endroit où l'on retombe après l'obstacle bas qui se trouve devant, ou rien s'il n'y en a pas ou si l'arrivée n'est pas libre. */
 export function landing(map: TileMap, obstacles: readonly Obstacle[], from: Point, angle: number, r: number, def: JumpDef): Point | null {
   const small = obstacles.filter((o) => !o.bare && o.r <= def.rock), big = obstacles.filter((o) => o.bare || o.r > def.rock);
-  const touches = (list: readonly Obstacle[], p: Point, margin: number) => list.some((o) => Math.hypot(o.x - p.x, o.y - p.y) < o.r + margin);
+  const touches = (list: readonly Obstacle[], p: Point, margin: number) => list.some((o) => exact.hypot(o.x - p.x, o.y - p.y) < o.r + margin);
   for (const turn of TURNS) {
-    const a = angle + (turn * def.tolerance * Math.PI) / 180, cos = Math.cos(a), sin = Math.sin(a);
+    const a = angle + (turn * def.tolerance * Math.PI) / 180, cos = exact.cos(a), sin = exact.sin(a);
     let crossed = false;
     for (let s = STEP; s <= def.reach; s += STEP) {
       const p = { x: from.x + cos * s, y: from.y + sin * s };
@@ -40,7 +41,7 @@ export function landing(map: TileMap, obstacles: readonly Obstacle[], from: Poin
 /** Saut du héros : par-dessus l'obstacle devant lui, sinon un simple bond dans sa course. */
 export function jump(w: World, dx: number, dy: number, pace: number): void {
   const h = w.hero, def = w.data.jump.hero;
-  const angle = dx || dy ? Math.atan2(dy, dx) : h.aim;
+  const angle = dx || dy ? exact.atan2(dy, dx) : h.aim;
   const to = w.zone ? landing(w.zone.map, w.obstacles, h, angle, w.character.hero.radius, def) : null;
   h.jump = to
     ? { t: 0, time: def.time, vx: (to.x - h.x) / def.time, vy: (to.y - h.y) / def.time, over: true }
@@ -71,7 +72,7 @@ export function vaults(w: World, e: Enemy, nx: number, ny: number, d: number): '
   const r = e.def.radius;
   if (![0, -0.7, 0.7].some((k) => map.fenceAt(e.x + nx * (r + def.ahead) - ny * r * k, e.y + ny * (r + def.ahead) + nx * r * k))) return 'run';
   if ((e.vaultRest ?? 0) > 0) return null;
-  const to = landing(map, w.obstacles, e, Math.atan2(ny, nx), r, def);
+  const to = landing(map, w.obstacles, e, exact.atan2(ny, nx), r, def);
   if (!to) { e.vaultRest = def.rest; return null; }
   e.vault = { t: 0, time: def.time, vx: (to.x - e.x) / def.time, vy: (to.y - e.y) / def.time, over: true };
   w.events.push({ type: 'vaulted', x: e.x, y: e.y });
@@ -96,7 +97,7 @@ export function vaulting(w: World, e: Enemy, dt: number): boolean {
 }
 
 /** Hauteur au-dessus du sol, de 0 à 1. */
-export const height = (j: Jump | null | undefined): number => (j ? Math.sin(Math.min(1, j.t / j.time) * Math.PI) : 0);
+export const height = (j: Jump | null | undefined): number => (j ? exact.sin(Math.min(1, j.t / j.time) * Math.PI) : 0);
 
 /**
  * Murets : de courts alignements au milieu des salles. Chacun garde une case libre tout autour,
@@ -105,7 +106,7 @@ export const height = (j: Jump | null | undefined): number => (j ? Math.sin(Math
 export function placeFences(data: GameData, zone: Zone, rng: Rng): void {
   const def = data.jump.fences, { map } = zone, size = zone.roomSize / TILE;
   const keep: Point[] = [zone.start, zone.exit, ...zone.spawns, ...zone.chests, ...zone.obstacles, ...(zone.heaps ?? []), ...(zone.shade ?? []), ...(zone.hunt ?? [])];
-  const line = (a: Point, b: Point) => { const n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 40) || 1; for (let i = 0; i <= n; i++) keep.push({ x: a.x + ((b.x - a.x) * i) / n, y: a.y + ((b.y - a.y) * i) / n }); };
+  const line = (a: Point, b: Point) => { const n = Math.ceil(exact.hypot(b.x - a.x, b.y - a.y) / 40) || 1; for (let i = 0; i <= n; i++) keep.push({ x: a.x + ((b.x - a.x) * i) / n, y: a.y + ((b.y - a.y) * i) / n }); };
   const path = (list: readonly Point[] = [], loop = false) => list.forEach((p, i) => { const q = list[i + 1] ?? (loop ? list[0] : undefined); if (q) line(p, q); });
   path(zone.race); path(zone.cart);
   for (const s of zone.scenes ?? []) { keep.push(s, ...(s.later ?? [])); path(s.track, true); }
@@ -124,7 +125,7 @@ export function placeFences(data: GameData, zone: Zone, rng: Rng): void {
       const open = cells.every((c) => {
         for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (map.isSolid(c.tx + i, c.ty + j)) return false;
         const x = (c.tx + 0.5) * TILE, y = (c.ty + 0.5) * TILE;
-        return keep.every((p) => Math.hypot(p.x - x, p.y - y) > def.clear) && (zone.ice ?? []).every((p) => Math.hypot(p.x - x, p.y - y) > p.r + TILE * 0.75);
+        return keep.every((p) => exact.hypot(p.x - x, p.y - y) > def.clear) && (zone.ice ?? []).every((p) => exact.hypot(p.x - x, p.y - y) > p.r + TILE * 0.75);
       });
       if (!open) continue;
       for (const c of cells) map.setFence(c.tx, c.ty);

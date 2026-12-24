@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import { untouchable } from './boss';
 import { covered } from './holiday';
 import { parasol } from './shore';
@@ -10,7 +11,7 @@ export const SUNRAY = { every: 4, reach: 430, damage: 95, radius: 105, stagger: 
 
 /** À l'ombre d'un parasol, du sien, ou du chariot de glaces, ou dans une flaque de glace fondue. */
 export function shaded(w: Pick<World, 'zone' | 'slush' | 'cart' | 'trip'>, at: { x: number; y: number }): boolean {
-  const over = (s: { x: number; y: number; r: number }) => Math.hypot(s.x - at.x, s.y - at.y) < s.r;
+  const over = (s: { x: number; y: number; r: number }) => exact.hypot(s.x - at.x, s.y - at.y) < s.r;
   return (w.zone?.shade?.some(over) ?? false) || w.slush.some(over) || parasol(w, at) || covered(w, at);
 }
 
@@ -41,7 +42,7 @@ function shine(w: World, dt: number): void {
   const h = w.hero;
   h.ray = Math.max(0, h.ray - dt);
   if (h.ray > 0) return;
-  const foe = w.enemies.filter((e) => e.alive && e.state !== 'sleep' && !untouchable(e) && Math.hypot(e.x - h.x, e.y - h.y) < SUNRAY.reach && (!w.zone || w.zone.map.sees(h.x, h.y, e.x, e.y))).sort((a, b) => b.life - a.life)[0];
+  const foe = w.enemies.filter((e) => e.alive && e.state !== 'sleep' && !untouchable(e) && exact.hypot(e.x - h.x, e.y - h.y) < SUNRAY.reach && (!w.zone || w.zone.map.sees(h.x, h.y, e.x, e.y))).sort((a, b) => b.life - a.life)[0];
   if (!foe) return;
   h.ray = SUNRAY.every;
   w.burst(foe.x, foe.y, SUNRAY.radius, SUNRAY.damage, 120, 'rayon', SUNRAY.stagger);
@@ -50,14 +51,14 @@ function shine(w: World, dt: number): void {
 /** Après la canicule, le parasol qui a servi s'envole et se replante le plus loin possible des autres. */
 export function replant(w: World): void {
   const h = w.hero, zone = w.zone, all = zone?.shade;
-  const used = all?.find((s) => Math.hypot(s.x - h.x, s.y - h.y) < s.r);
+  const used = all?.find((s) => exact.hypot(s.x - h.x, s.y - h.y) < s.r);
   if (!zone || !all || !used) return;
   const from = { x: used.x, y: used.y };
   let best = from, score = 0;
   for (let i = 0; i < 40; i++) {
     const x = w.rng.range(0, zone.roomSize), y = w.rng.range(0, zone.roomSize);
-    if (zone.map.solidAt(x, y) || !w.isFree(x, y, 80) || zone.obstacles.some((o) => Math.hypot(o.x - x, o.y - y) < o.r + 50)) continue;
-    const far = Math.min(...all.map((s) => Math.hypot(s.x - x, s.y - y)));
+    if (zone.map.solidAt(x, y) || !w.isFree(x, y, 80) || zone.obstacles.some((o) => exact.hypot(o.x - x, o.y - y) < o.r + 50)) continue;
+    const far = Math.min(...all.map((s) => exact.hypot(s.x - x, s.y - y)));
     if (far > score) { score = far; best = { x, y }; }
   }
   Object.assign(used, best);

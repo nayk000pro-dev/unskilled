@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { GameData } from '../data';
 import type { Stretch, ZoneDef } from '../data/schemas';
 import { placeEvents, type Wager } from './events';
@@ -146,7 +147,7 @@ export function generateZone(data: GameData, id: string, seed: number, level = 1
       let px = x, py = y;
       for (let t = 0; i > 0 && t < 20; t++) {
         const a = rng.range(0, Math.PI * 2), d = rng.range(45, 130);
-        px = x + Math.cos(a) * d; py = y + Math.sin(a) * d;
+        px = x + exact.cos(a) * d; py = y + exact.sin(a) * d;
         if (map.clear(x, y, px, py, 28)) break;
         px = x; py = y;
       }
@@ -249,8 +250,8 @@ function freeze(data: GameData, zone: Zone, rng: Rng): void {
     if (r.kind === 'start' || rng.next() >= ice.rooms) continue;
     for (let t = 0; t < 20; t++) {
       const x = (r.gx + rng.range(0.22, 0.78)) * zone.roomSize, y = (r.gy + rng.range(0.22, 0.78)) * zone.roomSize, size = rng.range(ice.min, ice.max);
-      const open = Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4).every((a) => !zone.map.solidAt(x + Math.cos(a) * size, y + Math.sin(a) * size)) && !zone.map.solidAt(x, y);
-      if (!open || Math.hypot(zone.start.x - x, zone.start.y - y) < size + 120 || (zone.camp && Math.hypot(zone.camp.x - x, zone.camp.y - y) < size + 60)) continue;
+      const open = Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4).every((a) => !zone.map.solidAt(x + exact.cos(a) * size, y + exact.sin(a) * size)) && !zone.map.solidAt(x, y);
+      if (!open || exact.hypot(zone.start.x - x, zone.start.y - y) < size + 120 || (zone.camp && exact.hypot(zone.camp.x - x, zone.camp.y - y) < size + 60)) continue;
       (zone.ice ??= []).push({ x, y, r: size });
       break;
     }
@@ -265,12 +266,12 @@ function shelter(data: GameData, zone: Zone, rng: Rng): void {
     if (rng.next() >= sun.rooms) continue;
     for (let t = 0; t < 30; t++) {
       const x = (r.gx + rng.range(0.2, 0.8)) * zone.roomSize, y = (r.gy + rng.range(0.2, 0.8)) * zone.roomSize, size = rng.range(sun.min, sun.max);
-      const open = !zone.map.solidAt(x, y) && Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4).every((a) => !zone.map.solidAt(x + Math.cos(a) * 70, y + Math.sin(a) * 70));
+      const open = !zone.map.solidAt(x, y) && Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4).every((a) => !zone.map.solidAt(x + exact.cos(a) * 70, y + exact.sin(a) * 70));
       const props = [...zone.obstacles, ...zone.chests, zone.exit, zone.start, ...(zone.altar ? [zone.altar] : [])];
       if (zone.cart) props.push(zone.cart[0]!, zone.cart[zone.cart.length - 1]!);
       if (zone.hunt) props.push(...zone.hunt);
       const court = zone.volley && offCourt(zone.volley, { x, y }), { length, width } = data.events.summer.volley;
-      if (!open || props.some((o) => Math.hypot(o.x - x, o.y - y) < 80) || (court && Math.abs(court.u) < length + size && Math.abs(court.v) < width + size)) continue;
+      if (!open || props.some((o) => exact.hypot(o.x - x, o.y - y) < 80) || (court && Math.abs(court.u) < length + size && Math.abs(court.v) < width + size)) continue;
       (zone.shade ??= []).push({ x, y, r: size });
       break;
     }

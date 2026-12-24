@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import { type BossAttack, type DamageType, FAIRNESS } from '../data/schemas';
 import { stepBuoys, throwBuoys, watch, whirls } from './lifeguard';
 import type { Rng } from './rng';
@@ -41,14 +42,14 @@ export const untouchable = (e: Enemy): boolean => (e.boss !== null && (e.boss.tr
 export function shielded(e: Enemy, nx: number, ny: number): number {
   const b = e.boss, shell = b?.def.phases[b.phase]!.shell ?? 0;
   if (!b || shell === 0 || e.state === 'stagger' || e.state === 'broken') return 0;
-  return nx * Math.cos(b.face) + ny * Math.sin(b.face) > 0.25 ? shell : 0;
+  return nx * exact.cos(b.face) + ny * exact.sin(b.face) > 0.25 ? shell : 0;
 }
 
 /** Vrai si un rocher cache ce point à qui souffle depuis (x, y). L'abri s'élargit derrière le rocher. */
 export function sheltered(obstacles: readonly Obstacle[], x: number, y: number, at: { x: number; y: number }): boolean {
-  const dx = at.x - x, dy = at.y - y, d = Math.hypot(dx, dy) || 1;
+  const dx = at.x - x, dy = at.y - y, d = exact.hypot(dx, dy) || 1;
   return obstacles.some((o) => {
-    const ox = o.x - x, oy = o.y - y, far = Math.hypot(ox, oy);
+    const ox = o.x - x, oy = o.y - y, far = exact.hypot(ox, oy);
     if (far >= d || far < 1) return false;
     const along = (ox * dx + oy * dy) / d;
     return along > 0 && Math.abs(ox * dy - oy * dx) / d < o.r * COVER;
@@ -66,12 +67,12 @@ export function stepBoss(w: BossArena, e: Enemy, damage: number, dt: number): vo
     return;
   }
   const dx = h.x - e.x, dy = h.y - e.y;
-  const d = Math.hypot(dx, dy) || 1;
+  const d = exact.hypot(dx, dy) || 1;
   switch (e.state) {
     case 'approach': {
       if (h.dead) return;
       b.pause -= dt;
-      const turn = Math.atan2(dy, dx) - b.face, off = Math.atan2(Math.sin(turn), Math.cos(turn));
+      const turn = exact.atan2(dy, dx) - b.face, off = exact.atan2(exact.sin(turn), exact.cos(turn));
       b.face += Math.sign(off) * Math.min(Math.abs(off), PIVOT * dt);
       const name = phase.pattern[b.step % phase.pattern.length]!;
       const next = b.def.attacks[name]!;
@@ -117,7 +118,7 @@ function announce(w: BossArena, e: Enemy, name: string, damage: number, again: b
   const b = e.boss!;
   const h = w.hero;
   const a = b.def.attacks[name]!;
-  const angle = Math.atan2(h.y - e.y, h.x - e.x);
+  const angle = exact.atan2(h.y - e.y, h.x - e.x);
   // La seconde charge d'une série part plus vite, sans jamais passer sous le minimum lisible.
   b.telegraph = again ? Math.max(FAIRNESS.minTelegraph, a.telegraph * 0.75) : a.telegraph;
   b.attack = name;
@@ -140,14 +141,14 @@ function announce(w: BossArena, e: Enemy, name: string, damage: number, again: b
     case 'spotlight': {
       let at = { x: h.x, y: h.y };
       for (let tries = 0; tries < 24; tries++) {
-        const turn = w.rng.range(0, Math.PI * 2), x = h.x + Math.cos(turn) * a.distance, y = h.y + Math.sin(turn) * a.distance;
+        const turn = w.rng.range(0, Math.PI * 2), x = h.x + exact.cos(turn) * a.distance, y = h.y + exact.sin(turn) * a.distance;
         if (w.isFree(x, y, 60)) { at = { x, y }; break; }
       }
       w.hazards.push({ ...at, t: a.telegraph, telegraph: a.telegraph, radius: a.outer, inner: a.inner, damage: a.damage * damage, type: a.type, light: { left: a.hold, every: a.every, speed: a.speed, toX: at.x, toY: at.y } });
       w.events.push({ type: 'spotlight', ...at });
       break;
     }
-    case 'slam': zone(e.x + Math.cos(angle) * a.offset, e.y + Math.sin(angle) * a.offset, a.radius); break;
+    case 'slam': zone(e.x + exact.cos(angle) * a.offset, e.y + exact.sin(angle) * a.offset, a.radius); break;
     case 'statue':
       w.hazards.push({ x: e.x, y: e.y, t: a.telegraph, telegraph: a.telegraph, radius: a.radius, inner: 0, still: { hold: a.hold }, damage: 0, type: a.type });
       break;
@@ -159,7 +160,7 @@ function announce(w: BossArena, e: Enemy, name: string, damage: number, again: b
       for (let i = 0; i < a.arms; i++) {
         const turn = angle + (a.arms > 1 ? (i / (a.arms - 1) - 0.5) * a.spread : 0);
         for (let far = e.def.radius + a.radius * 0.6, k = 0; far < a.length; far += a.step, k++) {
-          const x = e.x + Math.cos(turn) * far, y = e.y + Math.sin(turn) * far;
+          const x = e.x + exact.cos(turn) * far, y = e.y + exact.sin(turn) * far;
           if (!w.isFree(x, y, 6)) break;
           zone(x, y, a.radius, k * a.interval);
         }
@@ -175,7 +176,7 @@ function announce(w: BossArena, e: Enemy, name: string, damage: number, again: b
         let at = from;
         for (let tries = 0; tries < 24; tries++) {
           const turn = w.rng.range(0, Math.PI * 2);
-          const x = from.x + Math.cos(turn) * a.distance, y = from.y + Math.sin(turn) * a.distance;
+          const x = from.x + exact.cos(turn) * a.distance, y = from.y + exact.sin(turn) * a.distance;
           if (w.isFree(x, y, 40)) { at = { x, y }; break; }
         }
         zone(at.x, at.y, a.outer, i * a.telegraph, a.inner);
@@ -193,7 +194,7 @@ function announce(w: BossArena, e: Enemy, name: string, damage: number, again: b
         let x = h.x, y = h.y;
         for (let tries = 0; i > 0 && tries < 12; tries++) {
           const turn = w.rng.range(0, Math.PI * 2), far = w.rng.range(60, a.spread);
-          x = h.x + Math.cos(turn) * far; y = h.y + Math.sin(turn) * far;
+          x = h.x + exact.cos(turn) * far; y = h.y + exact.sin(turn) * far;
           if (w.isFree(x, y, 10)) break;
         }
         zone(x, y, a.radius, i * a.interval);
@@ -252,7 +253,7 @@ function release(w: BossArena, e: Enemy, damage: number): void {
   else if (a.kind === 'summon') {
     a.monsters.forEach((kind, i) => {
       const turn = e.angle + ((i + 1) / (a.monsters.length + 1) - 0.5) * 3 + Math.PI;
-      const p = { x: e.x + Math.cos(turn) * 120, y: e.y + Math.sin(turn) * 120 };
+      const p = { x: e.x + exact.cos(turn) * 120, y: e.y + exact.sin(turn) * 120 };
       w.collide(p, 20);
       w.summon(kind, p.x, p.y);
     });
@@ -265,11 +266,11 @@ function charge(w: BossArena, e: Enemy, damage: number, dt: number): void {
   const a = currentAttack(b)!;
   if (a.kind !== 'charge') return;
   const h = w.hero;
-  const cos = Math.cos(e.angle), sin = Math.sin(e.angle);
+  const cos = exact.cos(e.angle), sin = exact.sin(e.angle);
   e.t -= dt;
   e.x += cos * a.speed * dt;
   e.y += sin * a.speed * dt;
-  if (!e.struck && Math.hypot(h.x - e.x, h.y - e.y) <= a.width / 2) {
+  if (!e.struck && exact.hypot(h.x - e.x, h.y - e.y) <= a.width / 2) {
     e.struck = true;
     w.hurt(a.damage * damage, a.type);
   }
@@ -295,7 +296,7 @@ function figure(w: BossArena, e: Enemy, a: Extract<BossAttack, { kind: 'skate' }
   let from = { x: e.x, y: e.y };
   for (let i = 0; i < a.legs && !b.trip; i++) {
     let best = from, far = 0, trip = false;
-    const straight = i === 0 ? angle : Math.atan2(h.y - from.y, h.x - from.x);
+    const straight = i === 0 ? angle : exact.atan2(h.y - from.y, h.x - from.x);
     // Un trait sur deux passe par le héros ; l'autre la replace de côté. Collée à un mur, elle cherche un autre élan.
     const side = w.rng.next() < 0.5 ? 1 : -1;
     for (const turn of i === 0 ? [0] : i % 2 ? [1, -1, 1.35, -1.35, 0.7, -0.7] : [0, 0.25, -0.25, 0.6, -0.6]) {
@@ -316,9 +317,9 @@ function bounces(w: BossArena, e: Enemy, a: Extract<BossAttack, { kind: 'ricoche
   const b = e.boss!, r = e.def.radius;
   b.path = [];
   b.trip = false;
-  let from = { x: e.x, y: e.y }, left = a.length, cos = Math.cos(angle), sin = Math.sin(angle);
+  let from = { x: e.x, y: e.y }, left = a.length, cos = exact.cos(angle), sin = exact.sin(angle);
   for (let i = 0; i < a.legs && left > 40 && !b.trip; i++) {
-    const run = glide(w, from, Math.atan2(sin, cos), left, r);
+    const run = glide(w, from, exact.atan2(sin, cos), left, r);
     if (run.far > 0) b.path.push(run.at);
     b.trip = run.trip;
     left -= run.far;
@@ -333,12 +334,12 @@ function bounces(w: BossArena, e: Enemy, a: Extract<BossAttack, { kind: 'ricoche
 
 /** Jusqu'où elle glisse tout droit, et si c'est un rocher qui l'arrête. */
 function glide(w: BossArena, from: { x: number; y: number }, angle: number, length: number, radius: number): { at: { x: number; y: number }; far: number; trip: boolean } {
-  const cos = Math.cos(angle), sin = Math.sin(angle);
+  const cos = exact.cos(angle), sin = exact.sin(angle);
   let at = from, far = 0;
   while (far < length) {
     const next = { x: from.x + cos * (far + 8), y: from.y + sin * (far + 8) };
     // Un rocher qu'elle touche déjà ne compte que si elle fonce dedans.
-    if (w.obstacles.some((o) => { const d = Math.hypot(o.x - next.x, o.y - next.y); return d < o.r + radius * 0.75 && d < Math.hypot(o.x - at.x, o.y - at.y); })) return { at, far, trip: far > 40 };
+    if (w.obstacles.some((o) => { const d = exact.hypot(o.x - next.x, o.y - next.y); return d < o.r + radius * 0.75 && d < exact.hypot(o.x - at.x, o.y - at.y); })) return { at, far, trip: far > 40 };
     if (!w.isFree(next.x, next.y, radius)) break;
     at = next;
     far += 8;
@@ -352,11 +353,11 @@ function skate(w: BossArena, e: Enemy, damage: number, dt: number): void {
   if (a.kind !== 'skate' && a.kind !== 'ricochet') return;
   let left = a.speed * dt;
   while (left > 0 && b.path.length > 0) {
-    const to = b.path[0]!, dx = to.x - e.x, dy = to.y - e.y, d = Math.hypot(dx, dy);
+    const to = b.path[0]!, dx = to.x - e.x, dy = to.y - e.y, d = exact.hypot(dx, dy);
     const step = Math.min(left, d);
-    if (d > 0) { e.angle = b.face = Math.atan2(dy, dx); e.x += (dx / d) * step; e.y += (dy / d) * step; }
+    if (d > 0) { e.angle = b.face = exact.atan2(dy, dx); e.x += (dx / d) * step; e.y += (dy / d) * step; }
     left -= step;
-    if (!e.struck && Math.hypot(h.x - e.x, h.y - e.y) <= a.width / 2) { e.struck = true; w.hurt(a.damage * damage, a.type); }
+    if (!e.struck && exact.hypot(h.x - e.x, h.y - e.y) <= a.width / 2) { e.struck = true; w.hurt(a.damage * damage, a.type); }
     if (step >= d - 0.01) { b.path.shift(); e.struck = false; if (b.path.length > 0) w.events.push({ type: a.kind === 'skate' ? 'skate' : 'bounce', x: e.x, y: e.y }); }
   }
   if (b.path.length > 0) return;
@@ -379,7 +380,7 @@ function spin(w: BossArena, e: Enemy, damage: number, dt: number): void {
   b.lanes = b.lanes.map((angle) => angle + way * a.turn * Math.PI * 2 * dt);
   if (b.tick <= 0) {
     b.tick += a.every;
-    for (const angle of b.lanes) w.fireProjectile(e.x + Math.cos(angle) * e.def.radius, e.y + Math.sin(angle) * e.def.radius, angle, a.speed, a.range / a.speed, { owner: 'enemy', radius: a.radius, damage: a.damage * damage, type: a.type });
+    for (const angle of b.lanes) w.fireProjectile(e.x + exact.cos(angle) * e.def.radius, e.y + exact.sin(angle) * e.def.radius, angle, a.speed, a.range / a.speed, { owner: 'enemy', radius: a.radius, damage: a.damage * damage, type: a.type });
   }
   if (e.t <= 0) { e.state = 'stagger'; e.t = a.dizzy; }
 }
@@ -389,7 +390,7 @@ function pose(w: BossArena, e: Enemy, dt: number): void {
   const b = e.boss!, light = w.hazards.find((z) => z.light);
   e.t -= dt;
   if (light) {
-    const dx = light.x - e.x, dy = light.y - e.y, d = Math.hypot(dx, dy), near = Math.hypot(w.hero.x - e.x, w.hero.y - e.y) < e.def.radius + 40;
+    const dx = light.x - e.x, dy = light.y - e.y, d = exact.hypot(dx, dy), near = exact.hypot(w.hero.x - e.x, w.hero.y - e.y) < e.def.radius + 40;
     if (d > light.inner * 0.55 && !(near && d < light.inner)) { const step = Math.min(d, e.def.speed * 2.2 * w.grip(e) * dt); e.x += (dx / d) * step; e.y += (dy / d) * step; }
   }
   if (e.t <= 0) { e.state = 'recover'; e.t = currentAttack(b)!.recover; }
@@ -399,10 +400,10 @@ function pose(w: BossArena, e: Enemy, dt: number): void {
 export function stepLight(w: Pick<BossArena, 'rng' | 'isFree'>, z: Hazard, dt: number): void {
   const l = z.light!;
   l.left -= dt;
-  const dx = l.toX - z.x, dy = l.toY - z.y, d = Math.hypot(dx, dy), step = Math.min(d, l.speed * dt);
+  const dx = l.toX - z.x, dy = l.toY - z.y, d = exact.hypot(dx, dy), step = Math.min(d, l.speed * dt);
   if (d > 1) { z.x += (dx / d) * step; z.y += (dy / d) * step; return; }
   for (let tries = 0; tries < 20; tries++) {
-    const turn = w.rng.range(0, Math.PI * 2), far = w.rng.range(140, 240), x = z.x + Math.cos(turn) * far, y = z.y + Math.sin(turn) * far;
+    const turn = w.rng.range(0, Math.PI * 2), far = w.rng.range(140, 240), x = z.x + exact.cos(turn) * far, y = z.y + exact.sin(turn) * far;
     if (w.isFree(x, y, 60)) { l.toX = x; l.toY = y; return; }
   }
 }
@@ -425,7 +426,7 @@ function tunnel(w: BossArena, e: Enemy, damage: number, dt: number): void {
   const b = e.boss!;
   const a = currentAttack(b)!;
   if (a.kind !== 'burrow') return;
-  const dx = w.hero.x - e.x, dy = w.hero.y - e.y, d = Math.hypot(dx, dy) || 1;
+  const dx = w.hero.x - e.x, dy = w.hero.y - e.y, d = exact.hypot(dx, dy) || 1;
   const step = Math.min(d, a.speed * dt);
   e.x += (dx / d) * step;
   e.y += (dy / d) * step;
@@ -446,7 +447,7 @@ function emerge(w: BossArena, e: Enemy, damage: number): void {
   w.events.push({ type: 'emerge', x: e.x, y: e.y });
   if (a.splash) for (const angle of b.lanes) w.fireProjectile(e.x, e.y, angle, a.splash.speed, a.splash.range / a.splash.speed, { owner: 'enemy', radius: a.splash.radius, damage: a.splash.damage * damage, type: a.type });
   // Un rocher juste au-dessus de sa tête : c'est l'ouverture à provoquer.
-  if (w.obstacles.some((o) => Math.hypot(o.x - e.x, o.y - e.y) < o.r + e.def.radius + BUMP)) {
+  if (w.obstacles.some((o) => exact.hypot(o.x - e.x, o.y - e.y) < o.r + e.def.radius + BUMP)) {
     e.state = 'stagger';
     e.t = a.crashStagger;
     b.charges = 0;

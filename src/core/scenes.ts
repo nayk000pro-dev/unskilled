@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { GameData } from '../data';
 import type { SceneKind } from '../data/schemas';
 import { TILE } from './map';
@@ -51,7 +52,7 @@ export function placeScenes(data: GameData, zone: Zone, rng: Rng, level: number)
       const others = [...zone.spawns, ...(zone.heaps ?? []), ...events, ...crossed, ...(zone.shade ?? []), ...(zone.scenes ?? [])];
       for (let t = 0; t < 12; t++) {
         const p = { x: (r.gx + rng.range(0.14, 0.86)) * zone.roomSize, y: (r.gy + rng.range(0.14, 0.86)) * zone.roomSize };
-        if (!free(zone, p.x, p.y, 30) || others.some((o) => Math.hypot(o.x - p.x, o.y - p.y) < 75)) continue;
+        if (!free(zone, p.x, p.y, 30) || others.some((o) => exact.hypot(o.x - p.x, o.y - p.y) < 75)) continue;
         (zone.heaps ??= []).push(p);
         break;
       }
@@ -63,7 +64,7 @@ type Plan = Omit<ScenePlan, 'kind' | 'room'>;
 type Place = (data: GameData, zone: Zone, room: Room, packs: number[], rng: Rng) => Plan | null;
 
 const members = (zone: Zone, pack: number) => zone.spawns.filter((s) => s.pack === pack);
-const free = (zone: Zone, x: number, y: number, r: number) => !zone.map.solidAt(x, y) && DIRS.every((a) => !zone.map.solidAt(x + Math.cos(a) * r, y + Math.sin(a) * r)) && zone.obstacles.every((o) => Math.hypot(o.x - x, o.y - y) > o.r + r);
+const free = (zone: Zone, x: number, y: number, r: number) => !zone.map.solidAt(x, y) && DIRS.every((a) => !zone.map.solidAt(x + exact.cos(a) * r, y + exact.sin(a) * r)) && zone.obstacles.every((o) => exact.hypot(o.x - x, o.y - y) > o.r + r);
 const middle = (zone: Zone, r: Room): Point => ({ x: (r.gx + 0.5) * zone.roomSize, y: (r.gy + 0.5) * zone.roomSize });
 /** Un point libre de la salle, le milieu d'abord. */
 function spot(zone: Zone, r: Room, rng: Rng, ok: (p: Point) => boolean): Point | null {
@@ -85,8 +86,8 @@ const PLACE: Record<SceneKind, Place> = {
     const spans = sides.flatMap((p) => sides.filter((q) => q - p >= 4).map((q) => [p, q] as const));
     const near = zone.obstacles.filter((o) => Math.floor(o.x / zone.roomSize) === r.gx && Math.floor(o.y / zone.roomSize) === r.gy);
     const open = (p: Point, q: Point) => {
-      const n = Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / 30);
-      return zone.map.clear(p.x, p.y, q.x, q.y, 40) && near.every((o) => Array.from({ length: n + 1 }, (_, k) => Math.hypot(o.x - p.x - ((q.x - p.x) * k) / n, o.y - p.y - ((q.y - p.y) * k) / n)).every((d) => d > o.r + 40));
+      const n = Math.ceil(exact.hypot(q.x - p.x, q.y - p.y) / 30);
+      return zone.map.clear(p.x, p.y, q.x, q.y, 40) && near.every((o) => Array.from({ length: n + 1 }, (_, k) => exact.hypot(o.x - p.x - ((q.x - p.x) * k) / n, o.y - p.y - ((q.y - p.y) * k) / n)).every((d) => d > o.r + 40));
     };
     // La plus grande boucle rectangulaire qui passe partout.
     const loops = spans.flatMap(([x0, x1]) => spans.map(([y0, y1]) => ({ size: x1 - x0 + y1 - y0, loop: [at(x0, y0), at(x1, y0), at(x1, y1), at(x0, y1)] }))).sort((p, q) => q.size - p.size);
@@ -103,8 +104,8 @@ const PLACE: Record<SceneKind, Place> = {
       const out: Point[] = [];
       for (const d of [def.near, def.far, (def.near + def.far) / 2]) {
         for (let i = 0; i < 12 && out.length < list.length; i++) {
-          const a = ((i * 5) % 12) * (Math.PI / 6) + (d === def.near ? 0 : 0.26), q = { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d };
-          if (free(zone, q.x, q.y, 22) && zone.map.clear(p.x, p.y, q.x, q.y, 16) && out.every((o) => Math.hypot(o.x - q.x, o.y - q.y) > 52)) out.push(q);
+          const a = ((i * 5) % 12) * (Math.PI / 6) + (d === def.near ? 0 : 0.26), q = { x: p.x + exact.cos(a) * d, y: p.y + exact.sin(a) * d };
+          if (free(zone, q.x, q.y, 22) && zone.map.clear(p.x, p.y, q.x, q.y, 16) && out.every((o) => exact.hypot(o.x - q.x, o.y - q.y) > 52)) out.push(q);
         }
       }
       return out;
@@ -122,7 +123,7 @@ const PLACE: Record<SceneKind, Place> = {
   chamaillerie: (data, zone, r, packs, rng) => {
     const def = data.scenes.chamaillerie, pack = packs[0]!, extra = small(members(zone, pack));
     if (extra.length === 0) return null;
-    const total = members(zone, pack).length + def.more, a = rng.range(0, Math.PI), c = Math.cos(a), s = Math.sin(a);
+    const total = members(zone, pack).length + def.more, a = rng.range(0, Math.PI), c = exact.cos(a), s = exact.sin(a);
     // Deux rangs face à face, un de chaque côté du milieu.
     const ranks = (p: Point) => Array.from({ length: total }, (_, i) => { const side = i % 2 ? 1 : -1, k = (Math.floor(i / 2) - (Math.ceil(total / 2) - 1) / 2) * 56; return { x: p.x + c * side * 34 - s * k, y: p.y + s * side * 34 + c * k }; });
     const at = spot(zone, r, rng, (p) => ranks(p).every((q) => free(zone, q.x, q.y, 20)));
@@ -160,7 +161,7 @@ const PLACE: Record<SceneKind, Place> = {
 function add(zone: Zone, pack: number, kind: string, fewer: number, rng: Rng): Plan | null {
   const list = members(zone, pack), lead = list[0]!;
   for (let t = 0; t < 60; t++) {
-    const a = rng.range(0, Math.PI * 2), d = rng.range(t < 40 ? 100 : 40, 190), p = { x: lead.x + Math.cos(a) * d, y: lead.y + Math.sin(a) * d };
+    const a = rng.range(0, Math.PI * 2), d = rng.range(t < 40 ? 100 : 40, 190), p = { x: lead.x + exact.cos(a) * d, y: lead.y + exact.sin(a) * d };
     // Dans une grande salle, il reste dans la moitié de sa meute.
     if (Math.floor(p.x / zone.roomSize) !== Math.floor(lead.x / zone.roomSize) || Math.floor(p.y / zone.roomSize) !== Math.floor(lead.y / zone.roomSize)) continue;
     if (!free(zone, p.x, p.y, 34) || !zone.map.clear(lead.x, lead.y, p.x, p.y, 20)) continue;
@@ -177,12 +178,12 @@ const marcher = (data: GameData, track: Point[], t: number, i: number, count: nu
 
 /** Point d'une boucle après `d` pas, décalé de `side`. */
 export function along(track: Point[], d: number, side = 0): Point & { angle: number } {
-  const lengths = track.map((p, i) => { const q = track[(i + 1) % track.length]!; return Math.hypot(q.x - p.x, q.y - p.y); });
+  const lengths = track.map((p, i) => { const q = track[(i + 1) % track.length]!; return exact.hypot(q.x - p.x, q.y - p.y); });
   const total = lengths.reduce((a, b) => a + b, 0);
   let left = ((d % total) + total) % total, i = 0;
   while (left > lengths[i]! && i < track.length - 1) left -= lengths[i++]!;
   const p = track[i]!, q = track[(i + 1) % track.length]!, l = lengths[i]! || 1, c = (q.x - p.x) / l, s = (q.y - p.y) / l;
-  return { x: p.x + c * left - s * side, y: p.y + s * left + c * side, angle: Math.atan2(s, c) };
+  return { x: p.x + c * left - s * side, y: p.y + s * left + c * side, angle: exact.atan2(s, c) };
 }
 
 export const wakeScene = (p: ScenePlan): Scene => ({ ...p, state: 'idle', t: 0, bait: p.kind === 'embuscade', shut: false, alert: 0 });
@@ -212,7 +213,7 @@ function bar(w: World, s: Scene, shut: boolean): void {
 }
 
 /** Le héros est du côté où ce marcheur regarde. */
-const faces = (w: World, e: Enemy) => { const dx = w.hero.x - e.x, dy = w.hero.y - e.y; return Math.cos(e.angle) * dx + Math.sin(e.angle) * dy > w.data.scenes.ronde.cone * Math.hypot(dx, dy); };
+const faces = (w: World, e: Enemy) => { const dx = w.hero.x - e.x, dy = w.hero.y - e.y; return exact.cos(e.angle) * dx + exact.sin(e.angle) * dy > w.data.scenes.ronde.cone * exact.hypot(dx, dy); };
 
 /** Vrai si ce monstre endormi remarque le héros. */
 export function notices(w: World, e: Enemy, d: number, reach: number): boolean {
@@ -223,7 +224,7 @@ export function notices(w: World, e: Enemy, d: number, reach: number): boolean {
   switch (s.kind) {
     // On les approche par derrière.
     case 'ronde': return s.alert >= 1 || seen(def.ronde.hear * (faces(w, e) ? 1 : 0.6));
-    case 'embuscade': return d <= def.embuscade.step || Math.hypot(s.x - h.x, s.y - h.y) <= def.embuscade.trigger;
+    case 'embuscade': return d <= def.embuscade.step || exact.hypot(s.x - h.x, s.y - h.y) <= def.embuscade.trigger;
     case 'chamaillerie': return seen(def.chamaillerie.sight);
     case 'barrage': return false;
     default: return seen(reach);
@@ -250,7 +251,7 @@ export function rouse(w: World, e: Enemy, struck: boolean): void {
   if (s.kind === 'chamaillerie') w.events.push({ type: 'scene', what: 'truce', x: s.x, y: s.y });
   if (s.kind === 'embuscade') {
     // En deux temps : les plus proches d'abord, les autres quand on croit avoir tout vu. Démasqués, ils sortent tous, étourdis.
-    const far = (o: Enemy) => Math.hypot(o.x - w.hero.x, o.y - w.hero.y);
+    const far = (o: Enemy) => exact.hypot(o.x - w.hero.x, o.y - w.hero.y);
     [...list].sort((a, b) => far(a) - far(b)).forEach((o, i) => {
       o.state = 'recover'; o.t = def.embuscade.rise + (i < list.length / 2 ? 0 : def.embuscade.late);
       if (struck || i < list.length / 2) pop(w, o);
@@ -265,7 +266,7 @@ function idle(w: World, s: Scene, dt: number): void {
   const def = w.data.scenes, h = w.hero, list = packOf(w, s);
   if (s.kind === 'ronde' && s.track) {
     const map = w.zone!.map;
-    const seen = !h.dead && list.some((e) => e.state === 'sleep' && Math.hypot(h.x - e.x, h.y - e.y) < def.ronde.sight && faces(w, e) && map.sees(e.x, e.y, h.x, h.y));
+    const seen = !h.dead && list.some((e) => e.state === 'sleep' && exact.hypot(h.x - e.x, h.y - e.y) < def.ronde.sight && faces(w, e) && map.sees(e.x, e.y, h.x, h.y));
     if (seen && s.alert === 0) w.events.push({ type: 'scene', what: 'doubt', x: list[0]!.x, y: list[0]!.y });
     s.alert = seen ? s.alert + dt / def.ronde.doubt : Math.max(0, s.alert - dt / 1.5);
     // Un doute : la ronde s'arrête et regarde mieux.
@@ -278,7 +279,7 @@ function idle(w: World, s: Scene, dt: number): void {
     });
     return;
   }
-  if (s.kind !== 'chamaillerie' || h.dead || Math.hypot(s.x - h.x, s.y - h.y) > def.chamaillerie.watch || !w.zone!.map.sees(s.x, s.y, h.x, h.y)) return;
+  if (s.kind !== 'chamaillerie' || h.dead || exact.hypot(s.x - h.x, s.y - h.y) > def.chamaillerie.watch || !w.zone!.map.sees(s.x, s.y, h.x, h.y)) return;
   s.t += dt;
   if (s.t < def.chamaillerie.every) return;
   s.t = 0;
@@ -293,7 +294,7 @@ export function stepScenes(w: World, dt: number): void {
   const def = w.data.scenes, h = w.hero, zone = w.zone;
   if (!zone) return;
   for (const s of w.scenes) {
-    if (s.bait && s.state === 'over' && !h.dead && Math.hypot(s.x - h.x, s.y - h.y) < 46) {
+    if (s.bait && s.state === 'over' && !h.dead && exact.hypot(s.x - h.x, s.y - h.y) < 46) {
       // Le panier était bon, finalement.
       s.bait = false;
       h.lifeCharges = Math.min(w.character.flaskMax, h.lifeCharges + def.embuscade.flask);
@@ -335,7 +336,7 @@ function barrage(w: World, s: Scene, dt: number): void {
     for (const p of s.later) {
       let { x, y } = p;
       // Jamais sur le héros.
-      for (let t = 0; t < 20 && (Math.hypot(x - h.x, y - h.y) < 150 || w.zone!.map.solidAt(x, y)); t++) { const a = w.rng.range(0, Math.PI * 2), d = w.rng.range(160, 280); if (zone.map.clear(h.x, h.y, h.x + Math.cos(a) * d, h.y + Math.sin(a) * d, 26)) { x = h.x + Math.cos(a) * d; y = h.y + Math.sin(a) * d; } }
+      for (let t = 0; t < 20 && (exact.hypot(x - h.x, y - h.y) < 150 || w.zone!.map.solidAt(x, y)); t++) { const a = w.rng.range(0, Math.PI * 2), d = w.rng.range(160, 280); if (zone.map.clear(h.x, h.y, h.x + exact.cos(a) * d, h.y + exact.sin(a) * d, 26)) { x = h.x + exact.cos(a) * d; y = h.y + exact.sin(a) * d; } }
       const e = w.spawn(p.kind, x, y, p.elite);
       Object.assign(e, { pack: s.pack, state: 'recover', t: def.land });
       w.events.push({ type: 'scene', what: 'land', x, y, id: e.id });
@@ -353,7 +354,7 @@ function barrage(w: World, s: Scene, dt: number): void {
 export function cheer(w: World, e: Enemy): void {
   const atk = e.def.attack;
   if (atk.kind !== 'cheer') return;
-  for (const o of w.enemies) if (o !== e && o.alive && o.state !== 'sleep' && !o.boss && !o.treasure && Math.hypot(o.x - e.x, o.y - e.y) < atk.radius) o.cheered = atk.seconds;
+  for (const o of w.enemies) if (o !== e && o.alive && o.state !== 'sleep' && !o.boss && !o.treasure && exact.hypot(o.x - e.x, o.y - e.y) < atk.radius) o.cheered = atk.seconds;
   w.events.push({ type: 'scene', what: 'drum', x: e.x, y: e.y, id: e.id });
 }
 

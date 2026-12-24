@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import { refusal } from './mounts';
 import { TILE } from './map';
 import type { SceneKind } from '../data/schemas';
@@ -28,18 +29,18 @@ const LONG = 3600;
 const worn = (w: World) => Object.values(w.character.equipment).filter(Boolean).length;
 const placed = (w: World) => Object.values(w.character.supports).flat().filter(Boolean).length;
 const carried = (w: World) => w.character.bag.filter(Boolean).length;
-const threatened = (w: World) => w.hazards.some((z) => !z.screened && !z.light && !z.still && !z.pull && !z.blaze && z.t <= z.telegraph && Math.hypot(z.x - w.hero.x, z.y - w.hero.y) < z.radius + 260)
-  || w.enemies.some((e) => e.alive && e.state === 'windup' && e.boss?.attack !== 'eternuement' && e.boss?.attack !== 'canicule' && !e.boss?.attack?.startsWith('soleil') && e.boss?.attack !== 'tourbillon' && Math.hypot(e.x - w.hero.x, e.y - w.hero.y) < 420);
-const near = (w: World, reach: number) => w.enemies.filter((e) => e.alive && e.state !== 'sleep' && Math.hypot(e.x - w.hero.x, e.y - w.hero.y) < reach);
+const threatened = (w: World) => w.hazards.some((z) => !z.screened && !z.light && !z.still && !z.pull && !z.blaze && z.t <= z.telegraph && exact.hypot(z.x - w.hero.x, z.y - w.hero.y) < z.radius + 260)
+  || w.enemies.some((e) => e.alive && e.state === 'windup' && e.boss?.attack !== 'eternuement' && e.boss?.attack !== 'canicule' && !e.boss?.attack?.startsWith('soleil') && e.boss?.attack !== 'tourbillon' && exact.hypot(e.x - w.hero.x, e.y - w.hero.y) < 420);
+const near = (w: World, reach: number) => w.enemies.filter((e) => e.alive && e.state !== 'sleep' && exact.hypot(e.x - w.hero.x, e.y - w.hero.y) < reach);
 const inRoom = (w: World, room: number) => { const z = w.zone!, r = z.rooms[room]!; return Math.floor(w.hero.x / z.roomSize) === r.gx && Math.floor(w.hero.y / z.roomSize) === r.gy; };
 const awake = (w: World) => near(w, 700).length > 0;
 /** Matériaux possédés, comptés d'une façon qui change à chaque recyclage ou transformation. */
 const wealth = (w: World) => w.character.materials.epluchure + w.character.materials.seve * 1000 + w.character.materials.noyau * 1e6;
 const houses = (w: World) => Object.values(w.character.village.levels).reduce((a, b) => a + b, 0);
-const guarded = (w: World) => w.zone?.chests.some((c, i) => !w.openedChests.has(i) && Math.hypot(c.x - w.hero.x, c.y - w.hero.y) < 420) ?? false;
+const guarded = (w: World) => w.zone?.chests.some((c, i) => !w.openedChests.has(i) && exact.hypot(c.x - w.hero.x, c.y - w.hero.y) < 420) ?? false;
 
 /** Une meute vaque encore à ses affaires, en vue du héros. */
-const calmScene = (w: World, kind: SceneKind, reach: number) => w.scenes.some((s) => s.kind === kind && s.state === 'idle' && w.enemies.some((e) => e.alive && e.pack === s.pack && Math.hypot(e.x - w.hero.x, e.y - w.hero.y) < reach && w.zone!.map.clear(e.x, e.y, w.hero.x, w.hero.y)));
+const calmScene = (w: World, kind: SceneKind, reach: number) => w.scenes.some((s) => s.kind === kind && s.state === 'idle' && w.enemies.some((e) => e.alive && e.pack === s.pack && exact.hypot(e.x - w.hero.x, e.y - w.hero.y) < reach && w.zone!.map.clear(e.x, e.y, w.hero.x, w.hero.y)));
 
 /**
  * Conseils, dans l'ordre où ils se présentent. Les quatre premiers se suivent dès l'entrée ; les autres attendent leur moment.
@@ -76,15 +77,15 @@ export const STEPS: readonly Step[] = [
   { id: 'coquille', when: (w) => near(w, 420).some((e) => e.way?.shell !== undefined), done: () => false, seconds: 8, urgent: true },
   { id: 'bouee', when: (w) => near(w, 420).some((e) => e.def.manner?.kind === 'balloon' && !e.elite), done: () => false, seconds: 9 },
   ...(['claque', 'jets', 'rouleau'] as const).map((kind): Step => ({ id: kind, when: (w) => w.gadgets.some((g) => g.kind === kind && inRoom(w, g.room)), done: () => false, seconds: 9 })),
-  { id: 'eau', when: (w) => [0, 1, 2, 3, 4, 5, 6, 7].some((i) => w.zone?.map.isWater(Math.floor((w.hero.x + Math.cos(i * 0.785) * 110) / TILE), Math.floor((w.hero.y + Math.sin(i * 0.785) * 110) / TILE))), done: () => false, seconds: 9 },
+  { id: 'eau', when: (w) => [0, 1, 2, 3, 4, 5, 6, 7].some((i) => w.zone?.map.isWater(Math.floor((w.hero.x + exact.cos(i * 0.785) * 110) / TILE), Math.floor((w.hero.y + exact.sin(i * 0.785) * 110) / TILE))), done: () => false, seconds: 9 },
   { id: 'nid', when: (w) => near(w, 560).some((e) => e.def.rooted && e.def.attack.kind === 'summon'), done: (w) => !near(w, 900).some((e) => e.def.rooted), seconds: 10, urgent: true },
   { id: 'ronde', when: (w) => calmScene(w, 'ronde', 680), done: () => false, seconds: 9, urgent: true },
   { id: 'chamaillerie', when: (w) => calmScene(w, 'chamaillerie', 600), done: () => false, seconds: 9, urgent: true },
-  { id: 'faille', when: (w) => !!w.hideout && !w.hideout.open && !awake(w) && Math.hypot(w.hideout.door.x - w.hero.x, w.hideout.door.y - w.hero.y) < 300, done: (w) => !!w.hideout?.open, seconds: 13 },
+  { id: 'faille', when: (w) => !!w.hideout && !w.hideout.open && !awake(w) && exact.hypot(w.hideout.door.x - w.hero.x, w.hideout.door.y - w.hero.y) < 300, done: (w) => !!w.hideout?.open, seconds: 13 },
   { id: 'carillon', when: (w) => w.riddle?.kind === 'carillon' && w.riddle.state === 'play', done: (w) => w.riddle?.state === 'won', seconds: 14 },
-  { id: 'intrus', when: (w) => w.riddle?.kind === 'intrus' && w.riddle.state === 'idle' && !awake(w) && Math.hypot(w.riddle.x - w.hero.x, w.riddle.y - w.hero.y) < 340, done: (w) => w.riddle?.state !== 'idle', seconds: 14 },
+  { id: 'intrus', when: (w) => w.riddle?.kind === 'intrus' && w.riddle.state === 'idle' && !awake(w) && exact.hypot(w.riddle.x - w.hero.x, w.riddle.y - w.hero.y) < 340, done: (w) => w.riddle?.state !== 'idle', seconds: 14 },
   { id: 'bonneteau', when: (w) => w.riddle?.kind === 'bonneteau' && w.riddle.state === 'play', done: (w) => w.riddle?.state === 'won', seconds: 14 },
-  ...(['lanternes', 'paires'] as const).map((kind): Step => ({ id: kind, when: (w) => w.riddle?.kind === kind && w.riddle.state === 'idle' && !awake(w) && Math.hypot(w.riddle.x - w.hero.x, w.riddle.y - w.hero.y) < 380, done: (w) => w.riddle?.state === 'won', seconds: 14 })),
+  ...(['lanternes', 'paires'] as const).map((kind): Step => ({ id: kind, when: (w) => w.riddle?.kind === kind && w.riddle.state === 'idle' && !awake(w) && exact.hypot(w.riddle.x - w.hero.x, w.riddle.y - w.hero.y) < 380, done: (w) => w.riddle?.state === 'won', seconds: 14 })),
   ...(['vitrine', 'pinata'] as const).map((kind): Step => ({ id: kind, when: (w) => w.hideout?.kind === kind && w.hideout.open && !w.hideout.taken, done: (w) => !!w.hideout?.taken, seconds: 13 })),
   { id: 'gouter', when: (w) => w.enemies.some((e) => e.guest), done: (w) => !!w.hideout?.taken || !!w.hideout?.spoiled, seconds: 13 },
   { id: 'neiges', when: (w) => w.zone?.id === 'neiges' && !w.zone.boss, done: () => false, seconds: 11 },
@@ -100,7 +101,7 @@ export const STEPS: readonly Step[] = [
   { id: 'depart', when: () => true, done: () => false, seconds: 10, home: 'only' },
   { id: 'marcher', when: () => true, done: (_, m) => m.walked > 260, seconds: LONG },
   { id: 'attaquer', when: () => true, done: (_, m) => m.attacks >= 3, seconds: LONG, target: 'slot0' },
-  { id: 'sauter', when: (w) => !awake(w) && [0, 1, 2, 3, 4, 5, 6, 7].some((i) => w.zone?.map.fenceAt(w.hero.x + Math.cos(i * 0.785) * 120, w.hero.y + Math.sin(i * 0.785) * 120)), done: (_, m) => m.jumped, seconds: 14, target: 'slotJump' },
+  { id: 'sauter', when: (w) => !awake(w) && [0, 1, 2, 3, 4, 5, 6, 7].some((i) => w.zone?.map.fenceAt(w.hero.x + exact.cos(i * 0.785) * 120, w.hero.y + exact.sin(i * 0.785) * 120)), done: (_, m) => m.jumped, seconds: 14, target: 'slotJump' },
   { id: 'monture', when: (w) => !awake(w) && !w.hero.riding && refusal(w) === null, done: (w) => !!w.hero.riding, seconds: 16, target: 'slotMount', home: 'also' },
   { id: 'roulade', when: () => true, done: (_, m) => m.rolled, seconds: LONG, target: 'slotRoll' },
   { id: 'competence', when: (w) => w.character.loadout[1] !== '', done: (_, m) => m.skill, seconds: 40, target: 'slot1' },
@@ -110,13 +111,13 @@ export const STEPS: readonly Step[] = [
   { id: 'equiper', when: (w) => carried(w) > 0 && !awake(w), done: (w, m) => worn(w) > m.worn, seconds: 30, home: 'also' },
   { id: 'talents', when: (w) => w.character.points > 0 && !awake(w), done: (w, m) => w.character.passives.size > m.spent, seconds: 30, target: 'points', home: 'also' },
   { id: 'gemme', when: (w) => w.character.gemToPlace && !awake(w), done: (w, m) => placed(w) > m.gems, seconds: 30, target: 'points', home: 'also' },
-  { id: 'boule', when: (w) => !!w.ball && !awake(w) && Math.hypot(w.ball.x - w.hero.x, w.ball.y - w.hero.y) < 420, done: (w) => !w.ball || Math.hypot(w.ball.vx, w.ball.vy) > 60, seconds: 14 },
-  { id: 'feu', when: (w) => w.camp?.state === 'open' && !awake(w) && Math.hypot(w.camp.x - w.hero.x, w.camp.y - w.hero.y) < 420, done: (w) => w.camp?.state !== 'open', seconds: 14 },
-  { id: 'course', when: (w) => w.race?.state === 'open' && !awake(w) && Math.hypot(w.race.x - w.hero.x, w.race.y - w.hero.y) < 420, done: (w) => w.race?.state !== 'open', seconds: 14 },
-  { id: 'glaces', when: (w) => w.cart?.state === 'open' && !awake(w) && Math.hypot(w.cart.x - w.hero.x, w.cart.y - w.hero.y) < 420, done: (w) => w.cart?.state !== 'open', seconds: 14 },
-  { id: 'volley', when: (w) => w.match?.state === 'open' && !awake(w) && Math.hypot(w.match.x - w.hero.x, w.match.y - w.hero.y) < 420, done: (w) => w.match?.state !== 'open', seconds: 14 },
-  { id: 'detecteur', when: (w) => w.hunt?.state === 'open' && !awake(w) && Math.hypot(w.hunt.x - w.hero.x, w.hunt.y - w.hero.y) < 420, done: (w) => w.hunt?.state !== 'open', seconds: 14 },
-  { id: 'autel', when: (w) => w.altar?.state === 'open' && !awake(w) && Math.hypot(w.altar.x - w.hero.x, w.altar.y - w.hero.y) < 420, done: (w) => w.altar?.state !== 'open', seconds: 14 },
+  { id: 'boule', when: (w) => !!w.ball && !awake(w) && exact.hypot(w.ball.x - w.hero.x, w.ball.y - w.hero.y) < 420, done: (w) => !w.ball || exact.hypot(w.ball.vx, w.ball.vy) > 60, seconds: 14 },
+  { id: 'feu', when: (w) => w.camp?.state === 'open' && !awake(w) && exact.hypot(w.camp.x - w.hero.x, w.camp.y - w.hero.y) < 420, done: (w) => w.camp?.state !== 'open', seconds: 14 },
+  { id: 'course', when: (w) => w.race?.state === 'open' && !awake(w) && exact.hypot(w.race.x - w.hero.x, w.race.y - w.hero.y) < 420, done: (w) => w.race?.state !== 'open', seconds: 14 },
+  { id: 'glaces', when: (w) => w.cart?.state === 'open' && !awake(w) && exact.hypot(w.cart.x - w.hero.x, w.cart.y - w.hero.y) < 420, done: (w) => w.cart?.state !== 'open', seconds: 14 },
+  { id: 'volley', when: (w) => w.match?.state === 'open' && !awake(w) && exact.hypot(w.match.x - w.hero.x, w.match.y - w.hero.y) < 420, done: (w) => w.match?.state !== 'open', seconds: 14 },
+  { id: 'detecteur', when: (w) => w.hunt?.state === 'open' && !awake(w) && exact.hypot(w.hunt.x - w.hero.x, w.hunt.y - w.hero.y) < 420, done: (w) => w.hunt?.state !== 'open', seconds: 14 },
+  { id: 'autel', when: (w) => w.altar?.state === 'open' && !awake(w) && exact.hypot(w.altar.x - w.hero.x, w.altar.y - w.hero.y) < 420, done: (w) => w.altar?.state !== 'open', seconds: 14 },
   { id: 'coffre', when: guarded, done: () => false, seconds: 9 },
   { id: 'etabli', when: (w) => carried(w) >= 5 && !awake(w), done: (w, m) => wealth(w) !== m.made, seconds: 25, home: 'also' },
   { id: 'voie', when: (w) => !w.character.specialization && w.character.level >= w.character.specializationLevel && !awake(w), done: (w) => !!w.character.specialization, seconds: 30, target: 'points', home: 'also' },
@@ -166,7 +167,7 @@ export class Tutorial {
 
   step(w: World, dt: number): void {
     const h = w.hero;
-    const moved = Math.hypot(h.x - this.x, h.y - this.y);
+    const moved = exact.hypot(h.x - this.x, h.y - this.y);
     this.x = h.x; this.y = h.y;
     const began = h.attack && h.attack !== this.attack ? h.attack : null;
     this.attack = h.attack;

@@ -1,3 +1,4 @@
+import * as exact from './exact';
 import type { Keystone, PassivesDef } from '../data/schemas';
 import type { Mod } from './items';
 
@@ -24,7 +25,7 @@ const TURN = Math.PI * 2;
 export function buildTree(def: PassivesDef): PassiveTree {
   const nodes = new Map<string, PassiveNode>();
   const add = (id: string, kind: NodeKind, angle: number, radius: number, sector: string, mods: Mod[], name: string | null = null, keystone: Keystone | null = null): PassiveNode => {
-    const node: PassiveNode = { id, kind, x: Math.cos(angle) * radius, y: Math.sin(angle) * radius, sector, mods, name, keystone, links: [] };
+    const node: PassiveNode = { id, kind, x: exact.cos(angle) * radius, y: exact.sin(angle) * radius, sector, mods, name, keystone, links: [] };
     nodes.set(id, node);
     return node;
   };
@@ -32,7 +33,7 @@ export function buildTree(def: PassivesDef): PassiveTree {
   const count = def.sectors.length;
   const wedge = TURN / count;
   const nearest = (ring: PassiveNode[], angle: number) => ring.reduce((best, n) => {
-    const off = (m: PassiveNode) => 1 - Math.cos(Math.atan2(m.y, m.x) - angle);
+    const off = (m: PassiveNode) => 1 - exact.cos(exact.atan2(m.y, m.x) - angle);
     return off(n) < off(best) ? n : best;
   });
 
