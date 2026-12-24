@@ -1,5 +1,6 @@
 import { T } from '../i18n';
-import { SCENES, type SceneId, SIZE } from './story-art';
+import { Paint } from '../dragon/paysage';
+import { SCENES, type SceneId } from './story-art';
 
 /** Part de la hauteur que prend l'image. */
 const FLOOR = 0.79;
@@ -14,6 +15,7 @@ export class Story {
   private page = 0;
   private born = 0;
   private frame = 0;
+  private back: { key: string; image: HTMLCanvasElement } | null = null;
   private done: (() => void) | null = null;
 
   constructor(parent: HTMLElement) {
@@ -87,15 +89,16 @@ export class Story {
 
   private readonly draw = (): void => {
     this.frame = requestAnimationFrame(this.draw);
-    const k = Math.min(1.5, devicePixelRatio), w = Math.round(this.root.clientWidth * k), h = Math.round(this.root.clientHeight * k);
-    if (w === 0) return;
+    const { clientWidth, clientHeight } = this.root, tall = clientHeight * FLOOR * devicePixelRatio;
+    if (clientWidth === 0) return;
+    // Un nombre entier de pixels d'écran par pixel dessiné : tout reste net.
+    const z = Math.max(1, Math.ceil(tall / 320)), w = Math.ceil((clientWidth * devicePixelRatio) / z), h = Math.ceil(tall / z), scene = SCENES[this.pages[this.page]!.scene as SceneId], key = `${this.pages[this.page]!.scene}${w}x${h}`;
     if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
-    const c = this.canvas.getContext('2d')!, floor = h * FLOOR, s = Math.max(floor / SIZE.height, (w * 0.8) / SIZE.width);
-    // Le texte a sa place sous l'image.
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    c.fillStyle = '#171030';
-    c.fillRect(0, 0, w, h);
-    c.setTransform(s, 0, 0, s, (w - SIZE.width * s) / 2, floor - SIZE.height * s);
-    SCENES[this.pages[this.page]!.scene as SceneId](c, (performance.now() - this.born) / 1000);
+    this.canvas.style.width = `${(w * z) / devicePixelRatio}px`; this.canvas.style.height = `${(h * z) / devicePixelRatio}px`;
+    if (this.back?.key !== key) { const p = new Paint(w, h); scene.back(p); this.back = { key, image: p.done() }; }
+    const c = this.canvas.getContext('2d')!;
+    c.imageSmoothingEnabled = false;
+    c.drawImage(this.back.image, 0, 0);
+    scene.play(c, w, h, (performance.now() - this.born) / 1000);
   };
 }

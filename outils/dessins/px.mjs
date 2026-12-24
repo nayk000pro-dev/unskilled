@@ -35,10 +35,10 @@ export const M={
  egg:ramp('#231533','#45264f','#77426f','#ae6d90','#e5abb9'),
  // matières lumineuses
  eBlue:ramp('#2350c8','#3f9bf5','#74dcff','#c8faff','#ffffff'), eViolet:ramp('#6a2bd0','#a05af0','#cd96ff','#eed6ff','#ffffff'),
- eGreen:ramp('#1f8a4a','#4ccf5a','#a2f268','#e4ffa8','#ffffff'), eRed:ramp('#a01040','#e0305a','#ff6d88','#ffc0c8','#ffffff'),
+ eOrange:ramp('#a04414','#e07a2c','#ffb45c','#ffe6b0','#ffffff'), eGreen:ramp('#1f8a4a','#4ccf5a','#a2f268','#e4ffa8','#ffffff'), eRed:ramp('#a01040','#e0305a','#ff6d88','#ffc0c8','#ffffff'),
  eGold:ramp('#b87820','#f0c040','#ffe880','#fff8c8','#ffffff'), eWhite:ramp('#9fb0e0','#cfe0ff','#f0f8ff','#ffffff','#ffffff'), pit:ramp('#0a0612','#0a0612','#120a1e','#1c1029','#2a183a'),
 };
-const GLOW=new Set(['eBlue','eViolet','eGreen','eRed','eGold','eWhite']);
+const GLOW=new Set(['eBlue','eViolet','eGreen','eRed','eGold','eWhite','eOrange']);
 export const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16-.5);
 export const hash=(x,y,z=0)=>{let h=(x*374761393+y*668265263+z*1274126177)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
 export const noise=(x,y,z=0)=>{const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),s=t=>t*t*(3-2*t),a=s(x-X),b=s(y-Y),c=s(z-Z),l=(p,q,t)=>p+(q-p)*t;const f=k=>l(l(hash(X,Y,k),hash(X+1,Y,k),a),l(hash(X,Y+1,k),hash(X+1,Y+1,k),a),b);return l(f(Z),f(Z+1),c)};

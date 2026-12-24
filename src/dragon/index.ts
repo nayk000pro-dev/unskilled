@@ -29,7 +29,7 @@ const SHEETS: Record<string, Sheet> = {};
 for (const k of ['aventurier', 'briselame', 'tisse_vent', 'encriere', 'faucheuse']) SHEETS[k] = HERO;
 for (const k of ['navet', 'escargot', 'courge', 'epouvantail', 'luciole', 'boule', 'pingouin', 'bonhomme', 'marmotte', 'crabe', 'mouette', 'meduse', 'chateau',
   'congere', 'pissenlit', 'vesse', 'navet_dor', 'renard', 'thermos', 'noix', 'barbecue', 'bouee', 'cornet', 'tambour', 'compost', 'igloo']) SHEETS[k] = FOE;
-for (const k of ['rhubarbe', 'taupin', 'atchoum', 'odile', 'bernard', 'maurice', 'gardienne']) SHEETS[k] = BOSS;
+for (const k of ['rhubarbe', 'taupin', 'atchoum', 'odile', 'bernard', 'maurice']) SHEETS[k] = BOSS;
 /** Un pixel dessiné vaut deux pixels à l'écran. */
 const ZOOM = 2;
 const REPOS = 0, MARCHE = 1, COUP = 2;

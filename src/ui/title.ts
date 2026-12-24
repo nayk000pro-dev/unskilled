@@ -2,7 +2,7 @@ import { type DamageNumbers, SCALES } from '../game/settings';
 import { fill, T } from '../i18n';
 import { act, move, point, restore } from './navigator';
 import { el } from './panels';
-import { logo, TitleScene } from './title-art';
+import { TitleScene } from './title-art';
 
 const t = T.menu;
 type View = 'wait' | 'prompt' | 'main' | 'games' | 'confirm' | 'options' | 'bye';
@@ -11,7 +11,6 @@ export interface Game { id: string; name: string; detail: string }
 export interface TitleHost {
   readonly settings: Record<Volume, number> & { scale: number; numbers: DamageNumbers; infos: boolean; full: boolean };
   /** Tenue portée, montrée sur l'écran titre. */
-  outfit(): string;
   /** Parties à reprendre, la dernière jouée d'abord. */
   games(): Game[];
   /** Partie qu'une nouvelle effacerait. */
@@ -45,9 +44,6 @@ export class Title {
   private pointer = 0;
   private size = { w: 0, h: 0, at: 0 };
   private shown = false;
-  private fine = 1;
-  private late = 33;
-  private eased = performance.now() + 3000;
   private frame = 0;
   private drawn = 0;
   private born = performance.now();
@@ -56,7 +52,10 @@ export class Title {
 
   constructor(parent: HTMLElement, private readonly host: TitleHost) {
     const crest = el('div', 'logo');
-    crest.innerHTML = logo();
+    const sign = el('div', 'sign');
+    sign.setAttribute('role', 'img');
+    sign.setAttribute('aria-label', 'Unskilled');
+    crest.append(sign);
     crest.append(el('p', '', T.subtitle));
     this.root.append(this.canvas, crest, this.panel);
     this.root.addEventListener('click', () => { if (this.view === 'prompt') this.wake(); });
@@ -213,15 +212,18 @@ export class Title {
     const now = performance.now();
     // Trente images par seconde suffisent à un décor calme.
     if (now - this.drawn < 30 || document.hidden) return;
-    // Sur une machine lente, le décor perd un peu de finesse plutôt que de saccader.
-    this.late = this.late * 0.95 + (now - this.drawn) * 0.05;
-    if (this.late > 46 && now - this.eased > 2500 && this.fine > 0.5) { this.fine *= 0.75; this.eased = now; this.late = 33; }
     this.drawn = now;
-    const k = Math.min(1.5, devicePixelRatio) * this.fine, w = Math.round(this.root.clientWidth * k), h = Math.round(this.root.clientHeight * k);
-    if (w === 0) return;
+    const { clientWidth, clientHeight } = this.root;
+    if (clientWidth === 0) return;
     // La fenêtre change de taille : l'image s'étire, puis se repeint quand elle se pose.
-    if (this.size.w !== w || this.size.h !== h) this.size = { w, h, at: now };
-    if ((this.canvas.width !== w || this.canvas.height !== h) && (now - this.size.at > 200 || !this.shown)) { this.canvas.width = w; this.canvas.height = h; this.shown = true; }
-    this.scene.draw(this.canvas.getContext('2d')!, this.canvas.width, this.canvas.height, (now - this.born) / 1000 + 20, this.host.outfit(), this.pointer);
+    if (this.size.w !== clientWidth || this.size.h !== clientHeight) this.size = { w: clientWidth, h: clientHeight, at: now };
+    if (now - this.size.at > 200 || !this.shown) {
+      const z = TitleScene.zoom(clientHeight * devicePixelRatio), w = Math.ceil((clientWidth * devicePixelRatio) / z), h = Math.ceil((clientHeight * devicePixelRatio) / z);
+      if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; this.canvas.style.width = `${(w * z) / devicePixelRatio}px`; this.canvas.style.height = `${(h * z) / devicePixelRatio}px`; }
+      this.shown = true;
+    }
+    const c = this.canvas.getContext('2d')!;
+    c.imageSmoothingEnabled = false;
+    this.scene.draw(c, this.canvas.width, this.canvas.height, (now - this.born) / 1000 + 20, this.pointer);
   };
 }

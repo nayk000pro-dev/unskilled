@@ -21,8 +21,8 @@ const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => 
 const FRAME = 1 / 24;
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
-const rings = new Image();
-rings.src = RINGS;
+/** Chargée à la première fois : les tests lisent ce fichier sans navigateur. */
+let rings: HTMLImageElement;
 
 export class Globe {
   private readonly c: CanvasRenderingContext2D;
@@ -33,6 +33,7 @@ export class Globe {
   private readonly opened = new Map<string, number>();
 
   constructor(canvas: HTMLCanvasElement, readonly kind: GlobeKind) {
+    rings ??= Object.assign(new Image(), { src: RINGS });
     canvas.width = canvas.height = this.glass.width = this.glass.height = SIZE;
     this.c = canvas.getContext('2d')!;
     this.pixels = this.c.createImageData(SIZE, SIZE);

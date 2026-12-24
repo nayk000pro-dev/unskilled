@@ -20,7 +20,8 @@ Demandée par Nayko le 24/12 (« cette nouvelle DA que j'adore ») : tout le jeu
 | Armes en main et 24 cosmétiques | invisibles sur le nouveau héros, à dessiner |
 | Objets, butin, gemmes, icônes de compétences et de statistiques | dessinés (`images/icones.png`, refait par `outils/dessins/icones.mjs`) |
 | Barres, cercles de vie et de mana, menus, inventaire, arbre, carte, établi | dessinés (`src/dragon/interface`, refait par `outils/dessins/interface.mjs`) |
-| Écran titre, récits illustrés, ciels | ancien style ; maquette du titre faite |
+| Écran titre, enseigne, récits illustrés | dessinés (`images/tableaux.png` et `interface/enseigne.png`, refaits par `outils/dessins/tableaux.mjs` ; paysages peints par `src/dragon/paysage.ts`) |
+| Ciels et météo en jeu | ancien style |
 
 ## Jalons (retour de Nayko entre chaque)
 1. Sorts, tirs et signaux des quatre styles

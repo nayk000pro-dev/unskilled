@@ -224,7 +224,6 @@ function keptGames(): Kept[] {
 
 const title = new Title(document.body, {
   settings,
-  outfit: () => wardrobe.outfit,
   games: keptGames,
   doomed: () => keptGames().find((g) => g.id === ADVENTURE) ?? null,
   wake: () => { sfx.unlock(); if (settings.full && !document.fullscreenElement) hud.onFull(); },
@@ -593,6 +592,6 @@ scene.onReady = () => {
   document.addEventListener('visibilitychange', () => { music.setHidden(document.hidden); ambience.setHidden(document.hidden || title.isOpen); });
   window.addEventListener('blur', () => !screen && !panel && !ceremony.isOpen && !scene.world.hero.dead && !trial?.over && show('pause'));
   // Accès pour les tests automatisés et la console.
-  Object.assign(window, { unskilled: scene, unskilledSon: { music, ambience, tutorial, title, Music, replay } });
+  Object.assign(window, { unskilled: scene, unskilledSon: { music, ambience, tutorial, title, story, Music, replay } });
 };
 game.scene.add('arena', scene, true);
