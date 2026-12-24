@@ -550,3 +550,12 @@ Reporté : brûlure infligée par le héros (le feu reste aux ennemis).
 - Mesuré avec le joueur automatique, 35 % des annonces ignorées, 24 semaines : salles de 22 à 80 s, boss de 44 à 211 s, une seule mort. À confirmer par un vrai joueur.
 - Rejeu identique d'un navigateur à l'autre : `src/core` calcule avec `core/exact.ts` (sinus, distances, angles, exponentielle), jamais avec `Math.sin`, `Math.hypot`, etc. Gardé par `exact.test.ts`, qui fausse exprès les calculs du navigateur. Pas encore essayé dans un vrai Firefox ni Safari.
 - Coût mesuré d'un rejeu : 90 à 190 ms sur le PC de Nayko.
+
+## Classement (24/12)
+- Le jeu envoie les touches de la partie (`core/tape.ts`, environ 8 Ko), le serveur (`serveur/`, Cloudflare, un Durable Object) la rejoue avec le même `src/core` et compte lui-même les points. Un score annoncé différent est refusé.
+- Joueur : pseudo et clé au hasard dans son navigateur (`unskilled.joueur`). Le serveur ne garde que l'empreinte de la clé, le pseudo et le meilleur score par semaine, douze semaines. Aucune adresse n'est enregistrée par notre code.
+- L'adresse du serveur vient de `VITE_CLASSEMENT` (`.env.production`). Vide : le classement est caché.
+- **À chaque changement de `src/core` ou `src/data` : republier aussi le serveur** (`cd serveur && npm run deploy`), sinon les scores honnêtes seront refusés avec « Recharge la page ». `empreinte.mjs` compare les versions.
+- Essai local : `cd serveur && npm run dev -- --port 8799`, puis construire le jeu avec `VITE_CLASSEMENT=http://127.0.0.1:8799`.
+- Retirer un joueur : envoi sur `/retirer` avec le secret `ADMIN` (à créer avec `wrangler secret put ADMIN`).
+- Limite connue : un programme qui joue vraiment bien passe la vérification.

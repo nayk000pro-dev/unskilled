@@ -3413,6 +3413,45 @@
       "elites": "Élites vaincues",
       "dodges": "Coups évités",
       "time": "Temps"
+    },
+    "ladder": {
+      "title": "Classement de la semaine",
+      "open": "Classement",
+      "back": "Retour",
+      "you": "toi",
+      "rank": "{n}{n|er|e} sur {total}",
+      "count": "{n} {n|joueur classé|joueurs classés} · remise à zéro lundi",
+      "empty": "Personne encore. La première place est à prendre.",
+      "loading": "Lecture du classement…",
+      "ask": "Choisis un pseudo pour entrer au classement. Ton pseudo et ton score seront visibles de tous.",
+      "name": "Pseudo",
+      "send": "Envoyer mon score",
+      "auto": "Les prochains records partiront tout seuls.",
+      "checking": "Le serveur rejoue ta partie pour la vérifier…",
+      "placed": "Score vérifié : tu es {rank}.",
+      "kept": "Au classement, tu es {rank}, avec {score} points.",
+      "retry": "Renvoyer",
+      "rename": "Changer de pseudo",
+      "renamed": "Pseudo changé.",
+      "save": "Valider",
+      "keep": "Ton pseudo est lié à ce navigateur : si tu effaces ses données, il est perdu.",
+      "names": [
+        "Dragon",
+        "Braise",
+        "Écaille",
+        "Griffe",
+        "Cendre",
+        "Rune"
+      ],
+      "refusals": {
+        "name": "Un pseudo fait 3 à 16 caractères : lettres, chiffres, espace, tiret ou _.",
+        "taken": "Ce pseudo est déjà pris.",
+        "week": "Cette semaine est terminée : ce score ne peut plus être envoyé.",
+        "old": "Le jeu a changé depuis. Recharge la page, puis retente ta chance.",
+        "refused": "Le serveur n'a pas pu confirmer ce score.",
+        "busy": "Trop d'envois d'un coup. Réessaie dans une minute.",
+        "net": "Classement injoignable pour le moment."
+      }
     }
   }
 }

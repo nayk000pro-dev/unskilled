@@ -67,8 +67,9 @@ export function lend(data: GameData, c: Challenge): Character {
 
 /** Commandes arrondies : ce qui est joué est exactement ce qui sera rejoué. */
 export function tidy(c: Commands): Commands {
-  const cent = (v: number) => Math.round(v * 100) / 100;
-  return { ...c, moveX: cent(c.moveX), moveY: cent(c.moveY), aimX: Math.round(c.aimX), aimY: Math.round(c.aimY), slots: [...c.slots] };
+  // « + 0 » change −0 en 0 : une fois rangés en octets, ils ne se distinguent plus.
+  const cent = (v: number) => Math.round(Math.max(-1, Math.min(1, v || 0)) * 100) / 100 + 0, spot = (v: number) => Math.round(Math.max(-32000, Math.min(32000, v || 0))) + 0;
+  return { ...c, moveX: cent(c.moveX), moveY: cent(c.moveY), aimX: spot(c.aimX), aimY: spot(c.aimY), slots: Array.from({ length: 5 }, (_, i) => c.slots[i] === true) };
 }
 
 export interface Score { kills: number; elites: number; boss: number; dodges: number; time: number; total: number }
@@ -119,7 +120,9 @@ export class Run {
   /** Un pas de jeu. Les événements restent dans le monde pour l'affichage. */
   step(cmd: Commands): void {
     const w = this.world;
-    if (this.over || this.state === 'passage') { w.step(cmd); return; }
+    // Entre les salles et l'antre, le temps ne passe pas : ces pas ne seraient pas rejoués.
+    if (this.state === 'passage') return;
+    if (this.over) { w.step(cmd); return; }
     const played = tidy(cmd), from = w.events.length;
     this.tape.push(played);
     w.step(played);

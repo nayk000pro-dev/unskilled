@@ -38,6 +38,7 @@ import { readWardrobe, writeWardrobe } from './game/closet';
 import { WardrobeScreen } from './ui/wardrobe';
 import { standing } from './core/quests';
 import { Run, challengeOf, replay, weekOf } from './core/challenge';
+import { Ladder } from './game/ladder';
 import { Records } from './game/records';
 import { ChallengeScreen, points } from './ui/challenge';
 
@@ -116,6 +117,8 @@ let kept: Save | null = null;
 /** Secondes depuis la victoire : le boss finit sa sortie avant le résultat. */
 let wonFor = 0;
 const records = new Records(browserStore());
+/** L'adresse du serveur est donnée à la construction (`.env`). Sans elle, le classement reste caché. */
+const ladder = new Ladder(browserStore(), import.meta.env.VITE_CLASSEMENT ?? '');
 
 /** Une zone terminée compte comme passée, même si le joueur quitte sur l'écran de fin. */
 function snapshot(): Save {
@@ -195,7 +198,7 @@ function leaveTrial(): void {
 }
 
 const trialScreen = new ChallengeScreen(document.body, {
-  records, bindings, launch: launchTrial, resume: resumeTrial, leave: leaveTrial,
+  records, ladder, bindings, launch: launchTrial, resume: resumeTrial, leave: leaveTrial,
   sound: (name) => sfx.play(name),
   controls: () => { controlsMenu.open(); restore(controlsMenu.root); },
   closed: () => title.resume(),
@@ -259,7 +262,7 @@ function menuKey(raw: string, repeat = false, pad = false): boolean {
     return title.key(code, repeat);
   }
   const dir = ({ ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] } as Record<string, [number, number]>)[code];
-  if (dir) { if (move(root, ...dir)) sfx.play('menuMove'); }
+  if (dir) { if (root === trialScreen.root && trialScreen.scroll(dir[1])) return true; if (move(root, ...dir)) sfx.play('menuMove'); }
   else if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') { if (!repeat) act(root); }
   else if (code === 'Escape') {
     if (repeat) return true;
@@ -271,6 +274,12 @@ function menuKey(raw: string, repeat = false, pad = false): boolean {
   return true;
 }
 addEventListener('keydown', (e) => {
+  // Dans un champ de texte, les lettres s'écrivent : ni le menu ni le jeu ne les prennent.
+  if (e.target instanceof HTMLInputElement && e.target.type === 'text' && trialScreen.root.contains(e.target) && !['Escape', 'ArrowUp', 'ArrowDown', 'Tab'].includes(e.code)) {
+    e.stopImmediatePropagation();
+    if (e.key === 'Enter') { e.preventDefault(); e.target.parentElement?.querySelector('button')?.click(); }
+    return;
+  }
   if (e.ctrlKey || e.altKey || e.metaKey || (e.target as HTMLElement).closest?.('.debug') || !menuKey(e.code, e.repeat)) return;
   e.preventDefault();
   e.stopImmediatePropagation();

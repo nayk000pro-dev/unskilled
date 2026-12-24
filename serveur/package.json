@@ -1,0 +1,13 @@
+{
+  "name": "unskilled-classement",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node lancer.mjs dev",
+    "deploy": "node lancer.mjs deploy",
+    "typecheck": "wrangler types --include-env=false && tsc -p ."
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
