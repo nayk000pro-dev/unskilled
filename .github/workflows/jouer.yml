@@ -22,6 +22,16 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      # Version Godot, à côté du jeu actuel : l'archive déjà essayée, vérifiée par son empreinte. Si elle diffère, rien n'est publié.
+      - name: Version Godot dans /godot/
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download godot-1 --pattern unskilled-godot-1.zip
+          echo "6c37fc20b7757de4ee171291a7313bcf81f774c4498a9937edf2248b88ed3ced  unskilled-godot-1.zip" | sha256sum -c -
+          mkdir -p dist/godot
+          unzip -q unskilled-godot-1.zip -d dist/godot
+          rm unskilled-godot-1.zip
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
