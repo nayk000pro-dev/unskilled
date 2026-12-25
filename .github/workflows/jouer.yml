@@ -22,16 +22,22 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      # Version Godot, à côté du jeu actuel : l'archive déjà essayée, vérifiée par son empreinte. Si elle diffère, rien n'est publié.
-      - name: Version Godot dans /godot/
+      # La version Godot prend l'adresse principale, le jeu d'avant passe dans /ancien/. Archives déjà essayées, vérifiées par leur empreinte : si l'une diffère, rien n'est publié.
+      - name: Version Godot à l'adresse principale, jeu d'avant dans /ancien/
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download godot-1 --pattern unskilled-godot-1.zip
+          gh release download godot-2 --pattern unskilled-godot-2.zip
           echo "6c37fc20b7757de4ee171291a7313bcf81f774c4498a9937edf2248b88ed3ced  unskilled-godot-1.zip" | sha256sum -c -
+          echo "f621e0b7ceb9533bb8028900875f60832c1521ead5a16b8ffbb8f2b33c63f9cf  unskilled-godot-2.zip" | sha256sum -c -
+          mv dist ancien
           mkdir -p dist/godot
+          mv ancien dist/ancien
+          # Les fichiers de la v1 restent pour qui est en train de les charger ; ses pages mènent à la nouvelle version.
           unzip -q unskilled-godot-1.zip -d dist/godot
-          rm unskilled-godot-1.zip
+          unzip -qo unskilled-godot-2.zip -d dist
+          rm unskilled-godot-1.zip unskilled-godot-2.zip
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
