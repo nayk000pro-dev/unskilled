@@ -28,16 +28,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download godot-1 --pattern unskilled-godot-1.zip
-          gh release download godot-4 --pattern unskilled-godot-4.zip
+          gh release download godot-5 --pattern unskilled-godot-5.zip
           echo "6c37fc20b7757de4ee171291a7313bcf81f774c4498a9937edf2248b88ed3ced  unskilled-godot-1.zip" | sha256sum -c -
-          echo "80a0d9060ed1cf911a8255c827c595b28a76e4cd5791acb7f9e4d9073b65dfe7  unskilled-godot-4.zip" | sha256sum -c -
+          echo "8b311801f91310618da69be378de30928858d93daada142fe819ec8bdd189294  unskilled-godot-5.zip" | sha256sum -c -
           mv dist ancien
           mkdir -p dist/godot
           mv ancien dist/ancien
           # Les fichiers de la v1 restent pour qui est en train de les charger ; ses pages mènent à la nouvelle version.
           unzip -q unskilled-godot-1.zip -d dist/godot
-          unzip -qo unskilled-godot-4.zip -d dist
-          rm unskilled-godot-1.zip unskilled-godot-4.zip
+          unzip -qo unskilled-godot-5.zip -d dist
+          rm unskilled-godot-1.zip unskilled-godot-5.zip
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
